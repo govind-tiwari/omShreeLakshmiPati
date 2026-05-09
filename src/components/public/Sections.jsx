@@ -1,0 +1,254 @@
+import { motion } from 'framer-motion'
+
+const FALLBACK_ICONS = ['🧪','🔵','🔩','🔨','⚗️','🕸️','🏺','🔧','🟡','⚙️','🔗','💊']
+
+const fadeUpVariant = {
+  hidden: { opacity: 0, y: 40 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } }
+}
+
+const staggerContainer = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.15 }
+  }
+}
+
+/* ── ABOUT ───────────────────────────────────────────────────── */
+export function About({ company = {} }) {
+  return (
+    <section className="section" id="about">
+      <div className="about-grid">
+        <motion.div 
+          className="about-img-wrap"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-100px" }}
+          variants={fadeUpVariant}
+        >
+          <div className="about-img-box">💧</div>
+          <div className="about-badge">
+            <div className="about-badge-num">{company.experience || '10+'}+</div>
+            <div className="about-badge-lbl">Years</div>
+          </div>
+        </motion.div>
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-100px" }}
+          variants={staggerContainer}
+        >
+          <motion.div variants={fadeUpVariant} className="section-header">
+            <div className="section-lbl">About Us</div>
+            <h2 className="section-title">Welcome to <em>Om Shree Lakshmipati</em></h2>
+            <p className="section-sub">{company.about}</p>
+          </motion.div>
+          <motion.div variants={fadeUpVariant} className="about-features">
+            {[
+              'Smart & Unique Waterproofing',
+              'Best Quality Standards',
+              '500+ Successful Projects',
+              '10+ Years Expertise',
+            ].map(f => <div className="about-feature" key={f}>{f}</div>)}
+          </motion.div>
+          <motion.div variants={fadeUpVariant} className="vm-grid">
+            <div className="vm-card"><h4>Our Vision</h4><p>{company.vision}</p></div>
+            <div className="vm-card"><h4>Our Mission</h4><p>{company.mission}</p></div>
+          </motion.div>
+        </motion.div>
+      </div>
+    </section>
+  )
+}
+
+/* ── PRODUCTS ────────────────────────────────────────────────── */
+export function Products({ products = [] }) {
+  const sorted = [...products].sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0))
+  return (
+    <section className="section section-alt" id="products">
+      <motion.div 
+        className="section-header center"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-100px" }}
+        variants={fadeUpVariant}
+      >
+        <div className="section-lbl">Our Products</div>
+        <h2 className="section-title">Products We're <em>Providing</em></h2>
+        <p className="section-sub">Premium waterproofing chemicals and construction materials from top global brands.</p>
+      </motion.div>
+      <motion.div 
+        className="products-grid"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-100px" }}
+        variants={staggerContainer}
+      >
+        {sorted.map((p, i) => (
+          <motion.div variants={fadeUpVariant} className="product-card clickable" key={p.id}>
+            {p.image_url ? (
+              <div style={{ width: '100%', height: 140, borderRadius: 'var(--r)', overflow: 'hidden', marginBottom: '.85rem' }}>
+                <img
+                  src={p.image_url}
+                  alt={p.name}
+                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                  loading="lazy"
+                />
+              </div>
+            ) : (
+              <div className="product-icon">{FALLBACK_ICONS[i % FALLBACK_ICONS.length]}</div>
+            )}
+            <div className="product-cat">{p.category}</div>
+            <div className="product-name">{p.name}</div>
+            <div className="product-desc">{p.description}</div>
+          </motion.div>
+        ))}
+      </motion.div>
+    </section>
+  )
+}
+
+/* ── SERVICES ────────────────────────────────────────────────── */
+export function Services({ services = [] }) {
+  const sorted = [...services].sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0))
+  return (
+    <section className="section" id="services">
+      <motion.div 
+        className="section-header center"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-100px" }}
+        variants={fadeUpVariant}
+      >
+        <div className="section-lbl">Our Services</div>
+        <h2 className="section-title">Services We're <em>Providing</em></h2>
+        <p className="section-sub">Complete waterproofing solutions for every structure — from homes to hospitals.</p>
+      </motion.div>
+      <motion.div 
+        className="services-grid"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-100px" }}
+        variants={staggerContainer}
+      >
+        {sorted.map(s => (
+          <motion.div variants={fadeUpVariant} className="service-card clickable" key={s.id}>
+            <span className="service-icon">{s.icon || '🔧'}</span>
+            <div className="service-name">{s.name}</div>
+            <div className="service-desc">{s.description}</div>
+          </motion.div>
+        ))}
+      </motion.div>
+    </section>
+  )
+}
+
+/* ── FEATURES (static) ───────────────────────────────────────── */
+const FEATURES = [
+  ['🏆', 'Expertise',           'Skilled professionals with years of in-depth waterproofing knowledge on every project.'],
+  ['🎯', 'Custom Solutions',    "Tailored waterproofing designed to meet each client's unique requirements."],
+  ['💎', 'Quality Materials',   'Only the highest quality materials — Sika, Fosroc, UltraTech — for lasting protection.'],
+  ['💰', 'Competitive Pricing', 'Best value without compromising quality. Transparent quotes with no hidden costs.'],
+]
+export function Features() {
+  return (
+    <section className="section section-alt">
+      <motion.div 
+        className="section-header center"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-100px" }}
+        variants={fadeUpVariant}
+      >
+        <div className="section-lbl">Why Choose Us</div>
+        <h2 className="section-title">Quality Work That Meets Your <em>Expectations</em></h2>
+      </motion.div>
+      <motion.div 
+        className="features-grid"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-100px" }}
+        variants={staggerContainer}
+      >
+        {FEATURES.map(([icon, title, desc]) => (
+          <motion.div variants={fadeUpVariant} className="feature-card" key={title}>
+            <div className="feature-icon">{icon}</div>
+            <h3>{title}</h3>
+            <p>{desc}</p>
+          </motion.div>
+        ))}
+      </motion.div>
+    </section>
+  )
+}
+
+/* ── PROJECTS ────────────────────────────────────────────────── */
+export function Projects({ projects = [] }) {
+  const sorted = [...projects].sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0))
+  return (
+    <section className="section" id="projects">
+      <motion.div 
+        className="section-header center"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-100px" }}
+        variants={fadeUpVariant}
+      >
+        <div className="section-lbl">Successful Projects</div>
+        <h2 className="section-title">Our Latest <em>Projects</em></h2>
+      </motion.div>
+      <motion.div 
+        className="projects-grid"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-100px" }}
+        variants={staggerContainer}
+      >
+        {sorted.map(p => (
+          <motion.div variants={fadeUpVariant} className="project-card clickable" key={p.id}>
+            <div className="project-emoji">{p.icon || '🏠'}</div>
+            <div className="project-name">{p.name}</div>
+            <div className="project-desc">{p.description}</div>
+          </motion.div>
+        ))}
+      </motion.div>
+    </section>
+  )
+}
+
+/* ── TESTIMONIALS ────────────────────────────────────────────── */
+export function Testimonials({ testimonials = [] }) {
+  return (
+    <section className="section section-alt" id="testimonials">
+      <motion.div 
+        className="section-header center"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-100px" }}
+        variants={fadeUpVariant}
+      >
+        <div className="section-lbl">Testimonials</div>
+        <h2 className="section-title">What Our Customers <em>Say</em></h2>
+      </motion.div>
+      <motion.div 
+        className="testimonials-grid"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-100px" }}
+        variants={staggerContainer}
+      >
+        {testimonials.map(t => (
+          <motion.div variants={fadeUpVariant} className="testi-card clickable" key={t.id}>
+            <div className="testi-quote">"</div>
+            <div className="testi-stars">{'★'.repeat(t.rating || 5)}</div>
+            <p className="testi-text">{t.text}</p>
+            <div className="testi-name">{t.name}</div>
+            <div className="testi-role">{t.role}</div>
+          </motion.div>
+        ))}
+      </motion.div>
+    </section>
+  )
+}
+

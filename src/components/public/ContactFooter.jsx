@@ -1,0 +1,181 @@
+import { useState } from 'react'
+import { motion } from 'framer-motion'
+
+const fadeUpVariant = {
+  hidden: { opacity: 0, y: 40 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } }
+}
+
+const staggerContainer = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.15 }
+  }
+}
+
+export function Contact({ company = {}, saveInquiry }) {
+  const [sent, setSent] = useState(false)
+  const [loading, setLoading] = useState(false)
+  const [form, setForm] = useState({ name: '', phone: '', email: '', service: '', message: '' })
+
+  const handleSubmit = async () => {
+    if (!saveInquiry) return // Fallback if not provided
+    setLoading(true)
+    try {
+      await saveInquiry(form)
+      setSent(true)
+    } catch (error) {
+      alert("Failed to send message. Please try again or call us.")
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  return (
+    <section className="section" id="contact">
+      <motion.div 
+        className="section-header center"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-100px" }}
+        variants={fadeUpVariant}
+      >
+        <div className="section-lbl">Contact Us</div>
+        <h2 className="section-title">Feel Free to <em>Write</em></h2>
+      </motion.div>
+      <motion.div 
+        className="contact-grid"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-100px" }}
+        variants={staggerContainer}
+      >
+        {/* Info */}
+        <motion.div variants={fadeUpVariant} className="contact-info">
+          {[
+            ['📞', 'Phone',   <>{company.phone1 || '+91-7070996655'}<br />{company.phone2}</>],
+            ['✉️', 'Email',   company.email],
+            ['📍', 'Address', company.address],
+            ['🕐', 'Hours',   'Mon–Sat: 9 AM – 7 PM'],
+          ].map(([icon, label, value]) => (
+            <div className="contact-item" key={label}>
+              <div className="contact-icon">{icon}</div>
+              <div>
+                <div className="contact-label">{label}</div>
+                <div className="contact-value">{value}</div>
+              </div>
+            </div>
+          ))}
+
+          {/* WhatsApp CTA */}
+          <a
+            href={`https://wa.me/91${(company.phone1 || '7070996655').replace(/\D/g, '')}`}
+            target="_blank"
+            rel="noreferrer"
+            className="btn btn-wa clickable"
+            style={{ marginTop: '.5rem', justifyContent: 'center', textDecoration: 'none' }}
+          >
+            💬 Chat on WhatsApp
+          </a>
+        </motion.div>
+
+        {/* Form */}
+        <motion.div variants={fadeUpVariant}>
+          {sent ? (
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: '3rem', color: 'var(--amber)', fontFamily: 'var(--fd)', fontSize: '1.25rem', flexDirection: 'column', gap: '1rem' }}>
+              <div style={{ fontSize: '3rem' }}>✓</div>
+              <div>Message sent!<br />We'll get back to you soon.</div>
+              <button className="btn btn-ghost btn-sm clickable" onClick={() => setSent(false)}>Send another</button>
+            </div>
+          ) : (
+            <div className="contact-form">
+              <div className="form-row">
+                <div className="form-group">
+                  <label className="form-label">Your Name</label>
+                  <input className="form-input" placeholder="Ramesh Kumar" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} />
+                </div>
+                <div className="form-group">
+                  <label className="form-label">Phone</label>
+                  <input className="form-input" placeholder="+91-" value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })} />
+                </div>
+              </div>
+              <div className="form-group">
+                <label className="form-label">Email</label>
+                <input className="form-input" type="email" placeholder="your@email.com" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} />
+              </div>
+              <div className="form-group">
+                <label className="form-label">Service Needed</label>
+                <select className="form-input clickable" value={form.service} onChange={e => setForm({ ...form, service: e.target.value })}>
+                  <option value="">Select a service…</option>
+                  {['Roof Waterproofing','Bathroom / Toilet','Basement','Swimming Pool','Water Tank','Building','Other'].map(s => (
+                    <option key={s}>{s}</option>
+                  ))}
+                </select>
+              </div>
+              <div className="form-group">
+                <label className="form-label">Message</label>
+                <textarea className="form-input" rows={4} placeholder="Tell us about your project…" value={form.message} onChange={e => setForm({ ...form, message: e.target.value })} />
+              </div>
+              <button
+                className="btn btn-primary clickable"
+                style={{ padding: '.85rem 2rem' }}
+                onClick={handleSubmit}
+                disabled={!form.name || loading}
+              >
+                {loading ? 'Sending…' : 'Send Message →'}
+              </button>
+            </div>
+          )}
+        </motion.div>
+      </motion.div>
+    </section>
+  )
+}
+
+export function Footer({ company = {}, onAdmin }) {
+  const go = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+  return (
+    <footer className="footer">
+      <motion.div 
+        className="footer-grid"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-50px" }}
+        variants={staggerContainer}
+      >
+        <motion.div variants={fadeUpVariant} className="footer-brand">
+          <div style={{ fontFamily: 'var(--fd)', fontSize: '1.1rem', fontWeight: 700, color: 'var(--white)' }}>
+            Om Shree <span style={{ color: 'var(--amber)' }}>Lakshmipati</span>
+          </div>
+          <p>Leading waterproofing service provider in Patna, Bihar — delivering cost-effective, durable solutions for every structure since {company.founded || '2014'}.</p>
+        </motion.div>
+        <motion.div variants={fadeUpVariant} className="footer-col">
+          <h4>Services</h4>
+          <ul>
+            {['Retaining Wall','Water Tank','Swimming Pool','Building Waterproofing','Basement Waterproofing'].map(s => (
+              <li key={s}>
+                <a href="#services" className="clickable" onClick={e => { e.preventDefault(); go('services') }}>{s}</a>
+              </li>
+            ))}
+          </ul>
+        </motion.div>
+        <motion.div variants={fadeUpVariant} className="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href={`tel:${company.phone1}`} className="clickable">{company.phone1}</a></li>
+            <li><a href={`tel:${company.phone2}`} className="clickable">{company.phone2}</a></li>
+            <li><a href={`mailto:${company.email}`} className="clickable">{company.email}</a></li>
+            <li style={{ color: 'var(--steel)', fontSize: '.82rem', lineHeight: 1.6 }}>{company.address}</li>
+          </ul>
+        </motion.div>
+      </motion.div>
+      <div className="footer-bottom">
+        <p>© {new Date().getFullYear()} Om Shree Lakshmipati Enterprises. All rights reserved.</p>
+        <button className="btn btn-ghost btn-xs clickable" style={{ color: 'var(--steel)' }} onClick={onAdmin}>
+          Admin Login
+        </button>
+      </div>
+    </footer>
+  )
+}
