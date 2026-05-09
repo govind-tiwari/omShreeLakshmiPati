@@ -1,6 +1,10 @@
 {
   "rewrites": [
-    { "source": "/((?!sw\\.js|workbox-.*\\.js|manifest\\.webmanifest|registerSW\\.js).*)", "destination": "/index.html" }
+    { "source": "/sw.js", "destination": "/sw.js" },
+    { "source": "/workbox-:hash.js", "destination": "/workbox-:hash.js" },
+    { "source": "/manifest.webmanifest", "destination": "/manifest.webmanifest" },
+    { "source": "/registerSW.js", "destination": "/registerSW.js" },
+    { "source": "/(.*)", "destination": "/index.html" }
   ],
   "headers": [
     {
@@ -13,7 +17,7 @@
       "source": "/sw.js",
       "headers": [
         { "key": "Cache-Control", "value": "no-cache" },
-        { "key": "Content-Type", "value": "application/javascript" }
+        { "key": "Content-Type", "value": "application/javascript; charset=utf-8" }
       ]
     },
     {
@@ -24,3 +28,4 @@
     }
   ]
 }
+
