@@ -25,8 +25,8 @@ export default function PublicSite({ data = {}, onAdmin, saveInquiry }) {
       <Features />
       <Projects projects={siteProjects} />
       <Testimonials testimonials={testimonials} />
-      <Contact company={company} saveInquiry={saveInquiry} />
-      <Footer company={company} onAdmin={onAdmin} />
+      <Contact company={company} saveInquiry={saveInquiry} services={services} />
+      <Footer company={company} onAdmin={onAdmin} services={services} />
     </>
   )
 }
