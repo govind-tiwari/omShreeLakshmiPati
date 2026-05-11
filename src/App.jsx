@@ -13,7 +13,7 @@ function LoadingScreen() {
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: 'var(--bg)', gap: '1.5rem' }}>
       <div style={{ fontFamily: 'var(--fd)', fontSize: '1.4rem', fontWeight: 700, color: 'var(--white)' }}>
-        Om Shree <span style={{ color: 'var(--amber)' }}>Lakshmipati</span>
+        OSL <span style={{ color: 'var(--amber)' }}>Waterproofing</span>
       </div>
       <div style={{ width: 40, height: 40, border: '3px solid var(--border)', borderTop: '3px solid var(--amber)', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
       <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
