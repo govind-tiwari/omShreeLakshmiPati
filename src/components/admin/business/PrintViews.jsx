@@ -55,7 +55,7 @@ export function InvoiceView({ order, client }) {
     <div class="hdr">
       <div class="red-bar">
         <span>📞 7070996655</span>
-        <span>✉️ oslwaterproofingsalutation@gmail.com</span>
+        <span>✉️ omshreelakshmipati@gmail.com</span>
         <span>📍 Ground Floor S/O- JAGNNATH OJHA, P.S.- Ramkrishana Nagar... Patna</span>
       </div>
       <div class="dark-shape">
@@ -156,7 +156,7 @@ export function InvoiceView({ order, client }) {
       <div style={{ background: '#fff', color: '#1a1a1a', padding: '1.5rem', fontFamily: 'Inter, sans-serif', border: '1px solid #ddd', borderRadius: '4px', overflowX: 'auto' }}>
         <div style={{ position: 'relative', marginBottom: '2rem' }}>
           <div style={{ background: '#da2128', color: '#fff', padding: '.6rem 1rem', display: 'flex', justifyContent: 'flex-end', fontSize: '.7rem', borderRadius: '4px', gap: '2rem' }}>
-            <span>📞 7070996655</span><span>✉️ oslwaterproofingsalutation@gmail.com</span>
+            <span>📞 7070996655</span><span>✉️ omshreelakshmipati@gmail.com</span>
           </div>
           <div style={{ background: '#2a303e', color: '#fff', padding: '1.5rem', position: 'absolute', top: 0, left: 0, width: '55%', borderBottomRightRadius: '40px', borderTopLeftRadius: '4px', boxShadow: '2px 2px 5px rgba(0,0,0,0.2)' }}>
             <div style={{ fontSize: '1.1rem', fontWeight: 700, marginBottom: '.3rem', letterSpacing: '1px' }}>OSL WATERPROOFING SALUTATION & CHEMICALS</div>
@@ -501,7 +501,7 @@ export function QuoteView({ inquiry, quotePrice, quoteSqft, quoteTotal, quoteDet
                 Bihari G KHEMNICHK<br/>
                 PATNA 800027<br/>
                 UDYAM-BR-26-0208512<br/>
-                📞 7070996655 ✉️ oslwaterproofingsalutation@gmail.com
+                📞 7070996655 ✉️ omshreelakshmipati@gmail.com
               </div>
             </div>
           </div>

@@ -7,7 +7,7 @@ export const SEED = {
     mission: 'Deliver exceptional waterproofing services that exceed client expectations through top-tier solutions, ensuring long-term protection and durability.',
     phone1: '+91-7070996655',
     phone2: '+91-8521703311',
-    email: 'oslwaterproofingsalutation@gmail.com',
+    email: 'omshreelakshmipati@gmail.com',
     address: 'Khemnichak, East Lakshmi Nagar, Ramkrishan Nagar, Patna, Bihar',
     founded: '2014',
     projects: '500+',

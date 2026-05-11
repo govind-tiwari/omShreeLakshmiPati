@@ -17,7 +17,7 @@ create table if not exists company (
   mission     text,
   phone1      text default '+91-7070996655',
   phone2      text default '+91-8521703311',
-  email       text default 'oslwaterproofingsalutation@gmail.com',
+  email       text default 'omshreelakshmipati@gmail.com',
   address     text,
   founded     text default '2014',
   projects    text default '500+',
@@ -242,7 +242,7 @@ values (
   'Founded in 2014, OSL Waterproofing Salutation & Chemicals has rapidly grown into a trusted name in the waterproofing industry. We specialize in innovative and reliable waterproofing solutions tailored to meet the unique needs of each client.',
   'To be the premier provider of innovative waterproofing solutions, setting industry standards through quality, innovation, and customer satisfaction.',
   'Deliver exceptional waterproofing services that exceed client expectations through top-tier solutions ensuring long-term protection and durability.',
-  '+91-7070996655', '+91-8521703311', 'oslwaterproofingsalutation@gmail.com',
+  '+91-7070996655', '+91-8521703311', 'omshreelakshmipati@gmail.com',
   'Khemnichak, East Lakshmi Nagar, Ramkrishan Nagar, Patna, Bihar',
   '2014', '500+', '300+', '10+'
 );

@@ -59,7 +59,7 @@ export const buildInvoiceText = (order, client, items) => {
     `💰 TOTAL: ${fmt(tot)}\n` +
     `Status: ${order.status}\n\n` +
     `📞 +91-7070996655\n` +
-    `📧 oslwaterproofingsalutation@gmail.com\n\n` +
+    `📧 omshreelakshmipati@gmail.com\n\n` +
     `Thank you! 🙏\n— OSL Waterproofing Salutation & Chemicals`
   )
 }
