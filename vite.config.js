@@ -7,9 +7,9 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.svg', 'icon.svg', 'icon-192.png', 'icon-512.png'],
+      includeAssets: ['oslLogo.jpeg'],
       manifest: {
-        name: 'OSL Waterproofing Salutation & Chemicals',
+        name: 'OSL Waterproofing Solution & Chemicals',
         short_name: 'OSL Waterproofing',
         description: 'Leading Waterproofing Solutions in Patna, Bihar',
         theme_color: '#060f1e',
@@ -17,28 +17,22 @@ export default defineConfig({
         display: 'standalone',
         icons: [
           {
-            src: 'icon-192.png',
+            src: 'oslLogo.jpeg',
             sizes: '192x192',
-            type: 'image/png',
+            type: 'image/jpeg',
             purpose: 'any'
           },
           {
-            src: 'icon-512.png',
+            src: 'oslLogo.jpeg',
             sizes: '512x512',
-            type: 'image/png',
+            type: 'image/jpeg',
             purpose: 'any'
           },
           {
-            src: 'icon-512.png',
+            src: 'oslLogo.jpeg',
             sizes: '512x512',
-            type: 'image/png',
+            type: 'image/jpeg',
             purpose: 'maskable'
-          },
-          {
-            src: 'icon.svg',
-            sizes: 'any',
-            type: 'image/svg+xml',
-            purpose: 'any'
           }
         ]
       }

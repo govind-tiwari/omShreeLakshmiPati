@@ -1,5 +1,5 @@
 -- ============================================================
---  OSL WATERPROOFING SALUTATION & CHEMICALS — SUPABASE SCHEMA
+--  OSL WATERPROOFING SOLUTION & CHEMICALS — SUPABASE SCHEMA
 --  Run this in: Supabase Dashboard → SQL Editor → Run
 -- ============================================================
 
@@ -10,7 +10,7 @@ create extension if not exists "pgcrypto";
 
 create table if not exists company (
   id          uuid primary key default gen_random_uuid(),
-  name        text default 'OSL Waterproofing Salutation & Chemicals',
+  name        text default 'OSL Waterproofing Solution & Chemicals',
   tagline     text default 'Leading Waterproofing Solutions in Patna',
   about       text,
   vision      text,
@@ -237,9 +237,9 @@ create policy "auth all inquiries"                 on inquiries                f
 
 insert into company (name, tagline, about, vision, mission, phone1, phone2, email, address, founded, projects, clients, experience)
 values (
-  'OSL Waterproofing Salutation & Chemicals',
+  'OSL Waterproofing Solution & Chemicals',
   'Leading Waterproofing Solutions in Patna',
-  'Founded in 2014, OSL Waterproofing Salutation & Chemicals has rapidly grown into a trusted name in the waterproofing industry. We specialize in innovative and reliable waterproofing solutions tailored to meet the unique needs of each client.',
+  'Founded in 2014, OSL Waterproofing Solution & Chemicals has rapidly grown into a trusted name in the waterproofing industry. We specialize in innovative and reliable waterproofing solutions tailored to meet the unique needs of each client.',
   'To be the premier provider of innovative waterproofing solutions, setting industry standards through quality, innovation, and customer satisfaction.',
   'Deliver exceptional waterproofing services that exceed client expectations through top-tier solutions ensuring long-term protection and durability.',
   '+91-7070996655', '+91-8521703311', 'omshreelakshmipati@gmail.com',
@@ -265,7 +265,7 @@ insert into services (name, icon, description, sort_order) values
 
 insert into testimonials (name, role, text, rating) values
   ('Vikash Kumar',    'Homeowner',          'I hired OSL Waterproofing for my basement and couldn''t be happier. Professional, efficient, and every corner sealed perfectly. No water issues even during heavy rains!', 5),
-  ('Ravi Singh',      'Architect',          'As an architect I need reliable partners. OSL Waterproofing Salutation & Chemicals consistently delivers top-quality waterproofing. Their expertise and attention to detail are unmatched.', 5),
+  ('Ravi Singh',      'Architect',          'As an architect I need reliable partners. OSL Waterproofing Solution & Chemicals consistently delivers top-quality waterproofing. Their expertise and attention to detail are unmatched.', 5),
   ('Manjunath Varma', 'Commercial Owner',   'We needed a robust solution for our building and they exceeded expectations. Their customized approach has kept our premises dry and protected. Highly recommend!', 5),
   ('Ravindra Rai',    'Property Developer', 'Our go-to partner for multiple developments. Innovative techniques, quality materials, always on time and within budget.', 5);
 

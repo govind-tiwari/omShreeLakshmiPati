@@ -70,7 +70,9 @@ export default function AdminPanel({ dbContext, onBack, onLogout }) {
       {/* SIDEBAR */}
       <aside className={`sidebar ${sidebarOpen ? 'open' : ''}`}>
         <div className="sidebar-head">
-          <div className="sidebar-logo">OSL <span>Waterproofing</span></div>
+          <div className="sidebar-logo">
+            <img src="/oslLogo.jpeg" alt="OSL Logo" style={{ height: '40px', display: 'block' }} />
+          </div>
           <div className="sidebar-sub">Admin Panel</div>
         </div>
         <nav className="sidebar-nav">

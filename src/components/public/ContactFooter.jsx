@@ -147,7 +147,7 @@ export function Footer({ company = {}, onAdmin, services = [] }) {
       >
         <motion.div variants={fadeUpVariant} className="footer-brand">
           <div style={{ fontFamily: 'var(--fd)', fontSize: '1.1rem', fontWeight: 700, color: 'var(--white)' }}>
-            OSL <span style={{ color: 'var(--amber)' }}>Waterproofing Salutation & Chemicals</span>
+            OSL <span style={{ color: 'var(--amber)' }}>Waterproofing Solution & Chemicals</span>
           </div>
           <p>Leading waterproofing service provider in Patna, Bihar — delivering cost-effective, durable solutions for every structure since {company.founded || '2014'}.</p>
         </motion.div>
@@ -172,7 +172,7 @@ export function Footer({ company = {}, onAdmin, services = [] }) {
         </motion.div>
       </motion.div>
       <div className="footer-bottom">
-        <p>© {new Date().getFullYear()} OSL Waterproofing Salutation & Chemicals. All rights reserved.</p>
+        <p>© {new Date().getFullYear()} OSL Waterproofing Solution & Chemicals. All rights reserved.</p>
         <button className="btn btn-ghost btn-xs clickable" style={{ color: 'var(--steel)' }} onClick={onAdmin}>
           Admin Login
         </button>

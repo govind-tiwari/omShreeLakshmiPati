@@ -34,7 +34,9 @@ export default function Login({ onLogin, onBack }) {
   return (
     <div className="login-wrapper">
       <div className="login-card">
-        <div className="login-logo">OSL <span>Waterproofing</span></div>
+        <div className="login-logo">
+          <img src="/oslLogo.jpeg" alt="OSL Logo" style={{ height: '60px', margin: '0 auto 1rem', display: 'block' }} />
+        </div>
         <div className="login-sub">Admin Panel · Enter credentials to continue</div>
         {err && <div className="login-error">{err}</div>}
         <div className="form-group">

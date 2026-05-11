@@ -50,7 +50,7 @@ export const buildInvoiceText = (order, client, items) => {
   const lines = lineItems.map(i => `  • ${i.name} × ${i.qty} = ${fmt(i.qty * i.price)}`).join('\n')
   return (
     `Dear ${client.name},\n\n` +
-    `Thank you for choosing OSL Waterproofing Salutation & Chemicals!\n\n` +
+    `Thank you for choosing OSL Waterproofing Solution & Chemicals!\n\n` +
     `📋 INVOICE: ${order.invoice_no}\n` +
     `📅 Date: ${fmtDate(order.date)} | Due: ${fmtDate(order.due_date)}\n\n` +
     `Services:\n${lines}\n\n` +
@@ -60,7 +60,7 @@ export const buildInvoiceText = (order, client, items) => {
     `Status: ${order.status}\n\n` +
     `📞 +91-7070996655\n` +
     `📧 omshreelakshmipati@gmail.com\n\n` +
-    `Thank you! 🙏\n— OSL Waterproofing Salutation & Chemicals`
+    `Thank you! 🙏\n— OSL Waterproofing Solution & Chemicals`
   )
 }
 
@@ -68,12 +68,12 @@ export const buildInvoiceText = (order, client, items) => {
 export const buildPayslipText = (emp, sal) =>
   `Dear ${emp.name},\n\n` +
   `Salary Slip — ${sal.month} ${sal.year}\n\n` +
-  `🏢 OSL Waterproofing Salutation & Chemicals\n` +
+  `🏢 OSL Waterproofing Solution & Chemicals\n` +
   `Employee: ${emp.name} | Role: ${emp.role}\n\n` +
   `💰 Gross: ${fmt(sal.amount)} | Deductions: ₹0 | Net Pay: ${fmt(sal.amount)}\n` +
   `Mode: ${sal.mode || 'Bank Transfer'}` +
   `${sal.paid_date ? '\nDate: ' + fmtDate(sal.paid_date) : '\nStatus: Pending'}\n\n` +
-  `Thank you for your dedication! 🙏\n— OSL Waterproofing Salutation & Chemicals`
+  `Thank you for your dedication! 🙏\n— OSL Waterproofing Solution & Chemicals`
 
 // ── Reminder text ────────────────────────────────────────────
 export const buildReminderText = (client, order) => {
@@ -81,7 +81,7 @@ export const buildReminderText = (client, order) => {
   const tot = items.reduce((s, i) => s + Number(i.qty) * Number(i.price), 0) * 1.18
   return (
     `Dear ${client.name},\n\n` +
-    `Reminder from OSL Waterproofing Salutation & Chemicals.\n\n` +
+    `Reminder from OSL Waterproofing Solution & Chemicals.\n\n` +
     `Payment of ${fmt(Math.round(tot))} for Invoice ${order.invoice_no} ` +
     `is due on ${fmtDate(order.due_date)}.\n\n` +
     `Please arrange payment at your earliest convenience.\n\n` +

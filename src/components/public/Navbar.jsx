@@ -36,7 +36,7 @@ export default function Navbar() {
         className={`navbar${scrolled ? ' scrolled' : ''}`}
       >
         <div className="navbar-logo" onClick={() => go('home')}>
-          OSL <span>Waterproofing</span>
+          <img src="/oslLogo.jpeg" alt="OSL Logo" style={{ height: '40px', display: 'block' }} />
         </div>
         
         <ul className="navbar-links">

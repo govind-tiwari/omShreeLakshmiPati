@@ -266,8 +266,7 @@ select.form-input-modal option { background: var(--card); }
   z-index: 110;
 }
 .sidebar-head { padding: 1.35rem 1.2rem; border-bottom: 1px solid var(--border); }
-.sidebar-logo { font-family: var(--fd); font-size: 0.92rem; font-weight: 700; color: var(--white); }
-.sidebar-logo span { color: var(--amber); }
+.sidebar-logo { display: flex; align-items: center; }
 .sidebar-sub { font-size: 0.62rem; color: var(--steel); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 2px; }
 .sidebar-nav { padding: 0.7rem; display: flex; flex-direction: column; gap: 2px; flex: 1; }
 .sidebar-sep { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--steel); padding: 0.7rem 0.7rem 0.2rem; }
@@ -352,8 +351,7 @@ select.form-input-modal option { background: var(--card); }
   transition: box-shadow 0.3s;
 }
 .navbar.scrolled { box-shadow: 0 4px 30px rgba(0,0,0,0.4); }
-.navbar-logo { font-family: var(--fd); font-size: 1.05rem; font-weight: 700; cursor: pointer; color: var(--white); }
-.navbar-logo span { color: var(--amber); }
+.navbar-logo { display: flex; align-items: center; cursor: pointer; }
 .navbar-links { display: flex; gap: 1.75rem; list-style: none; }
 .navbar-links a { color: var(--steel-l); text-decoration: none; font-size: 0.83rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; transition: color 0.2s; }
 .navbar-links a:hover { color: var(--amber); }
@@ -501,8 +499,7 @@ select.form-input-modal option { background: var(--card); }
 /* Login */
 .login-wrapper { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #040c18 0%, #0a1628 100%); }
 .login-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--rl); padding: 2.75rem; width: 100%; max-width: 400px; box-shadow: 0 24px 80px rgba(0,0,0,0.5); }
-.login-logo { font-family: var(--fd); font-size: 1.25rem; font-weight: 700; text-align: center; margin-bottom: 0.4rem; color: var(--white); }
-.login-logo span { color: var(--amber); }
+.login-logo { display: flex; justify-content: center; margin-bottom: 0.4rem; }
 .login-sub { text-align: center; color: var(--steel); font-size: 0.83rem; margin-bottom: 2.25rem; }
 .login-error { background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.25); color: #fca5a5; padding: 0.7rem 0.9rem; border-radius: var(--r); font-size: 0.83rem; margin-bottom: 0.9rem; }
 

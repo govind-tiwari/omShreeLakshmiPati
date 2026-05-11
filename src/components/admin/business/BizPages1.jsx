@@ -220,8 +220,8 @@ export function BizClients({ dbContext, toast }) {
                   </div>
                   <div className="mobile-card-actions">
                     <button className="btn btn-ghost btn-xs" onClick={() => open(c)}>✏️ Edit</button>
-                    <button className="btn btn-wa btn-xs" onClick={() => sendWA(c.phone, `Dear ${c.name}, greetings from OSL Waterproofing Salutation & Chemicals! 🙏`)}>💬</button>
-                    <button className="btn btn-mail btn-xs" onClick={() => sendMail(c.email, 'Greetings', `Dear ${c.name},\n\nThank you for being our valued client.\n\n📞 +91-7070996655\n\nOSL Waterproofing Salutation & Chemicals`)}>📧</button>
+                    <button className="btn btn-wa btn-xs" onClick={() => sendWA(c.phone, `Dear ${c.name}, greetings from OSL Waterproofing Solution & Chemicals! 🙏`)}>💬</button>
+                    <button className="btn btn-mail btn-xs" onClick={() => sendMail(c.email, 'Greetings', `Dear ${c.name},\n\nThank you for being our valued client.\n\n📞 +91-7070996655\n\nOSL Waterproofing Solution & Chemicals`)}>📧</button>
                     <button className="btn btn-danger btn-xs" onClick={() => setDel(c.id)}>🗑️</button>
                   </div>
                 </div>
@@ -246,8 +246,8 @@ export function BizClients({ dbContext, toast }) {
                       <td>
                         <div className="action-row">
                           <button className="btn btn-ghost btn-xs" onClick={() => open(c)}>✏️</button>
-                          <button className="btn btn-wa btn-xs" onClick={() => sendWA(c.phone, `Dear ${c.name}, greetings from OSL Waterproofing Salutation & Chemicals! 🙏`)}>💬</button>
-                          <button className="btn btn-mail btn-xs" onClick={() => sendMail(c.email, 'Greetings', `Dear ${c.name},\n\nThank you for being our valued client.\n\n📞 +91-7070996655\n\nOSL Waterproofing Salutation & Chemicals`)}>📧</button>
+                          <button className="btn btn-wa btn-xs" onClick={() => sendWA(c.phone, `Dear ${c.name}, greetings from OSL Waterproofing Solution & Chemicals! 🙏`)}>💬</button>
+                          <button className="btn btn-mail btn-xs" onClick={() => sendMail(c.email, 'Greetings', `Dear ${c.name},\n\nThank you for being our valued client.\n\n📞 +91-7070996655\n\nOSL Waterproofing Solution & Chemicals`)}>📧</button>
                           <button className="btn btn-danger btn-xs" onClick={() => setDel(c.id)}>🗑️</button>
                         </div>
                       </td>
@@ -579,7 +579,7 @@ export function BizInquiries({ dbContext, toast, setPage }) {
     if (!quoteModal.phone) return toast('No phone number')
     try { await saveInquiry({ id: quoteModal.id, quoted_price: quotePrice, quoted_warranty: quoteWarranty }) } catch(e) {}
     const sqftInfo = quoteSqft ? ` (${quoteSqft} sqft × Rs. ${quotePrice}/sqft)` : ''
-    const msg = `Hi ${quoteModal.name},\n\nThank you for contacting OSL Waterproofing Salutation & Chemicals regarding ${quoteModal.service || 'our services'}.\n\nBased on your request, our estimated quote is *Rs. ${quoteTotal.toLocaleString('en-IN')}*${sqftInfo}.\n\nDetails: ${quoteDetails}${quoteWarranty ? `\nWarranty: ${quoteWarranty}` : ''}\n\nPlease let us know if you'd like to proceed! 🙏`
+    const msg = `Hi ${quoteModal.name},\n\nThank you for contacting OSL Waterproofing Solution & Chemicals regarding ${quoteModal.service || 'our services'}.\n\nBased on your request, our estimated quote is *Rs. ${quoteTotal.toLocaleString('en-IN')}*${sqftInfo}.\n\nDetails: ${quoteDetails}${quoteWarranty ? `\nWarranty: ${quoteWarranty}` : ''}\n\nPlease let us know if you'd like to proceed! 🙏`
     sendWA(quoteModal.phone, msg)
     setQuoteModal(null)
   }
@@ -588,8 +588,8 @@ export function BizInquiries({ dbContext, toast, setPage }) {
     if (!quoteModal.email) return toast('No email')
     try { await saveInquiry({ id: quoteModal.id, quoted_price: quotePrice, quoted_warranty: quoteWarranty }) } catch(e) {}
     const sqftInfo = quoteSqft ? ` (${quoteSqft} sqft × Rs. ${quotePrice}/sqft)` : ''
-    const msg = `Hi ${quoteModal.name},\n\nThank you for contacting OSL Waterproofing Salutation & Chemicals regarding ${quoteModal.service || 'our services'}.\n\nBased on your request, our estimated quote is Rs. ${quoteTotal.toLocaleString('en-IN')}${sqftInfo}.\n\nDetails: ${quoteDetails}${quoteWarranty ? `\nWarranty: ${quoteWarranty}` : ''}\n\nPlease let us know if you'd like to proceed!\n\nBest Regards,\nOSL Waterproofing Salutation & Chemicals`
-    sendMail(quoteModal.email, 'Quote from OSL Waterproofing Salutation & Chemicals', msg)
+    const msg = `Hi ${quoteModal.name},\n\nThank you for contacting OSL Waterproofing Solution & Chemicals regarding ${quoteModal.service || 'our services'}.\n\nBased on your request, our estimated quote is Rs. ${quoteTotal.toLocaleString('en-IN')}${sqftInfo}.\n\nDetails: ${quoteDetails}${quoteWarranty ? `\nWarranty: ${quoteWarranty}` : ''}\n\nPlease let us know if you'd like to proceed!\n\nBest Regards,\nOSL Waterproofing Solution & Chemicals`
+    sendMail(quoteModal.email, 'Quote from OSL Waterproofing Solution & Chemicals', msg)
     setQuoteModal(null)
   }
   const printQuote = () => {

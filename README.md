@@ -1,4 +1,4 @@
-# OSL Waterproofing Salutation & Chemicals
+# OSL Waterproofing Solution & Chemicals
 ### Full-Stack Business Website — React + Vite + Supabase + Vercel
 
 ---

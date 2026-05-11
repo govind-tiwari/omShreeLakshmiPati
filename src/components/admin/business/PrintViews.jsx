@@ -59,7 +59,8 @@ export function InvoiceView({ order, client }) {
         <span>📍 Ground Floor S/O- JAGNNATH OJHA, P.S.- Ramkrishana Nagar... Patna</span>
       </div>
       <div class="dark-shape">
-        <div class="co-name">OSL WATERPROOFING SALUTATION &amp; CHEMICALS</div>
+        <img src="/oslLogo.jpeg" alt="OSL Logo" style="height:45px;display:block;margin-bottom:8px">
+        <div class="co-name">OSL WATERPROOFING SOLUTION &amp; CHEMICALS</div>
         <div class="co-det">GSTIN: ${companyGstin}<br>State: ${companyState}</div>
       </div>
     </div>
@@ -130,7 +131,7 @@ export function InvoiceView({ order, client }) {
         <div class="words-lbl">Terms And Conditions</div>
         <div class="terms">Thank you for doing business with us.</div>
         
-        <div style="font-size:.75rem;margin-top:2rem">For: OSL WATERPROOFING SALUTATION &amp; CHEMICALS</div>
+        <div style="font-size:.75rem;margin-top:2rem">For: OSL WATERPROOFING SOLUTION &amp; CHEMICALS</div>
         <div class="sig-area">
           <div style="height:50px"></div>
           <div class="sig-line">Authorized Signatory</div>
@@ -159,7 +160,8 @@ export function InvoiceView({ order, client }) {
             <span>📞 7070996655</span><span>✉️ omshreelakshmipati@gmail.com</span>
           </div>
           <div style={{ background: '#2a303e', color: '#fff', padding: '1.5rem', position: 'absolute', top: 0, left: 0, width: '55%', borderBottomRightRadius: '40px', borderTopLeftRadius: '4px', boxShadow: '2px 2px 5px rgba(0,0,0,0.2)' }}>
-            <div style={{ fontSize: '1.1rem', fontWeight: 700, marginBottom: '.3rem', letterSpacing: '1px' }}>OSL WATERPROOFING SALUTATION & CHEMICALS</div>
+            <img src="/oslLogo.jpeg" alt="OSL Logo" style={{ height: '45px', display: 'block', marginBottom: '8px' }} />
+            <div style={{ fontSize: '1.1rem', fontWeight: 700, marginBottom: '.3rem', letterSpacing: '1px' }}>OSL WATERPROOFING SOLUTION & CHEMICALS</div>
             <div style={{ fontSize: '.65rem', color: '#ddd', lineHeight: 1.5 }}>GSTIN: {companyGstin}<br/>State: {companyState}</div>
           </div>
         </div>
@@ -225,7 +227,7 @@ export function InvoiceView({ order, client }) {
             <div style={{ color: '#da2128', fontSize: '.85rem', fontWeight: 600, marginBottom: '.3rem' }}>Terms And Conditions</div>
             <div style={{ fontSize: '.7rem', color: '#333', marginBottom: '2rem' }}>Thank you for doing business with us.</div>
             
-            <div style={{ fontSize: '.75rem', marginTop: '2rem' }}>For: OSL WATERPROOFING SALUTATION & CHEMICALS</div>
+            <div style={{ fontSize: '.75rem', marginTop: '2rem' }}>For: OSL WATERPROOFING SOLUTION & CHEMICALS</div>
             <div style={{ marginTop: '3rem', textAlign: 'center', width: '200px' }}>
               <div style={{ borderTop: '1px solid #1a1a1a', paddingTop: '.4rem', fontSize: '.8rem', fontWeight: 700 }}>Authorized Signatory</div>
             </div>
@@ -269,9 +271,12 @@ export function PayslipView({ emp, sal }) {
       @media print{body{padding:0}}
     </style></head><body>
     <div class="h">
-      <div>
-        <div style="font-size:1.05rem;font-weight:800">OSL <span style="color:#e8923a">Waterproofing</span></div>
-        <div style="font-size:.77rem;opacity:.8;margin-top:3px">Payslip — ${sal.month} ${sal.year}</div>
+      <div style="display:flex;gap:15px;align-items:center">
+        <img src="/oslLogo.jpeg" alt="OSL Logo" style="height:40px;border-radius:4px">
+        <div>
+          <div style="font-size:1.05rem;font-weight:800">OSL <span style="color:#e8923a">Waterproofing</span></div>
+          <div style="font-size:.77rem;opacity:.8;margin-top:3px">Payslip — ${sal.month} ${sal.year}</div>
+        </div>
       </div>
       <div style="text-align:right;font-size:.82rem;opacity:.9">
         ${sal.paid ? '✓ Paid' : 'Pending'}${sal.paid_date ? '<br>' + fmtDate(sal.paid_date) : ''}
@@ -287,7 +292,7 @@ export function PayslipView({ emp, sal }) {
     <div class="row"><span>Allowances</span><span>₹0</span></div>
     <div class="row"><span>Deductions</span><span>₹0</span></div>
     <div class="row"><span>Net Pay</span><span>${fmt(sal.amount)}</span></div>
-    <p style="font-size:.7rem;color:#888;text-align:center;margin-top:1rem">Computer generated payslip · OSL Waterproofing Salutation & Chemicals</p>
+    <p style="font-size:.7rem;color:#888;text-align:center;margin-top:1rem">Computer generated payslip · OSL Waterproofing Solution & Chemicals</p>
     </body></html>`)
     w.document.close(); w.focus(); w.print()
   }
@@ -296,9 +301,12 @@ export function PayslipView({ emp, sal }) {
     <div>
       <div style={{ background: '#fff', color: '#1a1a1a', borderRadius: 'var(--r)', padding: '1.75rem', fontFamily: 'DM Sans, sans-serif' }}>
         <div style={{ background: '#0a1628', color: '#fff', padding: '1.25rem', borderRadius: 'var(--r)', marginBottom: '1.25rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <div>
-            <div style={{ fontWeight: 800, fontSize: '1.05rem' }}>OSL <span style={{ color: '#e8923a' }}>Waterproofing</span></div>
-            <div style={{ fontSize: '.77rem', opacity: .8, marginTop: 3 }}>Payslip — {sal.month} {sal.year}</div>
+          <div style={{ display: 'flex', gap: '15px', alignItems: 'center' }}>
+            <img src="/oslLogo.jpeg" alt="OSL Logo" style={{ height: '40px', borderRadius: '4px' }} />
+            <div>
+              <div style={{ fontWeight: 800, fontSize: '1.05rem' }}>OSL <span style={{ color: '#e8923a' }}>Waterproofing</span></div>
+              <div style={{ fontSize: '.77rem', opacity: .8, marginTop: 3 }}>Payslip — {sal.month} {sal.year}</div>
+            </div>
           </div>
           <div style={{ textAlign: 'right', fontSize: '.83rem', opacity: .9 }}>
             {sal.paid ? <span style={{ color: '#22c55e' }}>✓ Paid</span> : <span style={{ color: '#eab308' }}>Pending</span>}
@@ -356,10 +364,11 @@ export function WarrantyView({ order, client }) {
     <div class="watermark">WARRANTY CERTIFICATE</div>
     <div class="content">
       <div class="center mb-2">
+        <img src="/oslLogo.jpeg" alt="OSL Logo" style="height:60px;display:block;margin:0 auto 10px;border-radius:4px">
         <span class="bg-yellow bold-italic" style="font-size: 1.1rem">WARRANTY CERTIFICATE</span>
       </div>
       <div class="center mb-1">
-        <span class="bg-red bold-italic" style="font-size: 1.4rem; letter-spacing: 1px;">OSL WATERPROOFING SALUTATION &amp; CHEMICALS</span>
+        <span class="bg-red bold-italic" style="font-size: 1.4rem; letter-spacing: 1px;">OSL WATERPROOFING SOLUTION &amp; CHEMICALS</span>
       </div>
       <div class="center bold-italic mb-1">Khemanichak Patna-27</div>
       <div class="center mb-2">7070996655</div>
@@ -376,7 +385,7 @@ export function WarrantyView({ order, client }) {
       
       <div class="grid-2 bold-italic mb-4" style="font-size: 1.1rem">
         <div>Warranty Period - ${order.warranty || 'N/A'}</div>
-        <div>Work given by - OSL Waterproofing Salutation & Chemicals</div>
+        <div>Work given by - OSL Waterproofing Solution & Chemicals</div>
         <div style="grid-column: 1 / 3">Work done - ${workDone}</div>
       </div>
       
@@ -396,7 +405,7 @@ export function WarrantyView({ order, client }) {
       <div class="flex-between bold-italic" style="font-size: 1.1rem; align-items: flex-start;">
         <div>
           <div class="mb-2">Warranty given by,</div>
-          <div class="mb-4" style="font-style: normal;">OSL WATERPROOFING SALUTATION &amp; CHEMICALS</div>
+          <div class="mb-4" style="font-style: normal;">OSL WATERPROOFING SOLUTION &amp; CHEMICALS</div>
           <div style="margin-top: 3rem; border-top: 1px solid #000; display: inline-block; padding-top: 5px; font-style: normal;">Authorized Signatory</div>
         </div>
         <div>
@@ -408,7 +417,7 @@ export function WarrantyView({ order, client }) {
     w.document.close(); w.focus(); setTimeout(() => w.print(), 200)
   }
 
-  const waText = `*WARRANTY CERTIFICATE*\n\nHi ${client.name},\nThis certifies that the waterproofing work at your property is covered by our guarantee.\n\n*Invoice No:* ${order.invoice_no}\n*Date:* ${fmtDate(order.date)}\n*Warranty Period:* ${order.warranty}\n\nThank you for choosing OSL Waterproofing Salutation & Chemicals! 🙏`
+  const waText = `*WARRANTY CERTIFICATE*\n\nHi ${client.name},\nThis certifies that the waterproofing work at your property is covered by our guarantee.\n\n*Invoice No:* ${order.invoice_no}\n*Date:* ${fmtDate(order.date)}\n*Warranty Period:* ${order.warranty}\n\nThank you for choosing OSL Waterproofing Solution & Chemicals! 🙏`
 
   return (
     <div>
@@ -420,10 +429,11 @@ export function WarrantyView({ order, client }) {
         
         <div style={{ position: 'relative', zIndex: 1 }}>
           <div style={{ textAlign: 'center', marginBottom: '1.5rem' }}>
+            <img src="/oslLogo.jpeg" alt="OSL Logo" style={{ height: '60px', display: 'block', margin: '0 auto 10px', borderRadius: '4px' }} />
             <span style={{ backgroundColor: 'yellow', padding: '2px 8px', fontWeight: 'bold', fontStyle: 'italic', fontSize: '1.1rem' }}>WARRANTY CERTIFICATE</span>
           </div>
           <div style={{ textAlign: 'center', marginBottom: '0.5rem' }}>
-            <span style={{ backgroundColor: 'red', padding: '4px 12px', fontWeight: 'bold', fontStyle: 'italic', fontSize: '1.4rem', letterSpacing: '1px' }}>OSL WATERPROOFING SALUTATION & CHEMICALS</span>
+            <span style={{ backgroundColor: 'red', padding: '4px 12px', fontWeight: 'bold', fontStyle: 'italic', fontSize: '1.4rem', letterSpacing: '1px' }}>OSL WATERPROOFING SOLUTION & CHEMICALS</span>
           </div>
           <div style={{ textAlign: 'center', fontWeight: 'bold', fontStyle: 'italic', marginBottom: '0.5rem' }}>Khemanichak Patna-27</div>
           <div style={{ textAlign: 'center', marginBottom: '1.5rem' }}>7070996655</div>
@@ -440,7 +450,7 @@ export function WarrantyView({ order, client }) {
           
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', rowGap: '1.5rem', fontWeight: 'bold', fontStyle: 'italic', marginBottom: '3rem', fontSize: '1.1rem' }}>
             <div>Warranty Period - {order.warranty || 'N/A'}</div>
-            <div>Work given by - OSL Waterproofing Salutation & Chemicals</div>
+            <div>Work given by - OSL Waterproofing Solution & Chemicals</div>
             <div style={{ gridColumn: '1 / 3' }}>Work done - {workDone}</div>
           </div>
           
@@ -460,7 +470,7 @@ export function WarrantyView({ order, client }) {
           <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 'bold', fontStyle: 'italic', fontSize: '1.1rem', alignItems: 'flex-start' }}>
             <div>
               <div style={{ marginBottom: '1.5rem' }}>Warranty given by,</div>
-              <div style={{ marginBottom: '3rem', fontStyle: 'normal' }}>OSL WATERPROOFING SALUTATION & CHEMICALS</div>
+              <div style={{ marginBottom: '3rem', fontStyle: 'normal' }}>OSL WATERPROOFING SOLUTION & CHEMICALS</div>
               <div style={{ marginTop: '3rem', borderTop: '1px solid #000', display: 'inline-block', paddingTop: '5px', fontStyle: 'normal' }}>Authorized Signatory</div>
             </div>
             <div>
@@ -492,11 +502,9 @@ export function QuoteView({ inquiry, quotePrice, quoteSqft, quoteTotal, quoteDet
         {/* Header */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', borderBottom: '2px solid #ddd', paddingBottom: '1rem', marginBottom: '1.5rem' }}>
           <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
-            <div style={{ width: '80px', height: '80px', background: '#0a1628', borderRadius: '4px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontWeight: 800, textAlign: 'center', lineHeight: 1.2 }}>
-              OSL<br/><span style={{fontSize:'0.6rem', color:'#e8923a'}}>WATERPROOFING</span>
-            </div>
+            <img src="/oslLogo.jpeg" alt="OSL Logo" style={{ width: '80px', height: '80px', objectFit: 'cover', borderRadius: '4px' }} />
             <div>
-              <div style={{ fontSize: '1.2rem', fontWeight: 800, color: '#0a1628' }}>OSL WATERPROOFING SALUTATION & CHEMICALS</div>
+              <div style={{ fontSize: '1.2rem', fontWeight: 800, color: '#0a1628' }}>OSL WATERPROOFING SOLUTION & CHEMICALS</div>
               <div style={{ fontSize: '.75rem', color: '#555', lineHeight: 1.5 }}>
                 Bihari G KHEMNICHK<br/>
                 PATNA 800027<br/>
@@ -581,7 +589,7 @@ export function QuoteView({ inquiry, quotePrice, quoteSqft, quoteTotal, quoteDet
 
           <div style={{ display: 'flex', justifyContent: 'flex-end', textAlign: 'center', marginTop: '2rem' }}>
             <div>
-              <div style={{ fontWeight: 800, marginBottom: '3rem' }}>For, OSL WATERPROOFING SALUTATION &amp; CHEMICALS</div>
+              <div style={{ fontWeight: 800, marginBottom: '3rem' }}>For, OSL WATERPROOFING SOLUTION &amp; CHEMICALS</div>
               <div style={{ borderTop: '1px solid #1a1a1a', paddingTop: '.5rem', display: 'inline-block' }}>AUTHORIZED SIGNATURE</div>
             </div>
           </div>
