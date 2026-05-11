@@ -1,4 +1,4 @@
-# Om Shree Lakshmipati Enterprises
+# OSL Waterproofing Salutation & Chemicals
 ### Full-Stack Business Website — React + Vite + Supabase + Vercel
 
 ---

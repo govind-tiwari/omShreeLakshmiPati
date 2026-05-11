@@ -1,5 +1,5 @@
 -- ============================================================
---  OM SHREE LAKSHMIPATI — SUPABASE SCHEMA
+--  OSL WATERPROOFING SALUTATION & CHEMICALS — SUPABASE SCHEMA
 --  Run this in: Supabase Dashboard → SQL Editor → Run
 -- ============================================================
 
@@ -10,14 +10,14 @@ create extension if not exists "pgcrypto";
 
 create table if not exists company (
   id          uuid primary key default gen_random_uuid(),
-  name        text default 'Om Shree Lakshmipati Enterprises',
+  name        text default 'OSL Waterproofing Salutation & Chemicals',
   tagline     text default 'Leading Waterproofing Solutions in Patna',
   about       text,
   vision      text,
   mission     text,
   phone1      text default '+91-7070996655',
   phone2      text default '+91-8521703311',
-  email       text default 'omshreelakshmipati@gmail.com',
+  email       text default 'oslwaterproofingsalutation@gmail.com',
   address     text,
   founded     text default '2014',
   projects    text default '500+',
@@ -237,12 +237,12 @@ create policy "auth all inquiries"                 on inquiries                f
 
 insert into company (name, tagline, about, vision, mission, phone1, phone2, email, address, founded, projects, clients, experience)
 values (
-  'Om Shree Lakshmipati Enterprises',
+  'OSL Waterproofing Salutation & Chemicals',
   'Leading Waterproofing Solutions in Patna',
-  'Founded in 2014, Om Shree Lakshmipati Enterprises has rapidly grown into a trusted name in the waterproofing industry. We specialize in innovative and reliable waterproofing solutions tailored to meet the unique needs of each client.',
+  'Founded in 2014, OSL Waterproofing Salutation & Chemicals has rapidly grown into a trusted name in the waterproofing industry. We specialize in innovative and reliable waterproofing solutions tailored to meet the unique needs of each client.',
   'To be the premier provider of innovative waterproofing solutions, setting industry standards through quality, innovation, and customer satisfaction.',
   'Deliver exceptional waterproofing services that exceed client expectations through top-tier solutions ensuring long-term protection and durability.',
-  '+91-7070996655', '+91-8521703311', 'omshreelakshmipati@gmail.com',
+  '+91-7070996655', '+91-8521703311', 'oslwaterproofingsalutation@gmail.com',
   'Khemnichak, East Lakshmi Nagar, Ramkrishan Nagar, Patna, Bihar',
   '2014', '500+', '300+', '10+'
 );
@@ -264,8 +264,8 @@ insert into services (name, icon, description, sort_order) values
   ('Water Tank Contracting',  '⚙️', 'Full contracting for water tank construction and waterproofing.', 7);
 
 insert into testimonials (name, role, text, rating) values
-  ('Vikash Kumar',    'Homeowner',          'I hired Om Shree Lakshmipati for my basement and couldn''t be happier. Professional, efficient, and every corner sealed perfectly. No water issues even during heavy rains!', 5),
-  ('Ravi Singh',      'Architect',          'As an architect I need reliable partners. Om Shree Lakshmipati consistently delivers top-quality waterproofing. Their expertise and attention to detail are unmatched.', 5),
+  ('Vikash Kumar',    'Homeowner',          'I hired OSL Waterproofing for my basement and couldn''t be happier. Professional, efficient, and every corner sealed perfectly. No water issues even during heavy rains!', 5),
+  ('Ravi Singh',      'Architect',          'As an architect I need reliable partners. OSL Waterproofing Salutation & Chemicals consistently delivers top-quality waterproofing. Their expertise and attention to detail are unmatched.', 5),
   ('Manjunath Varma', 'Commercial Owner',   'We needed a robust solution for our building and they exceeded expectations. Their customized approach has kept our premises dry and protected. Highly recommend!', 5),
   ('Ravindra Rai',    'Property Developer', 'Our go-to partner for multiple developments. Innovative techniques, quality materials, always on time and within budget.', 5);
 

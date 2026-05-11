@@ -34,7 +34,7 @@ export default function Login({ onLogin, onBack }) {
   return (
     <div className="login-wrapper">
       <div className="login-card">
-        <div className="login-logo">Om Shree <span>Lakshmipati</span></div>
+        <div className="login-logo">OSL <span>Waterproofing</span></div>
         <div className="login-sub">Admin Panel · Enter credentials to continue</div>
         {err && <div className="login-error">{err}</div>}
         <div className="form-group">

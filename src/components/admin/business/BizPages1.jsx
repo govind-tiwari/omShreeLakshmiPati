@@ -220,8 +220,8 @@ export function BizClients({ dbContext, toast }) {
                   </div>
                   <div className="mobile-card-actions">
                     <button className="btn btn-ghost btn-xs" onClick={() => open(c)}>✏️ Edit</button>
-                    <button className="btn btn-wa btn-xs" onClick={() => sendWA(c.phone, `Dear ${c.name}, greetings from Om Shree Lakshmipati Enterprises! 🙏`)}>💬</button>
-                    <button className="btn btn-mail btn-xs" onClick={() => sendMail(c.email, 'Greetings', `Dear ${c.name},\n\nThank you for being our valued client.\n\n📞 +91-7070996655\n\nOm Shree Lakshmipati Enterprises`)}>📧</button>
+                    <button className="btn btn-wa btn-xs" onClick={() => sendWA(c.phone, `Dear ${c.name}, greetings from OSL Waterproofing Salutation & Chemicals! 🙏`)}>💬</button>
+                    <button className="btn btn-mail btn-xs" onClick={() => sendMail(c.email, 'Greetings', `Dear ${c.name},\n\nThank you for being our valued client.\n\n📞 +91-7070996655\n\nOSL Waterproofing Salutation & Chemicals`)}>📧</button>
                     <button className="btn btn-danger btn-xs" onClick={() => setDel(c.id)}>🗑️</button>
                   </div>
                 </div>
@@ -246,8 +246,8 @@ export function BizClients({ dbContext, toast }) {
                       <td>
                         <div className="action-row">
                           <button className="btn btn-ghost btn-xs" onClick={() => open(c)}>✏️</button>
-                          <button className="btn btn-wa btn-xs" onClick={() => sendWA(c.phone, `Dear ${c.name}, greetings from Om Shree Lakshmipati Enterprises! 🙏`)}>💬</button>
-                          <button className="btn btn-mail btn-xs" onClick={() => sendMail(c.email, 'Greetings', `Dear ${c.name},\n\nThank you for being our valued client.\n\n📞 +91-7070996655\n\nOm Shree Lakshmipati Enterprises`)}>📧</button>
+                          <button className="btn btn-wa btn-xs" onClick={() => sendWA(c.phone, `Dear ${c.name}, greetings from OSL Waterproofing Salutation & Chemicals! 🙏`)}>💬</button>
+                          <button className="btn btn-mail btn-xs" onClick={() => sendMail(c.email, 'Greetings', `Dear ${c.name},\n\nThank you for being our valued client.\n\n📞 +91-7070996655\n\nOSL Waterproofing Salutation & Chemicals`)}>📧</button>
                           <button className="btn btn-danger btn-xs" onClick={() => setDel(c.id)}>🗑️</button>
                         </div>
                       </td>
@@ -534,6 +534,7 @@ export function BizInquiries({ dbContext, toast, setPage }) {
   const [del, setDel] = useState(null)
   const [quoteModal, setQuoteModal] = useState(null)
   const [quotePrice, setQuotePrice] = useState('')
+  const [quoteSqft, setQuoteSqft] = useState('')
   const [quoteWarranty, setQuoteWarranty] = useState('')
   const [quoteDetails, setQuoteDetails] = useState('')
 
@@ -567,14 +568,18 @@ export function BizInquiries({ dbContext, toast, setPage }) {
   const openQuote = (inq) => {
     setQuoteModal(inq)
     setQuotePrice(inq.quoted_price || '')
+    setQuoteSqft('')
     setQuoteWarranty(inq.quoted_warranty || '')
     setQuoteDetails(inq.quoted_details || `Waterproofing for ${inq.service || 'your property'}`)
   }
 
+  const quoteTotal = quotePrice && quoteSqft ? Number(quotePrice) * Number(quoteSqft) : Number(quotePrice || 0)
+
   const doSendQuoteWA = async () => {
     if (!quoteModal.phone) return toast('No phone number')
     try { await saveInquiry({ id: quoteModal.id, quoted_price: quotePrice, quoted_warranty: quoteWarranty }) } catch(e) {}
-    const msg = `Hi ${quoteModal.name},\n\nThank you for contacting Om Shree Lakshmipati Enterprises regarding ${quoteModal.service || 'our services'}.\n\nBased on your request, our estimated quote is *Rs. ${quotePrice}*.\n\nDetails: ${quoteDetails}${quoteWarranty ? `\nWarranty: ${quoteWarranty}` : ''}\n\nPlease let us know if you'd like to proceed! 🙏`
+    const sqftInfo = quoteSqft ? ` (${quoteSqft} sqft × Rs. ${quotePrice}/sqft)` : ''
+    const msg = `Hi ${quoteModal.name},\n\nThank you for contacting OSL Waterproofing Salutation & Chemicals regarding ${quoteModal.service || 'our services'}.\n\nBased on your request, our estimated quote is *Rs. ${quoteTotal.toLocaleString('en-IN')}*${sqftInfo}.\n\nDetails: ${quoteDetails}${quoteWarranty ? `\nWarranty: ${quoteWarranty}` : ''}\n\nPlease let us know if you'd like to proceed! 🙏`
     sendWA(quoteModal.phone, msg)
     setQuoteModal(null)
   }
@@ -582,8 +587,9 @@ export function BizInquiries({ dbContext, toast, setPage }) {
   const doSendQuoteMail = async () => {
     if (!quoteModal.email) return toast('No email')
     try { await saveInquiry({ id: quoteModal.id, quoted_price: quotePrice, quoted_warranty: quoteWarranty }) } catch(e) {}
-    const msg = `Hi ${quoteModal.name},\n\nThank you for contacting Om Shree Lakshmipati Enterprises regarding ${quoteModal.service || 'our services'}.\n\nBased on your request, our estimated quote is Rs. ${quotePrice}.\n\nDetails: ${quoteDetails}${quoteWarranty ? `\nWarranty: ${quoteWarranty}` : ''}\n\nPlease let us know if you'd like to proceed!\n\nBest Regards,\nOm Shree Lakshmipati Enterprises`
-    sendMail(quoteModal.email, 'Quote from Om Shree Lakshmipati', msg)
+    const sqftInfo = quoteSqft ? ` (${quoteSqft} sqft × Rs. ${quotePrice}/sqft)` : ''
+    const msg = `Hi ${quoteModal.name},\n\nThank you for contacting OSL Waterproofing Salutation & Chemicals regarding ${quoteModal.service || 'our services'}.\n\nBased on your request, our estimated quote is Rs. ${quoteTotal.toLocaleString('en-IN')}${sqftInfo}.\n\nDetails: ${quoteDetails}${quoteWarranty ? `\nWarranty: ${quoteWarranty}` : ''}\n\nPlease let us know if you'd like to proceed!\n\nBest Regards,\nOSL Waterproofing Salutation & Chemicals`
+    sendMail(quoteModal.email, 'Quote from OSL Waterproofing Salutation & Chemicals', msg)
     setQuoteModal(null)
   }
   const printQuote = () => {
@@ -615,10 +621,14 @@ export function BizInquiries({ dbContext, toast, setPage }) {
               <button className="btn btn-ghost" onClick={() => setQuoteModal(null)}>✕ Close</button>
             </div>
             
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '1rem', marginBottom: '1rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr 1fr', gap: '1rem', marginBottom: '1rem' }}>
               <div className="form-group">
-                <label className="form-label">Estimated Price (Rs.)</label>
-                <input className="form-input" type="number" value={quotePrice} onChange={e => setQuotePrice(e.target.value)} placeholder="e.g. 5000" />
+                <label className="form-label">Rate / sqft (Rs.)</label>
+                <input className="form-input" type="number" value={quotePrice} onChange={e => setQuotePrice(e.target.value)} placeholder="e.g. 45" />
+              </div>
+              <div className="form-group">
+                <label className="form-label">Quantity (sqft)</label>
+                <input className="form-input" type="number" value={quoteSqft} onChange={e => setQuoteSqft(e.target.value)} placeholder="e.g. 500" />
               </div>
               <div className="form-group">
                 <label className="form-label">Warranty / Guarantee</label>
@@ -630,9 +640,16 @@ export function BizInquiries({ dbContext, toast, setPage }) {
               </div>
             </div>
 
+            {quotePrice && quoteSqft && (
+              <div style={{ background: 'rgba(234,179,8,.08)', border: '1px solid rgba(234,179,8,.25)', borderRadius: '8px', padding: '.65rem 1rem', marginBottom: '1rem', fontSize: '.85rem', display: 'flex', gap: '2rem', alignItems: 'center' }}>
+                <span style={{ color: 'var(--steel-l)' }}>{quoteSqft} sqft × Rs. {quotePrice}/sqft</span>
+                <span style={{ fontWeight: 700, color: 'var(--amber)', fontSize: '1rem' }}>= Rs. {quoteTotal.toLocaleString('en-IN')}</span>
+              </div>
+            )}
+
             <div style={{ flex: 1, overflowY: 'auto', background: '#f5f7fa', padding: '1rem', borderRadius: '4px' }}>
               <div id="quote-print-area">
-                <QuoteView inquiry={quoteModal} quotePrice={quotePrice} quoteDetails={quoteDetails} />
+                <QuoteView inquiry={quoteModal} quotePrice={quotePrice} quoteSqft={quoteSqft} quoteTotal={quoteTotal} quoteDetails={quoteDetails} />
               </div>
             </div>
 

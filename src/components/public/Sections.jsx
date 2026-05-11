@@ -41,7 +41,7 @@ export function About({ company = {} }) {
         >
           <motion.div variants={fadeUpVariant} className="section-header">
             <div className="section-lbl">About Us</div>
-            <h2 className="section-title">Welcome to <em>Om Shree Lakshmipati</em></h2>
+            <h2 className="section-title">Welcome to <em>OSL Waterproofing</em></h2>
             <p className="section-sub">{company.about}</p>
           </motion.div>
           <motion.div variants={fadeUpVariant} className="about-features">

@@ -70,7 +70,7 @@ export default function AdminPanel({ dbContext, onBack, onLogout }) {
       {/* SIDEBAR */}
       <aside className={`sidebar ${sidebarOpen ? 'open' : ''}`}>
         <div className="sidebar-head">
-          <div className="sidebar-logo">Om Shree <span>Lakshmipati</span></div>
+          <div className="sidebar-logo">OSL <span>Waterproofing</span></div>
           <div className="sidebar-sub">Admin Panel</div>
         </div>
         <nav className="sidebar-nav">
@@ -98,7 +98,7 @@ export default function AdminPanel({ dbContext, onBack, onLogout }) {
           </button>
         </nav>
         <div style={{ padding: '1rem', borderTop: '1px solid var(--border)', fontSize: '.68rem', color: 'var(--steel)', textAlign: 'center' }}>
-          Om Shree Lakshmipati © 2025
+          OSL Waterproofing S&C © 2025
         </div>
       </aside>
 

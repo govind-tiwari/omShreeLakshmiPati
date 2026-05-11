@@ -36,7 +36,7 @@ export default function Navbar() {
         className={`navbar${scrolled ? ' scrolled' : ''}`}
       >
         <div className="navbar-logo" onClick={() => go('home')}>
-          Om Shree <span>Lakshmipati</span>
+          OSL <span>Waterproofing</span>
         </div>
         
         <ul className="navbar-links">

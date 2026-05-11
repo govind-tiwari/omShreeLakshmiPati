@@ -9,7 +9,7 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'icon.svg', 'icon-192.png', 'icon-512.png'],
       manifest: {
-        name: 'Om Shree Lakshmipati Enterprises',
+        name: 'OSL Waterproofing Salutation & Chemicals',
         short_name: 'OSL Waterproofing',
         description: 'Leading Waterproofing Solutions in Patna, Bihar',
         theme_color: '#060f1e',

@@ -87,8 +87,8 @@ export function BizEmployees({ dbContext, toast }) {
                 </div>
                 <div className="mobile-card-actions">
                   <button className="btn btn-ghost btn-xs" onClick={() => open(e)}>✏️ Edit</button>
-                  <button className="btn btn-wa btn-xs" onClick={() => sendWA(e.phone, `Dear ${e.name}, greetings from Om Shree Lakshmipati Enterprises! 🙏`)}>💬</button>
-                  <button className="btn btn-mail btn-xs" onClick={() => sendMail(e.email, 'Message', `Dear ${e.name},\n\nThank you for your continued dedication.\n\nOm Shree Lakshmipati Enterprises`)}>📧</button>
+                  <button className="btn btn-wa btn-xs" onClick={() => sendWA(e.phone, `Dear ${e.name}, greetings from OSL Waterproofing Salutation & Chemicals! 🙏`)}>💬</button>
+                  <button className="btn btn-mail btn-xs" onClick={() => sendMail(e.email, 'Message', `Dear ${e.name},\n\nThank you for your continued dedication.\n\nOSL Waterproofing Salutation & Chemicals`)}>📧</button>
                   <button className="btn btn-danger btn-xs" onClick={() => setDel(e.id)}>🗑️</button>
                 </div>
               </div>
@@ -109,8 +109,8 @@ export function BizEmployees({ dbContext, toast }) {
                     <td>
                       <div className="action-row">
                         <button className="btn btn-ghost btn-xs" onClick={() => open(e)}>✏️</button>
-                        <button className="btn btn-wa btn-xs" onClick={() => sendWA(e.phone, `Dear ${e.name}, greetings from Om Shree Lakshmipati Enterprises! 🙏`)}>💬</button>
-                        <button className="btn btn-mail btn-xs" onClick={() => sendMail(e.email, 'Message', `Dear ${e.name},\n\nThank you for your continued dedication.\n\nOm Shree Lakshmipati Enterprises`)}>📧</button>
+                        <button className="btn btn-wa btn-xs" onClick={() => sendWA(e.phone, `Dear ${e.name}, greetings from OSL Waterproofing Salutation & Chemicals! 🙏`)}>💬</button>
+                        <button className="btn btn-mail btn-xs" onClick={() => sendMail(e.email, 'Message', `Dear ${e.name},\n\nThank you for your continued dedication.\n\nOSL Waterproofing Salutation & Chemicals`)}>📧</button>
                         <button className="btn btn-danger btn-xs" onClick={() => setDel(e.id)}>🗑️</button>
                       </div>
                     </td>
@@ -325,8 +325,8 @@ export function BizNotify({ dbContext }) {
   const sendCustom = (type) => {
     if (!selClient) { alert('Please select a client first'); return }
     const c = (db.clients || []).find(c => c.id === selClient)
-    const m = msg || `Dear ${c.name}, greetings from Om Shree Lakshmipati Enterprises! 🙏`
-    type === 'wa' ? sendWA(c.phone, m) : sendMail(c.email, 'Message from Om Shree Lakshmipati Enterprises', m)
+    const m = msg || `Dear ${c.name}, greetings from OSL Waterproofing Salutation & Chemicals! 🙏`
+    type === 'wa' ? sendWA(c.phone, m) : sendMail(c.email, 'Message from OSL Waterproofing Salutation & Chemicals', m)
   }
 
   return (
@@ -377,15 +377,15 @@ export function BizNotify({ dbContext }) {
           <div className="notify-card-title">🌧️ Monsoon Alert</div>
           <div className="notify-card-desc">Monsoon approaching! Remind all clients to get waterproofing checked before the rains.</div>
           <div className="action-row">
-            <button className="btn btn-wa btn-sm" onClick={() => (db.clients || []).forEach(c => sendWA(c.phone, `Dear ${c.name},\n\n🌧️ Monsoon season is approaching!\n\nGet a FREE waterproofing inspection.\n\n📞 +91-7070996655\n\nOm Shree Lakshmipati Enterprises`))}>💬 Send to All</button>
-            <button className="btn btn-mail btn-sm" onClick={() => (db.clients || []).forEach(c => sendMail(c.email, 'Monsoon Waterproofing Check', `Dear ${c.name},\n\nMonsoon is approaching! Book your FREE inspection now.\n\n+91-7070996655\n\nOm Shree Lakshmipati Enterprises`))}>📧 Email All</button>
+            <button className="btn btn-wa btn-sm" onClick={() => (db.clients || []).forEach(c => sendWA(c.phone, `Dear ${c.name},\n\n🌧️ Monsoon season is approaching!\n\nGet a FREE waterproofing inspection.\n\n📞 +91-7070996655\n\nOSL Waterproofing Salutation & Chemicals`))}>💬 Send to All</button>
+            <button className="btn btn-mail btn-sm" onClick={() => (db.clients || []).forEach(c => sendMail(c.email, 'Monsoon Waterproofing Check', `Dear ${c.name},\n\nMonsoon is approaching! Book your FREE inspection now.\n\n+91-7070996655\n\nOSL Waterproofing Salutation & Chemicals`))}>📧 Email All</button>
           </div>
         </div>
         <div className="notify-card">
           <div className="notify-card-title">🏆 Thank You Messages</div>
           <div className="notify-card-desc">Send appreciation messages to all existing clients for repeat business.</div>
           <div className="action-row">
-            <button className="btn btn-wa btn-sm" onClick={() => (db.clients || []).forEach(c => sendWA(c.phone, `Dear ${c.name}, thank you for choosing Om Shree Lakshmipati Enterprises! Your trust means everything to us. 🙏`))}>💬 Thank All Clients</button>
+            <button className="btn btn-wa btn-sm" onClick={() => (db.clients || []).forEach(c => sendWA(c.phone, `Dear ${c.name}, thank you for choosing OSL Waterproofing Salutation & Chemicals! Your trust means everything to us. 🙏`))}>💬 Thank All Clients</button>
           </div>
         </div>
       </div>
@@ -405,9 +405,9 @@ export function BizNotify({ dbContext }) {
                   </div>
                   <div className="mobile-card-sub">{c.phone}</div>
                   <div className="mobile-card-actions">
-                    <button className="btn btn-wa btn-xs" onClick={() => sendWA(c.phone, `Dear ${c.name}, greetings from Om Shree Lakshmipati Enterprises! 📞 +91-7070996655`)}>💬 Hi</button>
+                    <button className="btn btn-wa btn-xs" onClick={() => sendWA(c.phone, `Dear ${c.name}, greetings from OSL Waterproofing Salutation & Chemicals! 📞 +91-7070996655`)}>💬 Hi</button>
                     {pend.length > 0 && <button className="btn btn-xs" style={{ background: 'var(--yellow-d)', color: 'var(--yellow)', border: '1px solid rgba(234,179,8,.25)' }} onClick={() => sendWA(c.phone, buildReminderText(c, pend[0]))}>💬 Remind</button>}
-                    <button className="btn btn-mail btn-xs" onClick={() => sendMail(c.email, 'Greetings', `Dear ${c.name},\n\nThank you for choosing us!\n\n+91-7070996655\nOm Shree Lakshmipati Enterprises`)}>📧 Mail</button>
+                    <button className="btn btn-mail btn-xs" onClick={() => sendMail(c.email, 'Greetings', `Dear ${c.name},\n\nThank you for choosing us!\n\n+91-7070996655\nOSL Waterproofing Salutation & Chemicals`)}>📧 Mail</button>
                   </div>
                 </div>
               )
@@ -427,9 +427,9 @@ export function BizNotify({ dbContext }) {
                       <td>{pend.length > 0 ? <span className="badge badge-yellow">{pend.length} pending</span> : <span className="badge badge-green">Clear</span>}</td>
                       <td>
                         <div className="action-row">
-                          <button className="btn btn-wa btn-xs" onClick={() => sendWA(c.phone, `Dear ${c.name}, greetings from Om Shree Lakshmipati Enterprises! 📞 +91-7070996655`)}>💬 Hi</button>
+                          <button className="btn btn-wa btn-xs" onClick={() => sendWA(c.phone, `Dear ${c.name}, greetings from OSL Waterproofing Salutation & Chemicals! 📞 +91-7070996655`)}>💬 Hi</button>
                           {pend.length > 0 && <button className="btn btn-xs" style={{ background: 'var(--yellow-d)', color: 'var(--yellow)', border: '1px solid rgba(234,179,8,.25)' }} onClick={() => sendWA(c.phone, buildReminderText(c, pend[0]))}>💬 Remind</button>}
-                          <button className="btn btn-mail btn-xs" onClick={() => sendMail(c.email, 'Greetings', `Dear ${c.name},\n\nThank you for choosing us!\n\n+91-7070996655\nOm Shree Lakshmipati Enterprises`)}>📧</button>
+                          <button className="btn btn-mail btn-xs" onClick={() => sendMail(c.email, 'Greetings', `Dear ${c.name},\n\nThank you for choosing us!\n\n+91-7070996655\nOSL Waterproofing Salutation & Chemicals`)}>📧</button>
                         </div>
                       </td>
                     </tr>

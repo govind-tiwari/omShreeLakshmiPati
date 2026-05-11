@@ -1,13 +1,13 @@
 export const SEED = {
   company: {
-    name: 'Om Shree Lakshmipati Enterprises',
+    name: 'OSL Waterproofing Salutation & Chemicals',
     tagline: 'Leading Waterproofing Solutions in Patna',
-    about: 'Founded in 2014, Om Shree Lakshmipati Enterprises has rapidly grown into a trusted name in the waterproofing industry. We specialize in innovative and reliable waterproofing solutions tailored to meet the unique needs of each client.',
+    about: 'Founded in 2014, OSL Waterproofing Salutation & Chemicals has rapidly grown into a trusted name in the waterproofing industry. We specialize in innovative and reliable waterproofing solutions tailored to meet the unique needs of each client.',
     vision: 'To be the premier provider of innovative waterproofing solutions, setting industry standards through quality, innovation, and customer satisfaction.',
     mission: 'Deliver exceptional waterproofing services that exceed client expectations through top-tier solutions, ensuring long-term protection and durability.',
     phone1: '+91-7070996655',
     phone2: '+91-8521703311',
-    email: 'omshreelakshmipati@gmail.com',
+    email: 'oslwaterproofingsalutation@gmail.com',
     address: 'Khemnichak, East Lakshmi Nagar, Ramkrishan Nagar, Patna, Bihar',
     founded: '2014',
     projects: '500+',
@@ -49,8 +49,8 @@ export const SEED = {
   ],
 
   testimonials: [
-    { id: 1, name: 'Vikash Kumar', role: 'Homeowner', text: 'I hired Om Shree Lakshmipati for my basement and couldn\'t be happier. Professional, efficient, and every corner sealed perfectly. No water issues even during heavy rains!', rating: 5 },
-    { id: 2, name: 'Ravi Singh', role: 'Architect', text: 'As an architect I need reliable partners. Om Shree Lakshmipati consistently delivers top-quality waterproofing. Their expertise and attention to detail are unmatched.', rating: 5 },
+    { id: 1, name: 'Vikash Kumar', role: 'Homeowner', text: 'I hired OSL Waterproofing for my basement and couldn\'t be happier. Professional, efficient, and every corner sealed perfectly. No water issues even during heavy rains!', rating: 5 },
+    { id: 2, name: 'Ravi Singh', role: 'Architect', text: 'As an architect I need reliable partners. OSL Waterproofing Salutation & Chemicals consistently delivers top-quality waterproofing. Their expertise and attention to detail are unmatched.', rating: 5 },
     { id: 3, name: 'Manjunath Varma', role: 'Commercial Owner', text: 'We needed a robust solution for our building and they exceeded expectations. Their customized approach has kept our premises dry and protected. Highly recommend!', rating: 5 },
     { id: 4, name: 'Ravindra Rai', role: 'Property Developer', text: 'Our go-to partner for multiple developments. Innovative techniques, quality materials, always on time and within budget.', rating: 5 },
   ],
