@@ -70,7 +70,7 @@ export function Contact({ company = {}, saveInquiry, services = [] }) {
 
           {/* WhatsApp CTA */}
           <a
-            href={`https://wa.me/91${(company.phone1 || '7070996655').replace(/\D/g, '')}`}
+            href={`https://wa.me/${(company.phone1 || '917070996655').replace(/\D/g, '')}`}
             target="_blank"
             rel="noreferrer"
             className="btn btn-wa clickable"
