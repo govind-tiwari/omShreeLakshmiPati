@@ -15,6 +15,8 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 export const DEFAULT_SITE_URL = 'https://www.waterproofingoslservices.com'
 
 const DEFAULT_NAME = 'OSL Waterproofing Solution & Chemicals'
+// Trading name shown in the site's About text; Google suggests "om shree lakshmipati enterprises patna" (docs/seo/research).
+const ALT_NAME = 'Om Shree Lakshmipati Enterprises'
 const LOGO = { path: '/oslLogo.jpeg', width: 1024, height: 1024 }
 const NAV_LOGO = '/logo-80.webp'
 
@@ -95,11 +97,27 @@ function headTags({ site, path, title, description, type = 'website', image, ima
 
 const businessId = (site) => `${site}/#business`
 
-function businessJsonLd(site, company) {
+function businessJsonLd(site, company, products = []) {
+  const name = company.name || DEFAULT_NAME
   const business = {
     '@type': 'HomeAndConstructionBusiness',
     '@id': businessId(site),
-    name: company.name || DEFAULT_NAME,
+    name,
+    alternateName: name === ALT_NAME ? undefined : ALT_NAME,
+    // Only the verified area. Other cities named in posts are unverified (docs/seo/research/BIHAR_LOCATION_SEARCH_ANALYSIS.md).
+    areaServed: [
+      { '@type': 'City', name: 'Patna' },
+      { '@type': 'State', name: 'Bihar' },
+    ],
+    // Products come from the site_products table, so the catalog matches what the page shows.
+    hasOfferCatalog: products.length ? {
+      '@type': 'OfferCatalog',
+      name: 'Waterproofing chemicals',
+      itemListElement: bySort(products).filter((p) => p.name).map((p) => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Product', name: p.name, category: p.category || undefined },
+      })),
+    } : undefined,
     url: `${site}/`,
     logo: site + LOGO.path,
     image: site + LOGO.path,
@@ -126,7 +144,7 @@ function businessJsonLd(site, company) {
     '@context': 'https://schema.org',
     '@graph': [
       business,
-      { '@type': 'WebSite', '@id': `${site}/#website`, url: `${site}/`, name: company.name || DEFAULT_NAME, publisher: { '@id': businessId(site) } },
+      { '@type': 'WebSite', '@id': `${site}/#website`, url: `${site}/`, name, publisher: { '@id': businessId(site) } },
     ],
   }
 }
@@ -183,11 +201,11 @@ function homeBody(d) {
     <h3>Our Mission</h3><p>${esc(c.mission)}</p>
   </section>
   <section class="section" id="products">
-    <h2 class="section-title">Products We're Providing</h2>
+    <h2 class="section-title">Waterproofing Chemicals in Patna</h2>
     ${cards(d.siteProducts, (p) => `${p.image_url ? `<img src="${esc(p.image_url)}" alt="${esc(p.name)}" loading="lazy" width="280" height="140" />` : ''}<h3>${esc(p.name)}</h3><p>${esc(p.category)}</p><p>${esc(p.description)}</p>`)}
   </section>
   <section class="section" id="services">
-    <h2 class="section-title">Services We're Providing</h2>
+    <h2 class="section-title">Waterproofing Services in Patna, Bihar</h2>
     ${cards(d.services, (s) => `<h3>${esc(s.name)}</h3><p>${esc(s.description)}</p>`)}
   </section>
   <section class="section" id="projects">
@@ -268,7 +286,7 @@ export function buildPages(template, content, site) {
 
   const pages = {}
   pages['index.html'] = page({
-    head: headTags({ site, path: '/', title: HOME_TITLE, description: HOME_DESC, siteName, jsonLd: businessJsonLd(site, company) }),
+    head: headTags({ site, path: '/', title: HOME_TITLE, description: HOME_DESC, siteName, jsonLd: businessJsonLd(site, company, d.siteProducts) }),
     body: content ? homeBody(d) : '',
   })
   // Rewrite target for /blog/* and /admin when no prerendered file exists: default head, no canonical.

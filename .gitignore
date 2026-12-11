@@ -4,3 +4,11 @@ dist
 .env.local
 .DS_Store
 *.log
+
+# Local AI tool state
+.omc/
+.claude/
+tests
+# Issue #1 working reports (not part of the repo); docs/seo/research/ stays tracked for issue #4
+docs
+/seo/research/*.md
