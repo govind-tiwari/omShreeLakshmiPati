@@ -178,8 +178,8 @@ export function useDB() {
       const updated = await DB.updateInquiry(id, rest)
       patch('inquiries', (list) => list.map(i => i.id === id ? updated : i))
     } else {
-      const created = await DB.createInquiry(rest)
-      patch('inquiries', (list) => [created, ...list])
+      // The insert returns no row (see createInquiry); admins see new enquiries on the next admin load.
+      await DB.createInquiry(rest)
     }
   }
   const deleteInquiry = async (id) => {

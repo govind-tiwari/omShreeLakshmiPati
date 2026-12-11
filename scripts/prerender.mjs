@@ -8,8 +8,11 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import {
-  BLOG_LIST_DESC, BLOG_LIST_TITLE, blogDescription, blogPath, blogTitle, plainExcerpt, toSlug, youTubeId,
+  BLOG_LIST_DESC, BLOG_LIST_TITLE, blogDescription, blogHeading, blogPath, blogTitle, esc, plainExcerpt, postHtml,
+  relatedBlogs, toSlug, youTubeId,
 } from '../src/utils/seo.js'
+
+export { esc }
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 export const DEFAULT_SITE_URL = 'https://www.waterproofingoslservices.com'
@@ -21,9 +24,6 @@ const LOGO = { path: '/oslLogo.jpeg', width: 1024, height: 1024 }
 const NAV_LOGO = '/logo-80.webp'
 
 // ── Escaping ─────────────────────────────────────────────────
-const ENTITIES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }
-export const esc = (value = '') => String(value ?? '').replace(/[&<>"']/g, (c) => ENTITIES[c])
-
 // JSON placed inside <script>: escape "<" so stored text can never close the tag.
 export const scriptJson = (value) =>
   JSON.stringify(value)
@@ -182,18 +182,34 @@ const footer = (c) => `<footer class="footer">
   </address>
 </footer>`
 
+// Same list as the Services section in Sections.jsx: links from the home page to every service post.
+const postLinks = (list) => list.map((b) => `<li><a href="${esc(blogPath(b.slug))}">${esc(blogHeading(b))}</a></li>`).join('')
+const serviceGuides = (blogs = []) => {
+  const list = blogs.filter((b) => b.published !== false && toSlug(b.slug))
+  return list.length ? `<nav class="service-guides" aria-label="Service guides"><h3>Read more about each service</h3><ul>${postLinks(list)}</ul></nav>` : ''
+}
+
 function homeBody(d) {
   const c = d.company || {}
   const slide = bySort(d.heroSlides)[0] || { title: 'Expert Waterproofing Contractors', subtitle: 'Serving Patna, Bihar since 2014' }
   const cards = (list, render) => `<ul>${bySort(list).map((x) => `<li>${render(x)}</li>`).join('')}</ul>`
   return `${nav('')}
 <main>
-  <section class="hero" id="home"><div class="hero-content">
-    <p class="hero-badge">Trusted Since ${esc(c.founded || '2014')} · Patna, Bihar</p>
-    <h1 class="hero-title"><em>${esc(slide.title)}</em></h1>
+  <!-- Same structure and inline styles as Hero.jsx: the app replaces this node, and an identical layout means
+       no layout shift and no later, larger LCP entry (the subtitle is the LCP element on mobile). -->
+  <section class="hero" id="home"><div class="hero-grid"></div><div class="hero-content">
+    <div class="hero-badge">Trusted Since ${esc(c.founded || '2014')} · Patna, Bihar</div>
+    <div style="position: relative; height: 140px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.25rem;">
+      <h1 class="hero-title" style="position: absolute; margin: 0;"><em>${esc(slide.title)}</em></h1>
+    </div>
     <p class="hero-subtitle">${esc(slide.subtitle)}</p>
-    <p><a class="btn btn-primary" href="#contact">Get Free Quote</a> <a class="btn btn-outline" href="#services">Our Services</a></p>
-  </div></section>
+    <div class="hero-actions"><a class="btn btn-primary" href="#contact" style="padding: .85rem 2rem; font-size: .9rem;">Get Free Quote</a> <a class="btn btn-outline" href="#services" style="padding: .85rem 2rem; font-size: .9rem;">Our Services</a></div>
+    <div class="hero-stats">
+      <div><div class="hero-stat-num">${esc(c.projects || '500+')}</div><div class="hero-stat-lbl">Projects Done</div></div>
+      <div><div class="hero-stat-num">${esc(c.clients || '300+')}</div><div class="hero-stat-lbl">Happy Clients</div></div>
+      <div><div class="hero-stat-num">${esc(c.experience || '10+')}yrs</div><div class="hero-stat-lbl">Experience</div></div>
+    </div>
+  </div><div class="hero-scroll">scroll ↓</div></section>
   <section class="section" id="about">
     <h2 class="section-title">Welcome to OSL Waterproofing</h2>
     <p class="section-sub">${esc(c.about)}</p>
@@ -207,6 +223,7 @@ function homeBody(d) {
   <section class="section" id="services">
     <h2 class="section-title">Waterproofing Services in Patna, Bihar</h2>
     ${cards(d.services, (s) => `<h3>${esc(s.name)}</h3><p>${esc(s.description)}</p>`)}
+    ${serviceGuides(d.blogs)}
   </section>
   <section class="section" id="projects">
     <h2 class="section-title">Our Latest Projects</h2>
@@ -227,7 +244,7 @@ ${footer(c)}`
 
 function blogListBody(d) {
   const items = (d.blogs || []).map((b) => `<li><article>
-    <h2><a href="${esc(blogPath(b.slug))}">${esc(b.title)}</a></h2>
+    <h2><a href="${esc(blogPath(b.slug))}">${esc(blogHeading(b))}</a></h2>
     <p><time datetime="${esc(isoDate(b.created_at))}">${esc(dateLabel(b.created_at))}</time></p>
     <p>${esc(blogDescription(b))}</p>
   </article></li>`).join('\n  ')
@@ -240,22 +257,20 @@ function blogListBody(d) {
 ${footer(d.company || {})}`
 }
 
-export function contentHtml(text = '') {
-  return String(text).split('\n\n').filter((p) => p.trim()).map((p) => `<p>${esc(p).replace(/\n/g, '<br />')}</p>`).join('\n')
-}
-
 function blogPostBody(d, b) {
+  const related = relatedBlogs(d.blogs, b)
   const yt = youTubeId(b.youtube_url)
   const media = yt
     ? `<p><a href="https://www.youtube.com/watch?v=${yt}"><img src="https://img.youtube.com/vi/${yt}/hqdefault.jpg" width="480" height="360" alt="${esc(b.title)} (video)" /></a></p>`
     : b.image_url ? `<p><img src="${esc(b.image_url)}" alt="${esc(b.title)}" /></p>` : ''
   return `${nav('/')}
 <main><article>
-  <nav aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/blogs">Blog</a> › ${esc(b.title)}</nav>
+  <nav aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/blogs">Blog</a> › ${esc(blogHeading(b))}</nav>
   <p><time datetime="${esc(isoDate(b.created_at))}">${esc(dateLabel(b.created_at))}</time></p>
-  <h1>${esc(b.title)}</h1>
+  <h1>${esc(blogHeading(b))}</h1>
   ${media}
-  ${contentHtml(b.content)}
+  <div class="post-content">${postHtml(b.content, b.title)}</div>
+  ${related.length ? `<nav class="related-posts" aria-label="Related services"><h2>Related waterproofing services</h2><ul>${postLinks(related)}</ul></nav>` : ''}
 </article></main>
 ${footer(d.company || {})}`
 }
@@ -321,7 +336,7 @@ export function buildPages(template, content, site) {
           '@graph': [
             {
               '@type': 'BlogPosting',
-              headline: plainExcerpt(b.title, 110),
+              headline: plainExcerpt(blogHeading(b), 110),
               description,
               datePublished: b.created_at || undefined,
               mainEntityOfPage: site + path,
@@ -329,7 +344,7 @@ export function buildPages(template, content, site) {
               author: { '@type': 'Organization', name: siteName, url: `${site}/` },
               publisher: { '@id': businessId(site) },
             },
-            breadcrumbs(site, [['Home', '/'], ['Blog', '/blogs'], [b.title, path]]),
+            breadcrumbs(site, [['Home', '/'], ['Blog', '/blogs'], [blogHeading(b), path]]),
           ],
         },
       }),

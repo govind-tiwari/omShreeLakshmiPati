@@ -56,7 +56,8 @@ export const deleteClient       = (id) => handle(supabase.from('clients').delete
 // ══════════════════════════════════════════════════════════════
 
 export const getInquiries       = () => handle(supabase.from('inquiries').select('*').order('created_at', { ascending: false }))
-export const createInquiry      = (v) => handle(supabase.from('inquiries').insert(v).select().single())
+// No .select(): visitors may insert enquiries but not read them (schema.sql RLS), and reading the new row back would fail the insert.
+export const createInquiry      = (v) => handle(supabase.from('inquiries').insert(v))
 export const updateInquiry      = (id, v) => handle(supabase.from('inquiries').update(v).eq('id', id).select().single())
 export const deleteInquiry      = (id) => handle(supabase.from('inquiries').delete().eq('id', id))
 

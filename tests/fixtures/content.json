@@ -1,0 +1,66 @@
+{
+  "company": {
+    "id": "c1",
+    "name": "OSL Waterproofing Solution & Chemicals",
+    "tagline": "Leading Waterproofing Solutions in Patna",
+    "about": "Founded in 2014, OSL Waterproofing Solution & Chemicals has rapidly grown into a trusted name in the waterproofing industry.",
+    "vision": "To be the premier provider of innovative waterproofing solutions.",
+    "mission": "Deliver exceptional waterproofing services that exceed client expectations.",
+    "phone1": "+91-7070996655",
+    "phone2": "+91-8521703311",
+    "email": "omshreelakshmipati@gmail.com",
+    "address": "Khemnichak, East Lakshmi Nagar, Ramkrishan Nagar, Patna, Bihar",
+    "founded": "2014",
+    "projects": "500+",
+    "clients": "300+",
+    "experience": "10+",
+    "updated_at": "2026-11-20T10:00:00Z"
+  },
+  "heroSlides": [
+    { "id": "h2", "title": "Toilet Waterproofing Contractors", "subtitle": "Moisture-free bathrooms guaranteed", "sort_order": 2 },
+    { "id": "h1", "title": "Roof Waterproofing Contractors", "subtitle": "Premium protection for your rooftop", "sort_order": 1 }
+  ],
+  "siteProducts": [
+    { "id": "p1", "name": "Sika Latex SBR", "description": "High-performance latex bonding agent for concrete and mortar.", "category": "Adhesive", "image_url": "https://example.supabase.co/storage/v1/object/public/product-images/sbr.jpg", "sort_order": 1 },
+    { "id": "p2", "name": "Fiberglass Mesh", "description": "Reinforcement mesh for waterproofing membranes.", "category": "Reinforcement", "sort_order": 2 }
+  ],
+  "services": [
+    { "id": "s1", "name": "Basement Waterproofing", "icon": "🏠", "description": "Negative and positive side waterproofing for below-grade structures.", "sort_order": 1 },
+    { "id": "s2", "name": "Water Tank", "icon": "💧", "description": "Food-safe waterproofing for overhead and underground water storage tanks.", "sort_order": 2 }
+  ],
+  "testimonials": [
+    { "id": "t1", "name": "Vikash Kumar", "role": "Homeowner", "text": "Professional, efficient, and every corner sealed perfectly.", "rating": 5 }
+  ],
+  "siteProjects": [
+    { "id": "r1", "name": "Residential House", "description": "Waterproofing for new builds.", "icon": "🏡", "sort_order": 1 }
+  ],
+  "blogs": [
+    {
+      "id": "b1",
+      "title": "Basement Waterproofing Contractor in Patna, Bihar | OSL",
+      "slug": "basement-waterproofing-contractor-patna-bihar",
+      "content": "OSL provides basement waterproofing in Patna.\n\nOur Basement Waterproofing Services\n- Basement Wall Waterproofing\n- Basement Leakage Repair\n\nWebsite: https://waterproofingoslservices.com/basement-waterproofing-contractor-patna-bihar-injection-grouting",
+      "meta_title": "Basement Waterproofing Contractor in Patna, Bihar | OSL",
+      "meta_desc": "Looking for a basement waterproofing contractor in Patna, Bihar? OSL offers basement leakage repair and injection grouting.",
+      "published": true,
+      "created_at": "2026-10-14T08:00:00Z"
+    },
+    {
+      "id": "b2",
+      "title": "Waterproofing Contractor in Rajgir, Bihar | OSL Waterproofing",
+      "slug": "https://waterproofingoslservices.com/waterproofing-contractor-rajgir/",
+      "content": "Waterproofing services in Rajgir.",
+      "youtube_url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+      "published": true,
+      "created_at": "2026-10-10T08:00:00Z"
+    },
+    {
+      "id": "b3",
+      "title": "Bathroom & Toilet <Waterproofing> \"Patna\"",
+      "slug": "/bathroom-toilet-waterproofing-patna/",
+      "content": "Line one </script><script>alert(1)</script>\nLine two",
+      "published": true,
+      "created_at": "2026-10-01T08:00:00Z"
+    }
+  ]
+}

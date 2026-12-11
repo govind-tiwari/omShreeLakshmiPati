@@ -7,6 +7,8 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
+      // Load registerSW.js with defer so it does not block the first paint.
+      injectRegister: 'script-defer',
       includeAssets: ['oslLogo.jpeg', 'logo-80.webp', 'favicon-48.png', 'apple-touch-icon.png'],
       // HTML is prerendered after this service worker is built, so never cache it: pages always come from the network.
       workbox: { globPatterns: ['**/*.{js,css}'], navigateFallback: null },

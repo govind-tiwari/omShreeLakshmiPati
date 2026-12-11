@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { blogDescription, blogPath, blogTitle, findBlog, youTubeId } from '../utils/seo'
+import { blogDescription, blogHeading, blogPath, blogTitle, findBlog, postHtml, relatedBlogs, youTubeId } from '../utils/seo'
 
 function headTag(selector, create) {
   let el = document.head.querySelector(selector)
@@ -44,19 +44,20 @@ export default function BlogPost({ db, slug }) {
   }
 
   const ytID = youTubeId(blog.youtube_url)
+  const related = relatedBlogs(db.blogs, blog)
 
   return (
     <article style={{ padding: '6rem 2rem 4rem', maxWidth: '800px', margin: '0 auto', minHeight: '80vh' }}>
-      <a href="/blogs" style={{ display: 'inline-block', marginBottom: '2rem', color: 'var(--amber)', textDecoration: 'none', fontWeight: 600 }}>
+      <a href="/blogs" style={{ display: 'inline-block', marginBottom: '2rem', color: 'var(--amber-ink)', textDecoration: 'none', fontWeight: 600 }}>
         ← Back to all posts
       </a>
 
       <header style={{ marginBottom: '3rem' }}>
-        <div style={{ fontSize: '0.9rem', color: 'var(--steel)', marginBottom: '1rem', textTransform: 'uppercase', letterSpacing: '1px', fontWeight: 600 }}>
+        <div style={{ fontSize: '0.9rem', color: 'var(--steel-ink)', marginBottom: '1rem', textTransform: 'uppercase', letterSpacing: '1px', fontWeight: 600 }}>
           {new Date(blog.created_at).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
         </div>
         <h1 style={{ fontSize: 'clamp(2rem, 5vw, 3rem)', fontWeight: 800, color: 'var(--navy)', lineHeight: 1.2, marginBottom: '1.5rem' }}>
-          {blog.title}
+          {blogHeading(blog)}
         </h1>
       </header>
 
@@ -79,15 +80,17 @@ export default function BlogPost({ db, slug }) {
         </div>
       )}
 
-      <div style={{ fontSize: '1.1rem', lineHeight: 1.8, color: '#333', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }} dangerouslySetInnerHTML={{ __html: formatContent(blog.content) }} />
-      
+      {/* postHtml escapes all stored text, so this HTML holds only the tags it builds. */}
+      <div className="post-content" dangerouslySetInnerHTML={{ __html: postHtml(blog.content, blog.title) }} />
+
+      {related.length > 0 && (
+        <nav className="related-posts" aria-label="Related services">
+          <h2>Related waterproofing services</h2>
+          <ul>
+            {related.map(r => <li key={r.id}><a href={blogPath(r.slug)}>{blogHeading(r)}</a></li>)}
+          </ul>
+        </nav>
+      )}
     </article>
   )
-}
-
-function formatContent(text) {
-  if (!text) return '';
-  // Convert newlines to <br> and wrap paragraphs
-  const paragraphs = text.split('\n\n').filter(p => p.trim() !== '');
-  return paragraphs.map(p => `<p style="margin-bottom: 1.5rem;">${p.replace(/\n/g, '<br/>')}</p>`).join('');
 }
