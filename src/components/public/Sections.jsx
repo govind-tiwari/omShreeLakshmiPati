@@ -29,7 +29,7 @@ export function About({ company = {} }) {
         >
           <div className="about-img-box">💧</div>
           <div className="about-badge">
-            <div className="about-badge-num">{company.experience || '10+'}+</div>
+            <div className="about-badge-num">{String(company.experience || '10').replace(/\+*$/, '')}+</div>
             <div className="about-badge-lbl">Years</div>
           </div>
         </motion.div>
@@ -53,8 +53,8 @@ export function About({ company = {} }) {
             ].map(f => <div className="about-feature" key={f}>{f}</div>)}
           </motion.div>
           <motion.div variants={fadeUpVariant} className="vm-grid">
-            <div className="vm-card"><h4>Our Vision</h4><p>{company.vision}</p></div>
-            <div className="vm-card"><h4>Our Mission</h4><p>{company.mission}</p></div>
+            <div className="vm-card"><h3>Our Vision</h3><p>{company.vision}</p></div>
+            <div className="vm-card"><h3>Our Mission</h3><p>{company.mission}</p></div>
           </motion.div>
         </motion.div>
       </div>
@@ -100,7 +100,7 @@ export function Products({ products = [] }) {
               <div className="product-icon">{FALLBACK_ICONS[i % FALLBACK_ICONS.length]}</div>
             )}
             <div className="product-cat">{p.category}</div>
-            <div className="product-name">{p.name}</div>
+            <h3 className="product-name">{p.name}</h3>
             <div className="product-desc">{p.description}</div>
           </motion.div>
         ))}
@@ -135,7 +135,7 @@ export function Services({ services = [] }) {
         {sorted.map(s => (
           <motion.div variants={fadeUpVariant} className="service-card clickable" key={s.id}>
             <span className="service-icon">{s.icon || '🔧'}</span>
-            <div className="service-name">{s.name}</div>
+            <h3 className="service-name">{s.name}</h3>
             <div className="service-desc">{s.description}</div>
           </motion.div>
         ))}
@@ -208,7 +208,7 @@ export function Projects({ projects = [] }) {
         {sorted.map(p => (
           <motion.div variants={fadeUpVariant} className="project-card clickable" key={p.id}>
             <div className="project-emoji">{p.icon || '🏠'}</div>
-            <div className="project-name">{p.name}</div>
+            <h3 className="project-name">{p.name}</h3>
             <div className="project-desc">{p.description}</div>
           </motion.div>
         ))}

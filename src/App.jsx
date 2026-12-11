@@ -1,13 +1,15 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, lazy, Suspense } from 'react'
 import { useDB } from './hooks/useDB'
 import { supabase } from './lib/supabase'
 import PublicSite from './components/public/PublicSite'
-import Login from './components/Login'
-import AdminPanel from './components/admin/AdminPanel'
 import Navbar from './components/public/Navbar'
 import { Footer } from './components/public/ContactFooter'
 import BlogList from './pages/BlogList'
 import BlogPost from './pages/BlogPost'
+
+// Admin code is split out so public visitors do not download it.
+const Login = lazy(() => import('./components/Login'))
+const AdminPanel = lazy(() => import('./components/admin/AdminPanel'))
 
 function LoadingScreen() {
   return (
@@ -108,7 +110,7 @@ export default function App() {
   }
 
   return (
-    <>
+    <Suspense fallback={<LoadingScreen />}>
       {view === 'public' && (
         <PublicSite data={db} onAdmin={() => setView(session ? 'admin' : 'login')} saveInquiry={dbContext.saveInquiry} />
       )}
@@ -118,6 +120,6 @@ export default function App() {
       {(view === 'admin' || (view === 'login' && session)) && (
         <AdminPanel dbContext={dbContext} onBack={() => setView('public')} onLogout={handleLogout} />
       )}
-    </>
+    </Suspense>
   )
 }

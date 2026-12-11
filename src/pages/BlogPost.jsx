@@ -1,21 +1,36 @@
 import { useEffect } from 'react'
+import { blogDescription, blogPath, blogTitle, findBlog, youTubeId } from '../utils/seo'
+
+function headTag(selector, create) {
+  let el = document.head.querySelector(selector)
+  if (!el) {
+    el = create()
+    document.head.appendChild(el)
+  }
+  return el
+}
 
 export default function BlogPost({ db, slug }) {
-  const blog = (db.blogs || []).find(b => b.slug === slug)
+  const blog = findBlog(db.blogs, slug)
 
   useEffect(() => {
     window.scrollTo(0, 0)
+    // Prerendered pages already carry these tags; this covers posts published after the last build.
     if (blog) {
-      document.title = `${blog.meta_title || blog.title} - ${db.company?.name || 'OSL Waterproofing'}`
-      let metaDesc = document.querySelector('meta[name="description"]')
-      if (!metaDesc) {
-        metaDesc = document.createElement('meta')
-        metaDesc.name = "description"
-        document.head.appendChild(metaDesc)
-      }
-      metaDesc.content = blog.meta_desc || ''
+      const path = blogPath(blog.slug)
+      if (window.location.pathname !== path) window.history.replaceState({}, '', path + window.location.search + window.location.hash)
+      // A post published after the build is first "not found" until the background refresh brings it.
+      document.head.querySelector('meta[name="robots"]')?.remove()
+      document.title = blogTitle(blog)
+      headTag('meta[name="description"]', () => Object.assign(document.createElement('meta'), { name: 'description' }))
+        .content = blogDescription(blog)
+      headTag('link[rel="canonical"]', () => Object.assign(document.createElement('link'), { rel: 'canonical' }))
+        .href = (window.__OSL_SITE__ || window.location.origin) + path
+    } else {
+      headTag('meta[name="robots"]', () => Object.assign(document.createElement('meta'), { name: 'robots' }))
+        .content = 'noindex'
     }
-  }, [blog, db.company])
+  }, [blog])
 
   if (!blog) {
     return (
@@ -28,7 +43,7 @@ export default function BlogPost({ db, slug }) {
     )
   }
 
-  const ytID = getYouTubeID(blog.youtube_url)
+  const ytID = youTubeId(blog.youtube_url)
 
   return (
     <article style={{ padding: '6rem 2rem 4rem', maxWidth: '800px', margin: '0 auto', minHeight: '80vh' }}>
@@ -64,17 +79,10 @@ export default function BlogPost({ db, slug }) {
         </div>
       )}
 
-      <div style={{ fontSize: '1.1rem', lineHeight: 1.8, color: '#333', whiteSpace: 'pre-wrap' }} dangerouslySetInnerHTML={{ __html: formatContent(blog.content) }} />
+      <div style={{ fontSize: '1.1rem', lineHeight: 1.8, color: '#333', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }} dangerouslySetInnerHTML={{ __html: formatContent(blog.content) }} />
       
     </article>
   )
-}
-
-function getYouTubeID(url) {
-  if (!url) return null;
-  const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|shorts\/|watch\?v=|&v=)([^#&?]*).*/;
-  const match = url.match(regExp);
-  return (match && match[2].length === 11) ? match[2] : null;
 }
 
 function formatContent(text) {

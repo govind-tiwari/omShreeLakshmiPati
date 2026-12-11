@@ -8,21 +8,27 @@ const EMPTY = {
   orders: [], employees: [], inquiries: [],
 }
 
+// Public content embedded in the page by scripts/prerender.mjs at build time.
+const PRELOADED = typeof window !== 'undefined' ? window.__OSL_DATA__ : undefined
+
 export function useDB() {
-  const [db, setDB] = useState(EMPTY)
-  const [loading, setLoading] = useState(true)
+  const [db, setDB] = useState(PRELOADED ? { ...EMPTY, ...PRELOADED } : EMPTY)
+  const [loading, setLoading] = useState(!PRELOADED)
   const [error, setError] = useState(null)
 
   // ── Initial load ──────────────────────────────────────────
-  const reload = useCallback(async () => {
+  // silent: refresh embedded content in the background; on failure keep showing it instead of an error screen.
+  const reload = useCallback(async ({ silent = false } = {}) => {
     try {
-      setLoading(true)
+      if (!silent) setLoading(true)
       const data = await DB.loadPublic()
-      setDB({ ...EMPTY, ...data })
+      setDB(prev => ({ ...prev, ...data }))
+      setError(null)
     } catch (e) {
-      setError(e.message)
+      if (silent) console.warn('Background content refresh failed:', e)
+      else setError(e.message)
     } finally {
-      setLoading(false)
+      if (!silent) setLoading(false)
     }
   }, [])
   
@@ -35,7 +41,7 @@ export function useDB() {
     }
   }, [])
 
-  useEffect(() => { reload() }, [reload])
+  useEffect(() => { reload({ silent: !!PRELOADED }) }, [reload])
 
   // ── Generic patcher ───────────────────────────────────────
   const patch = (key, fn) => setDB(prev => ({ ...prev, [key]: fn(prev[key]) }))

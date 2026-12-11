@@ -4,6 +4,9 @@
   --bg: #060f1e;
   --panel: #0a1628;
   --card: #0f2040;
+  /* Blog pages use dark text on white; these were referenced but never defined. */
+  --navy: #0a1628;
+  --navy-l: #0f2040;
   --border: rgba(143, 163, 187, 0.13);
   --amber: #e8923a;
   --amber-l: #f4a85c;
@@ -425,7 +428,7 @@ select.form-input-modal option { background: var(--card); }
 .about-feature::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--amber); flex-shrink: 0; }
 .vm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 2rem; }
 .vm-card { background: var(--card); border: 1px solid var(--border); padding: 1.35rem; border-radius: var(--rl); border-left: 3px solid var(--amber); }
-.vm-card h4 { font-family: var(--fd); font-size: 1.05rem; color: var(--amber); margin-bottom: 0.4rem; }
+.vm-card h3 { font-family: var(--fd); font-size: 1.05rem; color: var(--amber); margin-bottom: 0.4rem; }
 .vm-card p { font-size: 0.82rem; color: var(--steel-l); line-height: 1.7; }
 
 /* Products */
@@ -487,7 +490,7 @@ select.form-input-modal option { background: var(--card); }
 .footer { background: #040c18; padding: 3.5rem 5% 1.75rem; border-top: 1px solid var(--border); }
 .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2.5rem; margin-bottom: 2.5rem; }
 .footer-brand p { font-size: 0.85rem; color: var(--steel); line-height: 1.8; margin-top: 0.85rem; max-width: 280px; }
-.footer-col h4 { font-family: var(--fd); font-size: 0.95rem; color: var(--white); margin-bottom: 1.1rem; }
+.footer-col h2 { font-family: var(--fd); font-size: 0.95rem; color: var(--white); margin-bottom: 1.1rem; }
 .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
 .footer-col ul li a { font-size: 0.83rem; color: var(--steel); text-decoration: none; transition: color 0.2s; }
 .footer-col ul li a:hover { color: var(--amber); }

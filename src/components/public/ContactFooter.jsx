@@ -106,7 +106,7 @@ export function Contact({ company = {}, saveInquiry, services = [] }) {
               </div>
               <div className="form-group">
                 <label className="form-label">Service Needed</label>
-                <select className="form-input clickable" value={form.service} onChange={e => setForm({ ...form, service: e.target.value })}>
+                <select className="form-input clickable" aria-label="Service needed" value={form.service} onChange={e => setForm({ ...form, service: e.target.value })}>
                   <option value="">Select a service…</option>
                   {[...services].sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0)).map(s => (
                     <option key={s.id} value={s.name}>{s.name}</option>
@@ -152,7 +152,7 @@ export function Footer({ company = {}, onAdmin, services = [] }) {
           <p>Leading waterproofing service provider in Patna, Bihar — delivering cost-effective, durable solutions for every structure since {company.founded || '2014'}.</p>
         </motion.div>
         <motion.div variants={fadeUpVariant} className="footer-col">
-          <h4>Services</h4>
+          <h2>Services</h2>
           <ul>
             {[...services].sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0)).slice(0, 6).map(s => (
               <li key={s.id}>
@@ -162,7 +162,7 @@ export function Footer({ company = {}, onAdmin, services = [] }) {
           </ul>
         </motion.div>
         <motion.div variants={fadeUpVariant} className="footer-col">
-          <h4>Contact</h4>
+          <h2>Contact</h2>
           <ul>
             <li><a href={`tel:${company.phone1}`} className="clickable">{company.phone1}</a></li>
             <li><a href={`tel:${company.phone2}`} className="clickable">{company.phone2}</a></li>

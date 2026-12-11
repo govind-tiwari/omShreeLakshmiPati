@@ -36,7 +36,7 @@ export default function Navbar() {
         className={`navbar${scrolled ? ' scrolled' : ''}`}
       >
         <div className="navbar-logo" onClick={() => go('home')}>
-          <img src="/oslLogo.jpeg" alt="OSL Logo" style={{ height: '40px', display: 'block' }} />
+          <img src="/logo-80.webp" width="40" height="40" alt="OSL Waterproofing Solution & Chemicals logo" style={{ height: '40px', display: 'block' }} />
         </div>
         
         <ul className="navbar-links">
@@ -52,7 +52,7 @@ export default function Navbar() {
 
         <button className="navbar-cta clickable" onClick={() => go('contact')}>Get Quote</button>
         
-        <button className="mobile-menu-btn" onClick={() => setMenuOpen(true)}>
+        <button className="mobile-menu-btn" aria-label="Open menu" onClick={() => setMenuOpen(true)}>
           <Menu size={28} />
         </button>
       </motion.nav>
@@ -67,7 +67,8 @@ export default function Navbar() {
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           >
             <button 
-              className="mobile-menu-btn" 
+              className="mobile-menu-btn"
+              aria-label="Close menu"
               style={{ position: 'absolute', top: '20px', right: '5%' }}
               onClick={() => setMenuOpen(false)}
             >

@@ -1,8 +1,17 @@
 {
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/waterproofing-contractor-rajgir", "destination": "/blog/waterproofing-contractor-rajgir", "permanent": true },
+    { "source": "/roof-waterproofing-contractor-patna", "destination": "/blog/roof-waterproofing-contractor-patna", "permanent": true }
+  ],
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/blogs", "destination": "/app" },
+    { "source": "/blog/:path*", "destination": "/app" },
+    { "source": "/admin", "destination": "/app" },
+    { "source": "/admin/:path*", "destination": "/app" }
   ],
   "headers": [
     {
@@ -15,6 +24,18 @@
       "source": "/sw.js",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+      ]
+    },
+    {
+      "source": "/admin(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex" }
+      ]
+    },
+    {
+      "source": "/app",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex" }
       ]
     }
   ]
