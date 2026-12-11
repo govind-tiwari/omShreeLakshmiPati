@@ -88,3 +88,6 @@ export const buildReminderText = (client, order) => {
     `📞 +91-7070996655\n\nThank you! 🙏`
   )
 }
+
+// Indian mobile number: 10 digits starting 6–9, with an optional +91 / 91 / 0 prefix and spaces or dashes.
+export const validPhone = (s = '') => /^(?:91|0)?[6-9]\d{9}$/.test(String(s).replace(/[\s\-+()]/g, ''))

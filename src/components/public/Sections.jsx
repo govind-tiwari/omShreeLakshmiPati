@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { blogHeading, blogPath, toSlug } from '../../utils/seo'
 
 const FALLBACK_ICONS = ['🧪','🔵','🔩','🔨','⚗️','🕸️','🏺','🔧','🟡','⚙️','🔗','💊']
 
@@ -110,8 +111,10 @@ export function Products({ products = [] }) {
 }
 
 /* ── SERVICES ────────────────────────────────────────────────── */
-export function Services({ services = [] }) {
+export function Services({ services = [], blogs = [] }) {
   const sorted = [...services].sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0))
+  // Same links as serviceGuides() in scripts/prerender.mjs: the home page links to every service post.
+  const guides = blogs.filter(b => b.published !== false && toSlug(b.slug))
   return (
     <section className="section" id="services">
       <motion.div 
@@ -140,6 +143,14 @@ export function Services({ services = [] }) {
           </motion.div>
         ))}
       </motion.div>
+      {guides.length > 0 && (
+        <nav className="service-guides" aria-label="Service guides">
+          <h3>Read more about each service</h3>
+          <ul>
+            {guides.map(b => <li key={b.id}><a href={blogPath(b.slug)}>{blogHeading(b)}</a></li>)}
+          </ul>
+        </nav>
+      )}
     </section>
   )
 }

@@ -12,6 +12,7 @@ export default function PublicSite({ data = {}, onAdmin, saveInquiry }) {
     services = [],
     testimonials = [],
     siteProjects = [],
+    blogs = [],
   } = data
 
   return (
@@ -21,7 +22,7 @@ export default function PublicSite({ data = {}, onAdmin, saveInquiry }) {
       <Hero slides={heroSlides} company={company} />
       <About company={company} />
       <Products products={siteProducts} />
-      <Services services={services} />
+      <Services services={services} blogs={blogs} />
       <Features />
       <Projects projects={siteProjects} />
       <Testimonials testimonials={testimonials} />

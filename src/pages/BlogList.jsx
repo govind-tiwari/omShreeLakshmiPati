@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { BLOG_LIST_TITLE, blogPath, youTubeId as getYouTubeID } from '../utils/seo'
+import { BLOG_LIST_TITLE, blogHeading, blogPath, youTubeId as getYouTubeID } from '../utils/seo'
 
 export default function BlogList({ db }) {
   useEffect(() => {
@@ -14,13 +14,13 @@ export default function BlogList({ db }) {
       <h1 style={{ fontSize: '2.5rem', fontWeight: 800, color: 'var(--navy)', marginBottom: '1rem', textAlign: 'center' }}>
         Waterproofing Tips & Updates
       </h1>
-      <p style={{ textAlign: 'center', color: 'var(--steel)', marginBottom: '4rem', maxWidth: '600px', margin: '0 auto 4rem' }}>
+      <p style={{ textAlign: 'center', color: 'var(--steel-ink)', marginBottom: '4rem', maxWidth: '600px', margin: '0 auto 4rem' }}>
         Read our latest articles, watch videos, and stay informed about the best waterproofing practices and solutions in Patna.
       </p>
 
       {blogs.length === 0 ? (
         <div style={{ textAlign: 'center', padding: '4rem', background: '#f8fafc', borderRadius: '12px' }}>
-          <h3 style={{ color: 'var(--steel)' }}>More articles coming soon!</h3>
+          <h3 style={{ color: 'var(--steel-ink)' }}>More articles coming soon!</h3>
         </div>
       ) : (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '2rem' }}>
@@ -52,16 +52,16 @@ export default function BlogList({ db }) {
                 </div>
 
                 <div style={{ padding: '1.5rem', flex: 1, display: 'flex', flexDirection: 'column' }}>
-                  <div style={{ fontSize: '0.8rem', color: 'var(--amber)', fontWeight: 600, marginBottom: '0.5rem', textTransform: 'uppercase' }}>
+                  <div style={{ fontSize: '0.8rem', color: 'var(--amber-ink)', fontWeight: 600, marginBottom: '0.5rem', textTransform: 'uppercase' }}>
                     {new Date(blog.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
                   </div>
                   <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--navy)', marginBottom: '1rem', lineHeight: 1.4 }}>
-                    {blog.title}
+                    {blogHeading(blog)}
                   </h2>
-                  <p style={{ color: 'var(--steel)', fontSize: '0.95rem', lineHeight: 1.6, flex: 1 }}>
+                  <p style={{ color: 'var(--steel-ink)', fontSize: '0.95rem', lineHeight: 1.6, flex: 1 }}>
                     {blog.meta_desc || (blog.content ? blog.content.substring(0, 120) + '...' : '')}
                   </p>
-                  <div style={{ marginTop: '1.5rem', color: 'var(--amber)', fontWeight: 600, fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                  <div style={{ marginTop: '1.5rem', color: 'var(--amber-ink)', fontWeight: 600, fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                     Read Article <span>→</span>
                   </div>
                 </div>

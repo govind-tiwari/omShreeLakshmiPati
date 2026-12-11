@@ -34,6 +34,76 @@ export function plainExcerpt(text = '', max = 160) {
 
 export const blogDescription = (blog) => blog.meta_desc || plainExcerpt(blog.content)
 
+const ENTITIES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }
+export const esc = (value = '') => String(value ?? '').replace(/[&<>"']/g, (c) => ENTITIES[c])
+
+// Visible heading: a trailing "| OSL …" belongs in <title>, not in the H1 or link text.
+export const blogHeading = (blog) => String(blog.title || '').replace(/\s*\|\s*OSL\b.*$/i, '').trim() || String(blog.title || '')
+
+// Indian mobile numbers (optional +91), as owners type them in post text.
+// Same formats validPhone accepts: 7070996655, 70709 96655, +91-7070996655, +917070996655, 07070996655.
+const PHONE = /(?:\+91[\s-]?|\b0|\b)[6-9]\d{4}[\s-]?\d{5}\b/g
+const inline = (line) => esc(line).replace(PHONE, (m) => `<a href="tel:+91${m.replace(/\D/g, '').slice(-10)}">${m}</a>`)
+const BULLET = /^[-•*]\s+/
+const NUMBERED = /^\d+[.)]\s/
+// A lone short line without sentence punctuation is a heading the author typed on its own line.
+// It must end in a letter, digit, "?" or ")" (so not "।", "!", quotes or an emoji).
+// Not headings: "Label: value" lines (Business Name: …, Location: …), URLs, phone numbers.
+const isHeading = (line) => line.length <= 90 && /[\p{L}\p{M}\p{N}?)]$/u.test(line) && !/https?:\/\/|\d[\d\s-]{8,}\d|^[^:]{1,30}:\s/.test(line)
+// Numbered lines ("1. Roof waterproofing", "2. Who provides …?") sit under a section heading, so they get h3.
+const heading = (line) => {
+  const tag = NUMBERED.test(line) ? 'h3' : 'h2'
+  return `<${tag}>${inline(blogHeading({ title: line }))}</${tag}>`
+}
+
+// Post text is plain text from the admin editor: blank lines separate blocks, "- " starts a list item.
+// shortcut: headings are inferred from line shape, not marked up; switch to explicit "## " syntax if authors need control.
+export function postHtml(text = '', title = '') {
+  // Compare text, not slugs: toSlug() reduces Hindi to '' and would match any Hindi first line.
+  const norm = (s) => blogHeading({ title: s }).toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim()
+  const h1 = norm(title)
+  const blocks = String(text).replace(/\r\n?/g, '\n').split(/\n\s*\n/)
+    .map((b) => b.split('\n').map((l) => l.trim()).filter(Boolean))
+    .filter((lines) => lines.length)
+  return blocks.map((lines, i) => {
+    if (lines.length === 1 && isHeading(lines[0])) {
+      if (i === 0 && h1 && norm(lines[0]) === h1) return '' // repeats the page H1
+      return heading(lines[0])
+    }
+    let html = ''
+    let list = []
+    let para = []
+    const flush = () => {
+      if (para.length) html += `<p>${para.map(inline).join('<br />')}</p>`
+      if (list.length) html += `<ul>${list.map((l) => `<li>${inline(l)}</li>`).join('')}</ul>`
+      para = []
+      list = []
+    }
+    lines.forEach((line, j) => {
+      if (BULLET.test(line)) {
+        if (para.length) flush()
+        list.push(line.replace(BULLET, ''))
+      } else if (!para.length && isHeading(line) && BULLET.test(lines[j + 1] || '')) {
+        // A heading typed directly above its list, with no blank line between them.
+        flush()
+        html += heading(line)
+      } else {
+        if (list.length) flush()
+        para.push(line)
+      }
+    })
+    flush()
+    return html
+  }).filter(Boolean).join('\n')
+}
+
+// Other published posts, starting after the current one, so each post links onward and the set rotates.
+export function relatedBlogs(blogs = [], blog, n = 4) {
+  const list = blogs.filter((b) => b.published !== false && toSlug(b.slug))
+  const i = list.findIndex((b) => toSlug(b.slug) === toSlug(blog.slug))
+  return [...list.slice(i + 1), ...list.slice(0, Math.max(i, 0))].slice(0, n)
+}
+
 export function youTubeId(url) {
   if (!url) return null
   // Only real ID characters, so the value is safe in URLs and HTML attributes.

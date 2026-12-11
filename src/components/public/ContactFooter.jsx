@@ -1,5 +1,9 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
+import { validPhone } from '../../utils/helpers'
+import { track } from '../../utils/analytics'
+
+const tel = (phone) => `tel:${String(phone).replace(/[^\d+]/g, '')}`
 
 const fadeUpVariant = {
   hidden: { opacity: 0, y: 40 },
@@ -19,12 +23,16 @@ export function Contact({ company = {}, saveInquiry, services = [] }) {
   const [loading, setLoading] = useState(false)
   const [form, setForm] = useState({ name: '', phone: '', email: '', service: '', message: '' })
 
+  const phoneOk = validPhone(form.phone)
+  const canSend = form.name.trim() && phoneOk && !loading
+
   const handleSubmit = async () => {
-    if (!saveInquiry) return // Fallback if not provided
+    if (!saveInquiry || !canSend) return
     setLoading(true)
     try {
       await saveInquiry(form)
       setSent(true)
+      track('generate_lead', { service: form.service || 'not selected' })
     } catch (error) {
       alert("Failed to send message. Please try again or call us.")
     } finally {
@@ -54,7 +62,10 @@ export function Contact({ company = {}, saveInquiry, services = [] }) {
         {/* Info */}
         <motion.div variants={fadeUpVariant} className="contact-info">
           {[
-            ['📞', 'Phone',   <>{company.phone1 || '+91-7070996655'}<br />{company.phone2}</>],
+            ['📞', 'Phone',   <>
+              <a href={tel(company.phone1 || '+91-7070996655')} className="clickable" style={{ color: 'inherit' }}>{company.phone1 || '+91-7070996655'}</a>
+              {company.phone2 && <><br /><a href={tel(company.phone2)} className="clickable" style={{ color: 'inherit' }}>{company.phone2}</a></>}
+            </>],
             ['✉️', 'Email',   company.email],
             ['📍', 'Address', company.address],
             ['🕐', 'Hours',   'Mon–Sat: 9 AM – 7 PM'],
@@ -92,21 +103,24 @@ export function Contact({ company = {}, saveInquiry, services = [] }) {
             <div className="contact-form">
               <div className="form-row">
                 <div className="form-group">
-                  <label className="form-label">Your Name</label>
-                  <input className="form-input" placeholder="Ramesh Kumar" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} />
+                  <label className="form-label" htmlFor="contact-name">Your Name *</label>
+                  <input id="contact-name" className="form-input" autoComplete="name" required placeholder="Ramesh Kumar" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} />
                 </div>
                 <div className="form-group">
-                  <label className="form-label">Phone</label>
-                  <input className="form-input" placeholder="+91-" value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })} />
+                  <label className="form-label" htmlFor="contact-phone">Phone *</label>
+                  <input id="contact-phone" className="form-input" type="tel" inputMode="tel" autoComplete="tel" required placeholder="+91-" aria-invalid={!!form.phone && !phoneOk} aria-describedby="contact-phone-hint" value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })} />
+                  <div id="contact-phone-hint" aria-live="polite" style={{ fontSize: '.78rem', color: 'var(--amber-l)', marginTop: '.3rem', minHeight: '1em' }}>
+                    {form.phone && !phoneOk ? 'Enter a 10-digit mobile number' : ''}
+                  </div>
                 </div>
               </div>
               <div className="form-group">
-                <label className="form-label">Email</label>
-                <input className="form-input" type="email" placeholder="your@email.com" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} />
+                <label className="form-label" htmlFor="contact-email">Email</label>
+                <input id="contact-email" className="form-input" type="email" autoComplete="email" placeholder="your@email.com" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} />
               </div>
               <div className="form-group">
-                <label className="form-label">Service Needed</label>
-                <select className="form-input clickable" aria-label="Service needed" value={form.service} onChange={e => setForm({ ...form, service: e.target.value })}>
+                <label className="form-label" htmlFor="contact-service">Service Needed</label>
+                <select id="contact-service" className="form-input clickable" value={form.service} onChange={e => setForm({ ...form, service: e.target.value })}>
                   <option value="">Select a service…</option>
                   {[...services].sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0)).map(s => (
                     <option key={s.id} value={s.name}>{s.name}</option>
@@ -115,14 +129,14 @@ export function Contact({ company = {}, saveInquiry, services = [] }) {
                 </select>
               </div>
               <div className="form-group">
-                <label className="form-label">Message</label>
-                <textarea className="form-input" rows={4} placeholder="Tell us about your project…" value={form.message} onChange={e => setForm({ ...form, message: e.target.value })} />
+                <label className="form-label" htmlFor="contact-message">Message</label>
+                <textarea id="contact-message" className="form-input" rows={4} placeholder="Tell us about your project…" value={form.message} onChange={e => setForm({ ...form, message: e.target.value })} />
               </div>
               <button
                 className="btn btn-primary clickable"
                 style={{ padding: '.85rem 2rem' }}
                 onClick={handleSubmit}
-                disabled={!form.name || loading}
+                disabled={!canSend}
               >
                 {loading ? 'Sending…' : 'Send Message →'}
               </button>
