@@ -1,10 +1,11 @@
 import { useEffect } from 'react'
+import { BLOG_LIST_TITLE, blogPath, youTubeId as getYouTubeID } from '../utils/seo'
 
 export default function BlogList({ db }) {
   useEffect(() => {
     window.scrollTo(0, 0)
-    document.title = `Blog - ${db.company?.name || 'OSL Waterproofing'}`
-  }, [db.company])
+    document.title = BLOG_LIST_TITLE
+  }, [])
 
   const blogs = (db.blogs || []).filter(b => b.published)
 
@@ -24,7 +25,7 @@ export default function BlogList({ db }) {
       ) : (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '2rem' }}>
           {blogs.map(blog => (
-            <a href={`/blog/${blog.slug}`} key={blog.id} style={{ textDecoration: 'none' }}>
+            <a href={blogPath(blog.slug)} key={blog.id} style={{ textDecoration: 'none' }}>
               <div style={{ background: '#fff', borderRadius: '12px', overflow: 'hidden', boxShadow: '0 10px 30px rgba(0,0,0,0.05)', transition: 'transform 0.2s', height: '100%', display: 'flex', flexDirection: 'column' }}
                    onMouseEnter={e => e.currentTarget.style.transform = 'translateY(-5px)'}
                    onMouseLeave={e => e.currentTarget.style.transform = 'translateY(0)'}>
@@ -54,9 +55,9 @@ export default function BlogList({ db }) {
                   <div style={{ fontSize: '0.8rem', color: 'var(--amber)', fontWeight: 600, marginBottom: '0.5rem', textTransform: 'uppercase' }}>
                     {new Date(blog.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
                   </div>
-                  <h3 style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--navy)', marginBottom: '1rem', lineHeight: 1.4 }}>
+                  <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--navy)', marginBottom: '1rem', lineHeight: 1.4 }}>
                     {blog.title}
-                  </h3>
+                  </h2>
                   <p style={{ color: 'var(--steel)', fontSize: '0.95rem', lineHeight: 1.6, flex: 1 }}>
                     {blog.meta_desc || (blog.content ? blog.content.substring(0, 120) + '...' : '')}
                   </p>
@@ -71,11 +72,4 @@ export default function BlogList({ db }) {
       )}
     </div>
   )
-}
-
-function getYouTubeID(url) {
-  if (!url) return null;
-  const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
-  const match = url.match(regExp);
-  return (match && match[2].length === 11) ? match[2] : null;
 }

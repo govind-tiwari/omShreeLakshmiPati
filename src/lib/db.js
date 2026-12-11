@@ -221,12 +221,14 @@ export async function loadPublic() {
 }
 
 export async function loadAdmin() {
-  const [clients, inventory, orders, employees, inquiries] = await Promise.all([
+  // blogs again: signed in, RLS also returns drafts, which the prerendered public data leaves out.
+  const [clients, inventory, orders, employees, inquiries, blogs] = await Promise.all([
     getClients(),
     getInventory(),
     getOrders(),
     getEmployees(),
     getInquiries(),
+    getBlogs(),
   ])
-  return { clients, inventory, orders, employees, inquiries }
+  return { clients, inventory, orders, employees, inquiries, blogs }
 }

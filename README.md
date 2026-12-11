@@ -72,6 +72,19 @@ vercel
 
 ---
 
+## 🔎 SEO: prerendered pages
+
+`npm run build` runs `vite build` and then `scripts/prerender.mjs`. The script reads the public website content from Supabase and writes crawlable HTML for `/`, `/blogs` and every published post, plus `sitemap.xml`, `robots.txt` and `404.html`.
+
+- **`SITE_URL`** (optional env var): the canonical site address. Default: `https://www.waterproofingoslservices.com`.
+- **Content changes** show to visitors at once, but reach the static HTML, sitemap and link previews only after the next deployment. Use a Vercel Deploy Hook after publishing posts.
+- On Vercel the build fails if Supabase cannot be reached, so the previous deployment stays live. Locally it only warns.
+- Offline build with sample content: `PRERENDER_DATA=tests/fixtures/content.json npm run build`. Tests: `npm test`.
+
+Reports: [docs/seo/](docs/seo/).
+
+---
+
 ## 🔐 Admin Access
 
 - Scroll to the very bottom of the website footer
