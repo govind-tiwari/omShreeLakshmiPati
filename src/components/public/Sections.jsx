@@ -75,7 +75,7 @@ export function Products({ products = [] }) {
         variants={fadeUpVariant}
       >
         <div className="section-lbl">Our Products</div>
-        <h2 className="section-title">Products We're <em>Providing</em></h2>
+        <h2 className="section-title">Waterproofing Chemicals <em>in Patna</em></h2>
         <p className="section-sub">Premium waterproofing chemicals and construction materials from top global brands.</p>
       </motion.div>
       <motion.div 
@@ -122,7 +122,7 @@ export function Services({ services = [] }) {
         variants={fadeUpVariant}
       >
         <div className="section-lbl">Our Services</div>
-        <h2 className="section-title">Services We're <em>Providing</em></h2>
+        <h2 className="section-title">Waterproofing Services in <em>Patna, Bihar</em></h2>
         <p className="section-sub">Complete waterproofing solutions for every structure — from homes to hospitals.</p>
       </motion.div>
       <motion.div 
