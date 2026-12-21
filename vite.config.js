@@ -9,7 +9,7 @@ export default defineConfig({
       registerType: 'autoUpdate',
       // Load registerSW.js with defer so it does not block the first paint.
       injectRegister: 'script-defer',
-      includeAssets: ['oslLogo.jpeg', 'logo-80.webp', 'favicon-48.png', 'apple-touch-icon.png'],
+      includeAssets: ['oslLogo.jpeg', 'logo-80.webp', 'favicon.svg', 'favicon-48.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png'],
       // HTML is prerendered after this service worker is built, so never cache it: pages always come from the network.
       workbox: { globPatterns: ['**/*.{js,css}'], navigateFallback: null },
       manifest: {
@@ -21,21 +21,21 @@ export default defineConfig({
         display: 'standalone',
         icons: [
           {
-            src: 'oslLogo.jpeg',
+            src: 'icon-192.png',
             sizes: '192x192',
-            type: 'image/jpeg',
+            type: 'image/png',
             purpose: 'any'
           },
           {
-            src: 'oslLogo.jpeg',
+            src: 'icon-512.png',
             sizes: '512x512',
-            type: 'image/jpeg',
+            type: 'image/png',
             purpose: 'any'
           },
           {
-            src: 'oslLogo.jpeg',
+            src: 'icon-512.png',
             sizes: '512x512',
-            type: 'image/jpeg',
+            type: 'image/png',
             purpose: 'maskable'
           }
         ]

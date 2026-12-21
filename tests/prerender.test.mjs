@@ -4,7 +4,7 @@ import { mkdtemp, readFile, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { findBlog, toSlug, blogTitle, youTubeId, blogHeading, postHtml, relatedBlogs } from '../src/utils/seo.js'
+import { findBlog, toSlug, blogTitle, blogDescription, youTubeId, blogHeading, postHtml, relatedBlogs } from '../src/utils/seo.js'
 import { validPhone } from '../src/utils/helpers.js'
 import { prerender } from '../scripts/prerender.mjs'
 
@@ -56,6 +56,8 @@ test('prerender writes crawlable pages, sitemap and robots from content', async 
   assert.match(home, /"@type":"HomeAndConstructionBusiness"/)
   const business = JSON.parse(home.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1])['@graph'][0]
   assert.equal(business.alternateName, 'Om Shree Lakshmipati Enterprises')
+  assert.equal(business.logo['@type'], 'ImageObject')
+  assert.equal(business.logo.url, `${SITE}/oslLogo.jpeg`)
   assert.deepEqual(business.areaServed.map((a) => a.name), ['Patna', 'Bihar'])
   assert.deepEqual(business.hasOfferCatalog.itemListElement.map((o) => o.itemOffered.name), ['Sika Latex SBR', 'Fiberglass Mesh'])
   assert.match(home, /<h2 class="section-title">Waterproofing Services in Patna, Bihar<\/h2>/)
@@ -68,6 +70,11 @@ test('prerender writes crawlable pages, sitemap and robots from content', async 
   assert.match(post, /<link rel="canonical" href="https:\/\/www\.example-osl\.test\/blog\/waterproofing-contractor-rajgir" \/>/)
   assert.match(post, /<title>Waterproofing Contractor in Rajgir, Bihar \| OSL Waterproofing<\/title>/)
   assert.match(post, /"@type":"BlogPosting"/)
+  const postJson = JSON.parse(post.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1])
+  const posting = postJson['@graph'][0]
+  assert.equal(posting.publisher['@type'], 'Organization')
+  assert.equal(posting.publisher.logo['@type'], 'ImageObject')
+  assert.equal(posting.publisher.logo.url, `${SITE}/oslLogo.jpeg`)
   assert.match(post, /og:type" content="article"/)
   assert.match(post, /img\.youtube\.com\/vi\/dQw4w9WgXcQ\/hqdefault\.jpg/)
 
@@ -75,6 +82,8 @@ test('prerender writes crawlable pages, sitemap and robots from content', async 
   for (const path of ['/blog/basement-waterproofing-contractor-patna-bihar', '/blog/waterproofing-contractor-rajgir', '/blog/bathroom-toilet-waterproofing-patna']) {
     assert.ok(list.includes(`href="${path}"`), `blog list links ${path}`)
   }
+  const listJson = JSON.parse(list.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1])
+  assert.ok(listJson['@graph'].some((node) => node['@type'] === 'Blog' && node.url === `${SITE}/blogs`))
 
   const sitemap = await read('sitemap.xml')
   assert.equal((sitemap.match(/<url>/g) || []).length, 5)
@@ -87,7 +96,15 @@ test('prerender writes crawlable pages, sitemap and robots from content', async 
 
   const shell = await read('app.html')
   assert.match(shell, /<!-- seo:start --><title>Roofs &amp; Basements \| OSL<\/title>/)
+  assert.match(shell, /<meta name="robots" content="noindex" \/>/)
   assert.doesNotMatch(shell, /rel="canonical"/)
+})
+
+test('blogDescription caps long meta descriptions', () => {
+  assert.equal(blogDescription({ meta_desc: 'Short description.' }), 'Short description.')
+  const long = blogDescription({ meta_desc: 'Waterproofing '.repeat(30) })
+  assert.ok(long.length <= 160, `description is ${long.length} characters`)
+  assert.ok(long.endsWith('…'))
 })
 
 test('youTubeId accepts only real 11-character IDs', () => {
@@ -125,6 +142,17 @@ test('without content (local build, no env) pages still get head tags but no blo
   assert.match(await read('index.html'), /rel="canonical"/)
   assert.doesNotMatch(await read('index.html'), /__OSL_DATA__/)
   assert.equal(((await read('sitemap.xml')).match(/<url>/g) || []).length, 2)
+})
+
+test('unpublished blogs are not prerendered, listed or included in the sitemap', async () => {
+  const content = JSON.parse(await readFile(FIXTURE, 'utf8'))
+  content.blogs[0].published = false
+  const file = join(await mkdtemp(join(tmpdir(), 'osl-data-')), 'content.json')
+  await writeFile(file, JSON.stringify(content))
+  const read = await run({ PRERENDER_DATA: file })
+  await assert.rejects(read('blog/basement-waterproofing-contractor-patna-bihar.html'), /ENOENT/)
+  assert.doesNotMatch(await read('blogs.html'), /basement-waterproofing-contractor-patna-bihar/)
+  assert.equal(((await read('sitemap.xml')).match(/<url>/g) || []).length, 4)
 })
 
 test('on Vercel, missing content fails the build instead of deploying an empty site', async () => {

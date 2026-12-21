@@ -34,12 +34,18 @@ export default function BlogPost({ db, slug }) {
 
   if (!blog) {
     return (
-      <div style={{ padding: '8rem 2rem', textAlign: 'center', minHeight: '60vh' }}>
-        <h2>Post not found</h2>
-        <a href="/blogs" style={{ display: 'inline-block', marginTop: '1rem', padding: '0.5rem 1rem', background: 'var(--amber)', textDecoration: 'none', borderRadius: '4px', cursor: 'pointer', color: '#fff', fontWeight: 'bold' }}>
-          Back to Blogs
-        </a>
-      </div>
+      <main style={{ padding: '8rem 2rem', textAlign: 'center', minHeight: '60vh' }}>
+        <h1 style={{ fontSize: '2rem', color: 'var(--navy)', marginBottom: '1rem' }}>Post not found</h1>
+        <p style={{ color: 'var(--steel-ink)', marginBottom: '1.5rem' }}>The article you requested does not exist or has moved.</p>
+        <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+          <a href="/blogs" style={{ display: 'inline-block', padding: '0.5rem 1rem', background: 'var(--amber)', textDecoration: 'none', borderRadius: '4px', color: '#fff', fontWeight: 'bold' }}>
+            Back to Blogs
+          </a>
+          <a href="/" style={{ display: 'inline-block', padding: '0.5rem 1rem', border: '1px solid var(--amber-ink)', textDecoration: 'none', borderRadius: '4px', color: 'var(--amber-ink)', fontWeight: 'bold' }}>
+            Go to Home
+          </a>
+        </div>
+      </main>
     )
   }
 
@@ -47,7 +53,8 @@ export default function BlogPost({ db, slug }) {
   const related = relatedBlogs(db.blogs, blog)
 
   return (
-    <article style={{ padding: '6rem 2rem 4rem', maxWidth: '800px', margin: '0 auto', minHeight: '80vh' }}>
+    <main style={{ padding: '6rem 2rem 4rem', maxWidth: '800px', margin: '0 auto', minHeight: '80vh' }}>
+      <article>
       <a href="/blogs" style={{ display: 'inline-block', marginBottom: '2rem', color: 'var(--amber-ink)', textDecoration: 'none', fontWeight: 600 }}>
         ← Back to all posts
       </a>
@@ -91,6 +98,7 @@ export default function BlogPost({ db, slug }) {
           </ul>
         </nav>
       )}
-    </article>
+      </article>
+    </main>
   )
 }

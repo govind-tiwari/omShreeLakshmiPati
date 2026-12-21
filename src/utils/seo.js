@@ -32,7 +32,7 @@ export function plainExcerpt(text = '', max = 160) {
   return flat.length <= max ? flat : `${flat.slice(0, max - 1).replace(/\s+\S*$/, '')}…`
 }
 
-export const blogDescription = (blog) => blog.meta_desc || plainExcerpt(blog.content)
+export const blogDescription = (blog = {}) => plainExcerpt(blog.meta_desc || blog.content || '', 160)
 
 const ENTITIES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }
 export const esc = (value = '') => String(value ?? '').replace(/[&<>"']/g, (c) => ENTITIES[c])

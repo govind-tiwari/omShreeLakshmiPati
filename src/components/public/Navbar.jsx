@@ -17,6 +17,15 @@ export default function Navbar() {
     window.addEventListener('scroll', fn)
     return () => window.removeEventListener('scroll', fn)
   }, [])
+
+  useEffect(() => {
+    if (!menuOpen) return
+    const onKey = (event) => {
+      if (event.key === 'Escape') setMenuOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [menuOpen])
   
   const go = (id) => {
     setMenuOpen(false)
@@ -34,10 +43,21 @@ export default function Navbar() {
         animate={{ y: 0 }}
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
         className={`navbar${scrolled ? ' scrolled' : ''}`}
+        aria-label="Main"
       >
-        <div className="navbar-logo" onClick={() => go('home')}>
+        <a
+          className="navbar-logo"
+          href="/"
+          aria-label="OSL Waterproofing home"
+          onClick={(e) => {
+            if (!isBlog) {
+              e.preventDefault()
+              window.scrollTo({ top: 0, behavior: 'smooth' })
+            }
+          }}
+        >
           <img src="/logo-80.webp" width="40" height="40" alt="OSL Waterproofing Solution & Chemicals logo" style={{ height: '40px', display: 'block' }} />
-        </div>
+        </a>
         
         <ul className="navbar-links">
           {LINKS.map(([id, label]) => (
@@ -47,12 +67,12 @@ export default function Navbar() {
               }} className="clickable">{label}</a>
             </li>
           ))}
-          <li><a href="/blogs" className="clickable" style={{ fontWeight: isBlog ? 700 : 500, color: isBlog ? 'var(--amber)' : '' }}>Blog</a></li>
+          <li><a href="/blogs" aria-current={isBlog ? 'page' : undefined} className="clickable" style={{ fontWeight: isBlog ? 700 : 500, color: isBlog ? 'var(--amber)' : '' }}>Blog</a></li>
         </ul>
 
-        <button className="navbar-cta clickable" onClick={() => go('contact')}>Get Quote</button>
+        <button type="button" className="navbar-cta clickable" onClick={() => go('contact')}>Get Quote</button>
         
-        <button className="mobile-menu-btn" aria-label="Open menu" onClick={() => setMenuOpen(true)}>
+        <button type="button" className="mobile-menu-btn" aria-label="Open menu" aria-expanded={menuOpen} aria-controls="mobile-menu" onClick={() => setMenuOpen(true)}>
           <Menu size={28} />
         </button>
       </motion.nav>
@@ -60,6 +80,10 @@ export default function Navbar() {
       <AnimatePresence>
         {menuOpen && (
           <motion.div 
+            id="mobile-menu"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site navigation"
             className="mobile-menu-overlay"
             initial={{ opacity: 0, y: '-100%' }}
             animate={{ opacity: 1, y: 0 }}
@@ -67,6 +91,7 @@ export default function Navbar() {
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           >
             <button 
+              type="button"
               className="mobile-menu-btn"
               aria-label="Close menu"
               style={{ position: 'absolute', top: '20px', right: '5%' }}
@@ -92,7 +117,7 @@ export default function Navbar() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.1 + LINKS.length * 0.05 }}
               >
-                <a href="/blogs" style={{ color: 'var(--amber)' }}>Blog</a>
+                <a href="/blogs" aria-current={isBlog ? 'page' : undefined} style={{ color: 'var(--amber)' }}>Blog</a>
               </motion.li>
             </ul>
           </motion.div>

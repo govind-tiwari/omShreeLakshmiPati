@@ -4,6 +4,12 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "waterproofingoslservices.com" }],
+      "destination": "https://www.waterproofingoslservices.com/$1",
+      "permanent": true
+    },
     { "source": "/waterproofing-contractor-rajgir", "destination": "/blog/waterproofing-contractor-rajgir", "permanent": true },
     { "source": "/roof-waterproofing-contractor-patna", "destination": "/blog/roof-waterproofing-contractor-patna", "permanent": true }
   ],
@@ -36,6 +42,15 @@
       "source": "/app",
       "headers": [
         { "key": "X-Robots-Tag", "value": "noindex" }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
       ]
     }
   ]

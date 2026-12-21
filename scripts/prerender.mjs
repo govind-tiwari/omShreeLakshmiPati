@@ -119,7 +119,7 @@ function businessJsonLd(site, company, products = []) {
       })),
     } : undefined,
     url: `${site}/`,
-    logo: site + LOGO.path,
+    logo: { '@type': 'ImageObject', url: site + LOGO.path, width: LOGO.width, height: LOGO.height },
     image: site + LOGO.path,
     description: company.tagline || undefined,
     telephone: company.phone1 || undefined,
@@ -144,7 +144,7 @@ function businessJsonLd(site, company, products = []) {
     '@context': 'https://schema.org',
     '@graph': [
       business,
-      { '@type': 'WebSite', '@id': `${site}/#website`, url: `${site}/`, name, publisher: { '@id': businessId(site) } },
+      { '@type': 'WebSite', '@id': `${site}/#website`, url: `${site}/`, name, inLanguage: 'en-IN', publisher: { '@id': businessId(site) } },
     ],
   }
 }
@@ -243,7 +243,7 @@ ${footer(c)}`
 }
 
 function blogListBody(d) {
-  const items = (d.blogs || []).map((b) => `<li><article>
+  const items = (d.blogs || []).filter((b) => b.published !== false).map((b) => `<li><article>
     <h2><a href="${esc(blogPath(b.slug))}">${esc(blogHeading(b))}</a></h2>
     <p><time datetime="${esc(isoDate(b.created_at))}">${esc(dateLabel(b.created_at))}</time></p>
     <p>${esc(blogDescription(b))}</p>
@@ -286,13 +286,15 @@ export function buildPages(template, content, site) {
   const defaultBlock = template.match(/<!-- seo:start[\s\S]*?<!-- seo:end -->/)[0]
   const HOME_TITLE = unescapeHtml(defaultBlock.match(/<title>([^<]*)<\/title>/)?.[1] || siteName)
   const HOME_DESC = unescapeHtml(defaultBlock.match(/<meta name="description" content="([^"]*)"/)?.[1] || '')
+  const blogs = (d.blogs || []).filter((b) => b.published !== false)
+  const embedContent = content ? { ...content, blogs } : null
 
   const page = ({ head, body = '', data = true, script = true }) => {
     // Function replacers: stored text may contain "$&" or "$'", which a string replacement would expand.
     let html = template.replace(/<!-- seo:start[\s\S]*?<!-- seo:end -->/, () => head)
     // shortcut: every page embeds all published posts in full, fine for tens of posts; strip `content` on non-post pages if pages grow heavy.
-    const dataTag = data && content
-      ? `\n    <script>window.__OSL_SITE__=${scriptJson(site)};window.__OSL_DATA__=${scriptJson(content)}</script>`
+    const dataTag = data && embedContent
+      ? `\n    <script>window.__OSL_SITE__=${scriptJson(site)};window.__OSL_DATA__=${scriptJson(embedContent)}</script>`
       : ''
     html = html.replace('<div id="root"></div>', () => `<div id="root">${body}</div>${dataTag}`)
     if (!script) html = html.replace(/<script type="module"[^>]*><\/script>\s*/g, '').replace(/<link rel="modulepreload"[^>]*>\s*/g, '')
@@ -304,12 +306,27 @@ export function buildPages(template, content, site) {
     head: headTags({ site, path: '/', title: HOME_TITLE, description: HOME_DESC, siteName, jsonLd: businessJsonLd(site, company, d.siteProducts) }),
     body: content ? homeBody(d) : '',
   })
-  // Rewrite target for /blog/* and /admin when no prerendered file exists: default head, no canonical.
-  pages['app.html'] = page({ head: defaultBlock })
+  // Rewrite target for /blog/* and /admin when no prerendered file exists: default head, no canonical, noindex until the app resolves a real post.
+  const noindexBlock = defaultBlock.replace('<!-- seo:end -->', '<meta name="robots" content="noindex" />\n    <!-- seo:end -->')
+  pages['app.html'] = page({ head: noindexBlock })
   pages['blogs.html'] = page({
     head: headTags({
       site, path: '/blogs', title: BLOG_LIST_TITLE, description: BLOG_LIST_DESC, siteName,
-      jsonLd: { '@context': 'https://schema.org', ...breadcrumbs(site, [['Home', '/'], ['Blog', '/blogs']]) },
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'Blog',
+            '@id': `${site}/blogs#blog`,
+            url: `${site}/blogs`,
+            name: `${siteName} Blog`,
+            description: BLOG_LIST_DESC,
+            inLanguage: 'en-IN',
+            publisher: { '@type': 'Organization', name: siteName, url: `${site}/` },
+          },
+          breadcrumbs(site, [['Home', '/'], ['Blog', '/blogs']]),
+        ],
+      },
     }),
     body: content ? blogListBody(d) : '',
   })
@@ -321,7 +338,7 @@ export function buildPages(template, content, site) {
   })
 
   const posts = []
-  for (const b of d.blogs || []) {
+  for (const b of blogs) {
     const slug = toSlug(b.slug)
     if (!slug || pages[`blog/${slug}.html`]) continue
     const path = blogPath(b.slug)
@@ -341,8 +358,14 @@ export function buildPages(template, content, site) {
               datePublished: b.created_at || undefined,
               mainEntityOfPage: site + path,
               image: image ? image.url : site + LOGO.path,
+              inLanguage: 'en-IN',
               author: { '@type': 'Organization', name: siteName, url: `${site}/` },
-              publisher: { '@id': businessId(site) },
+              publisher: {
+                '@type': 'Organization',
+                name: siteName,
+                url: `${site}/`,
+                logo: { '@type': 'ImageObject', url: site + LOGO.path, width: LOGO.width, height: LOGO.height },
+              },
             },
             breadcrumbs(site, [['Home', '/'], ['Blog', '/blogs'], [blogHeading(b), path]]),
           ],

@@ -93,8 +93,11 @@ export function Products({ products = [] }) {
                 <img
                   src={p.image_url}
                   alt={p.name}
+                  width="280"
+                  height="140"
                   style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                   loading="lazy"
+                  decoding="async"
                 />
               </div>
             ) : (
