@@ -6,6 +6,7 @@ import Navbar from '@/components/public/Navbar'
 import { Footer } from '@/components/public/ContactFooter'
 import { getPublicContent, getPublishedBlogs } from '@/lib/content'
 import { buildMetadata } from '@/lib/metadata'
+import { relatedServicePagesForBlog } from '@/lib/services'
 import { SITE_NAME, getSiteUrl } from '@/lib/site'
 import {
   blogDescription,
@@ -76,6 +77,7 @@ export default async function BlogPostPage({ params }: Props) {
   const site = getSiteUrl()
   const ytID = youTubeId(blog.youtube_url)
   const related = relatedBlogs(blogs, blog)
+  const relatedServices = relatedServicePagesForBlog(blog)
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', background: '#fff' }}>
@@ -121,14 +123,27 @@ export default async function BlogPostPage({ params }: Props) {
           <div className="post-content" dangerouslySetInnerHTML={{ __html: postHtml(blog.content, blog.title) }} />
 
           {related.length > 0 && (
-            <nav className="related-posts" aria-label="Related services">
-              <h2>Related waterproofing services</h2>
+            <nav className="related-posts" aria-label="Related blog posts">
+              <h2>Related waterproofing guides</h2>
               <ul>
                 {related.map((r) => (
                   <li key={r.id}><Link href={blogPath(r.slug)}>{blogHeading(r)}</Link></li>
                 ))}
               </ul>
             </nav>
+          )}
+
+          {relatedServices.length > 0 && (
+            <section className="related-posts related-service-links" aria-label="Related services">
+              <h2>Related Services</h2>
+              <ul>
+                {relatedServices.map((service) => (
+                  <li key={service.slug}>
+                    <Link href={`/services/${service.slug}`}>{service.anchorText}</Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
           )}
         </article>
       </main>

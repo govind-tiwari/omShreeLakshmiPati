@@ -11,13 +11,7 @@ export function initAnalytics() {
   // The admin panel is the owner's own use, not visitor traffic.
   if (typeof window === 'undefined' || !GA_ID || window.location.pathname.startsWith('/admin')) return
   window.dataLayer = window.dataLayer || []
-  window.gtag = function gtag() { window.dataLayer.push(arguments) }
-  window.gtag('js', new Date())
-  window.gtag('config', GA_ID)
-  const script = document.createElement('script')
-  script.async = true
-  script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_ID)}`
-  document.head.appendChild(script)
+  window.gtag = window.gtag || function gtag() { window.dataLayer.push(arguments) }
 
   // One listener covers every call and WhatsApp link, including links inside post text.
   document.addEventListener('click', (e) => {

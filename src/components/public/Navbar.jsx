@@ -15,6 +15,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const pathname = usePathname()
+  const isHome = pathname === '/'
   const isBlog = pathname?.startsWith('/blog') ?? false
 
   useEffect(() => {
@@ -34,7 +35,7 @@ export default function Navbar() {
   
   const go = (id) => {
     setMenuOpen(false)
-    if (isBlog) {
+    if (!isHome) {
       window.location.href = `/#${id}`
     } else {
       document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
@@ -55,7 +56,7 @@ export default function Navbar() {
           href="/"
           aria-label="OSL Waterproofing home"
           onClick={(e) => {
-            if (!isBlog) {
+            if (isHome) {
               e.preventDefault()
               window.scrollTo({ top: 0, behavior: 'smooth' })
             }
@@ -67,8 +68,8 @@ export default function Navbar() {
         <ul className="navbar-links">
           {LINKS.map(([id, label]) => (
             <li key={id}>
-              <a href={isBlog ? `/#${id}` : `#${id}`} onClick={(e) => { 
-                if (!isBlog) { e.preventDefault(); go(id) } 
+              <a href={isHome ? `#${id}` : `/#${id}`} onClick={(e) => {
+                if (isHome) { e.preventDefault(); go(id) }
               }} className="clickable">{label}</a>
             </li>
           ))}
@@ -112,8 +113,8 @@ export default function Navbar() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.1 + index * 0.05 }}
                 >
-                  <a href={isBlog ? `/#${id}` : `#${id}`} onClick={(e) => { 
-                    if (!isBlog) { e.preventDefault(); go(id) } 
+                  <a href={isHome ? `#${id}` : `/#${id}`} onClick={(e) => {
+                    if (isHome) { e.preventDefault(); go(id) }
                   }}>{label}</a>
                 </motion.li>
               ))}

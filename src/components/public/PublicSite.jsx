@@ -3,9 +3,11 @@ import Hero from './Hero'
 import { About, Products, Services, Features, Projects, Testimonials } from './Sections'
 import { Contact, Footer } from './ContactFooter'
 import Cursor from './Cursor'
+import { FAQSection } from '../seo/FAQSchema'
 import { visibleHeroSlides, visibleServices } from '../../utils/seo'
 
-export default function PublicSite({ data = {} }) {
+/** @param {{ data?: Partial<import('../../lib/types').PublicContent>, faqs?: import('../seo/FAQSchema').FAQItem[] }} props */
+export default function PublicSite({ data = {}, faqs = [] }) {
   const {
     company = {},
     heroSlides = [],
@@ -31,6 +33,11 @@ export default function PublicSite({ data = {} }) {
         <Features />
         <Projects projects={siteProjects} />
         <Testimonials testimonials={testimonials} />
+        <FAQSection
+          items={faqs}
+          title="Waterproofing Questions, Answered"
+          intro="Practical answers about terrace systems, bathroom seepage, service areas and quotes."
+        />
         <Contact company={company} services={visible} />
       </main>
       <Footer company={company} services={visible} />

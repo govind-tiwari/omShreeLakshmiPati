@@ -36,9 +36,11 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key-here
 Optional:
 
 ```env
-SITE_URL=https://www.waterproofingoslservices.com
+NEXT_PUBLIC_SITE_URL=https://www.waterproofingoslservices.com
 NEXT_PUBLIC_GA_ID=G-XXXXXXXXXX
 ```
+
+`SITE_URL` is also accepted as a fallback for `NEXT_PUBLIC_SITE_URL`.
 
 The old `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` names still work as fallbacks in `next.config.ts`.
 
@@ -59,7 +61,7 @@ npm run build
 npm run start
 ```
 
-The production build renders `/`, `/blogs`, every published `/blog/[slug]`, `/sitemap.xml`, `/robots.txt` and `/manifest.webmanifest` natively through Next.js. No custom prerender or Vite step is required.
+The production build renders `/`, `/services`, every `/services/[slug]`, `/blogs`, every published `/blog/[slug]`, `/sitemap.xml`, `/robots.txt` and `/manifest.webmanifest` natively through Next.js. No custom prerender or Vite step is required.
 
 On Vercel, a build without Supabase credentials fails clearly instead of deploying an empty site. For a local offline build using sample data:
 
@@ -77,9 +79,11 @@ Public content pages revalidate every 5 minutes. Published changes reach HTML, m
 
 ## SEO and Structured Data
 
-- Native `generateMetadata` supplies titles, descriptions, canonical URLs, Open Graph and Twitter tags.
-- `app/layout.tsx` injects `HomeAndConstructionBusiness`, `WebSite` and real testimonial review/rating JSON-LD in the homepage `<head>`.
-- `app/sitemap.ts` lists the homepage, blog index and published posts only.
+- Native `generateMetadata` supplies titles, descriptions, canonical URLs, and absolute Open Graph and Twitter image URLs (default `/og-default.jpg`).
+- `app/layout.tsx` injects `HomeAndConstructionBusiness`, `WebSite` and real testimonial review/rating JSON-LD site-wide.
+- The home page adds `FAQPage` JSON-LD for four visible FAQs; each service page adds `BreadcrumbList`, visible breadcrumb navigation and `Service` JSON-LD.
+- Blog posts link programmatically to related service pages, and service pages link back to related guides.
+- `app/sitemap.ts` lists the homepage, service directory, four service pages, blog index and published posts.
 - `app/robots.ts` points crawlers to the canonical sitemap.
 - `/admin` is excluded from indexing with metadata and an `X-Robots-Tag: noindex` header.
 - `/waterproofing-contractor-rajgir` and `/roof-waterproofing-contractor-patna` redirect permanently to their blog URLs.
@@ -106,7 +110,9 @@ The test suite covers URL/slug normalization, meta titles and descriptions, YouT
 ```
 app/
   layout.tsx              Root metadata, fonts, business JSON-LD
-  page.tsx                Home page (Server Component)
+  page.tsx                Home page (Server Component, FAQ schema)
+  services/page.tsx       Waterproofing service directory
+  services/[slug]/page.tsx  Four static service landing pages
   blogs/page.tsx          Blog index
   blog/[slug]/page.tsx    Published blog posts (SSG + ISR, metadata, JSON-LD)
   admin/page.tsx          Admin entry (client-side auth)
@@ -116,7 +122,8 @@ app/
   not-found.tsx           404 page
 src/
   components/
-    Analytics.tsx         GA4 loader
+    Analytics.tsx         GA4 loader (next/script, afterInteractive)
+    seo/                  FAQ, Breadcrumb and Service JSON-LD components
     admin/                Admin app shell and existing admin panels
     public/               Public site, sections, navbar, contact footer
   hooks/useDB.js          Supabase CRUD state and actions
@@ -126,6 +133,7 @@ src/
     supabase/storage.ts   Image upload/delete
     content.ts            Cached public content loader
     metadata.ts           Metadata builder
+    services.ts           Service landing page data and related links
     site.ts, types.ts     Site constants and shared types
     db.js                 CRUD operations and inventory logic
   styles/globals.css      Site and admin styles

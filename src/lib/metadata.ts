@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { SITE_NAME, getSiteUrl } from './site'
+import { DEFAULT_OG_IMAGE, SITE_NAME, getSiteUrl } from './site'
 
 type MetadataInput = {
   title: string
@@ -12,12 +12,16 @@ type MetadataInput = {
 }
 
 const DEFAULT_IMAGE = {
-  url: '/oslLogo.jpeg',
-  width: 1024,
-  height: 1024,
+  url: DEFAULT_OG_IMAGE,
+  width: 1200,
+  height: 630,
   alt: SITE_NAME,
 }
 
+function absoluteUrl(site: string, url: string) {
+  if (/^https?:\/\//i.test(url)) return url
+  return `${site}${url.startsWith('/') ? url : `/${url}`}`
+}
 
 export function buildMetadata({
   title,
@@ -29,6 +33,7 @@ export function buildMetadata({
 }: MetadataInput): Metadata {
   const site = getSiteUrl()
   const openGraphImage = image ?? DEFAULT_IMAGE
+  const absoluteImage = { ...openGraphImage, url: absoluteUrl(site, openGraphImage.url) }
   return {
     metadataBase: new URL(site),
     title: { absolute: title },
@@ -37,17 +42,17 @@ export function buildMetadata({
     openGraph: {
       title,
       description,
-      ...(path ? { url: path } : {}),
+      ...(path ? { url: absoluteUrl(site, path) } : {}),
       siteName: SITE_NAME,
       locale: 'en_IN',
       type,
-      images: [openGraphImage],
+      images: [absoluteImage],
     },
     twitter: {
-      card: image ? 'summary_large_image' : 'summary',
+      card: 'summary_large_image',
       title,
       description,
-      images: [openGraphImage],
+      images: [absoluteImage.url],
     },
     ...(robots ? { robots } : {}),
   }

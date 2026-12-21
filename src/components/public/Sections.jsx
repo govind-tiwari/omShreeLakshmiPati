@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion'
 import Image from 'next/image'
+import Link from 'next/link'
 import { blogHeading, blogPath, toSlug, visibleServices } from '../../utils/seo'
 
 const FALLBACK_ICONS = ['🧪','🔵','🔩','🔨','⚗️','🕸️','🏺','🔧','🟡','⚙️','🔗','💊']
@@ -147,6 +148,9 @@ export function Services({ services = [], blogs = [] }) {
           </motion.div>
         ))}
       </motion.div>
+      <div className="service-directory-cta">
+        <Link href="/services" className="btn btn-outline clickable">Explore All Waterproofing Services →</Link>
+      </div>
       {guides.length > 0 && (
         <nav className="service-guides" aria-label="Service guides">
           <h3>Read more about each service</h3>
