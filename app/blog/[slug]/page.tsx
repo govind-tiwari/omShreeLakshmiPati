@@ -16,6 +16,7 @@ import {
   postHtml,
   relatedBlogs,
   toSlug,
+  visibleServices,
   youTubeId,
 } from '@/utils/seo'
 import { blogImage, blogPostJsonLd, scriptJson } from '@/utils/structured-data'
@@ -131,7 +132,7 @@ export default async function BlogPostPage({ params }: Props) {
           )}
         </article>
       </main>
-      <Footer company={content.company} services={content.services} />
+      <Footer company={content.company} services={visibleServices(content.services)} />
     </div>
   )
 }

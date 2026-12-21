@@ -5,6 +5,7 @@ import { Footer } from '@/components/public/ContactFooter'
 import { getPublicContent } from '@/lib/content'
 import { buildMetadata } from '@/lib/metadata'
 import { SITE_NAME } from '@/lib/site'
+import { visibleServices } from '@/utils/seo'
 
 export const metadata: Metadata = buildMetadata({
   title: `Page not found | ${SITE_NAME}`,
@@ -28,7 +29,7 @@ export default async function NotFound() {
           </Link>
         </div>
       </main>
-      <Footer company={content.company} services={content.services} />
+      <Footer company={content.company} services={visibleServices(content.services)} />
     </div>
   )
 }

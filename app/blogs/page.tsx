@@ -9,9 +9,10 @@ import { getSiteUrl } from '@/lib/site'
 import {
   BLOG_LIST_DESC,
   BLOG_LIST_TITLE,
-  blogDescription,
   blogHeading,
   blogPath,
+  visibleBlogDescription,
+  visibleServices,
   youTubeId,
 } from '@/utils/seo'
 import { blogListJsonLd, scriptJson } from '@/utils/structured-data'
@@ -37,6 +38,7 @@ const fmtDate = (iso?: string) =>
 export default async function BlogsPage() {
   const content = await getPublicContent()
   const blogs = getPublishedBlogs(content)
+  const services = visibleServices(content.services)
   const site = getSiteUrl()
 
   return (
@@ -100,7 +102,7 @@ export default async function BlogsPage() {
                         {title}
                       </h2>
                       <p style={{ color: 'var(--steel-ink)', fontSize: '0.95rem', lineHeight: 1.6, flex: 1 }}>
-                        {blogDescription(blog)}
+                        {visibleBlogDescription(blog)}
                       </p>
                       <div style={{ marginTop: '1.5rem', color: 'var(--amber-ink)', fontWeight: 600, fontSize: '0.9rem' }}>
                         Read Article →
@@ -113,7 +115,7 @@ export default async function BlogsPage() {
           </div>
         )}
       </main>
-      <Footer company={content.company} services={content.services} />
+      <Footer company={content.company} services={services} />
     </div>
   )
 }

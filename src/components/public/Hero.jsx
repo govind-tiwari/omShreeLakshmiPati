@@ -2,9 +2,10 @@
 
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { visibleHeroSlides } from '../../utils/seo'
 
 export default function Hero({ slides = [], company = {} }) {
-  const sorted = [...slides].sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0))
+  const sorted = [...visibleHeroSlides(slides)].sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0))
   const [idx, setIdx] = useState(0)
 
   useEffect(() => {

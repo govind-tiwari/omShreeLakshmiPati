@@ -34,11 +34,88 @@ export function plainExcerpt(text = '', max = 160) {
 
 export const blogDescription = (blog = {}) => plainExcerpt(blog.meta_desc || blog.content || '', 160)
 
+const KEYWORD_LABEL = /(?:focus|seo)\s+keywords?\s*:?[\s\S]*$/i
+// Some CMS copy has keyword lists appended directly after a URL: "...comBathroom Waterproofing Contractor ...".
+const URL_WITH_KEYWORD_TAIL = /(https?:\/\/[a-z0-9.-]+\.[a-z]{2,})(?=[A-Z])[\s\S]*$/
+const textLines = (value = '') => String(value).split('\n').map((line) => line.trim()).filter(Boolean)
+const SERVICE_KEYWORD = /waterproof|seal|repair|contractor|service|company|grouting|coating|membrane|leakage|basement|terrace|roof|bathroom|toilet|wall|foundation|pool|coba/i
+
+// Visible copy only. Metadata and JSON-LD helpers keep using the raw stored values.
+export function stripKeywordStuffing(value = '') {
+  return String(value ?? '')
+    .replace(/\r\n?/g, '\n')
+    .replace(KEYWORD_LABEL, '')
+    .replace(URL_WITH_KEYWORD_TAIL, '$1')
+    .replace(/[ \t]+\n/g, '\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim()
+}
+
+function isKeywordList(value = '') {
+  const items = textLines(value)
+  return items.length >= 4 && items.every((line) => line.length <= 120 && !/[.!?]$/.test(line) && SERVICE_KEYWORD.test(line))
+}
+
+// Visible card excerpt; blogDescription() remains untouched for metadata.
+export const visibleBlogDescription = (blog = {}) =>
+  plainExcerpt(stripKeywordStuffing(blog.meta_desc || blog.content || ''), 160)
+
 const ENTITIES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }
 export const esc = (value = '') => String(value ?? '').replace(/[&<>"']/g, (c) => ENTITIES[c])
 
 // Visible heading: a trailing "| OSL …" belongs in <title>, not in the H1 or link text.
-export const blogHeading = (blog) => String(blog.title || '').replace(/\s*\|\s*OSL\b.*$/i, '').trim() || String(blog.title || '')
+export const blogHeading = (blog) =>
+  stripKeywordStuffing(blog.title || '').replace(/\s*\|\s*OSL\b.*$/i, '').trim() || String(blog.title || '')
+
+const readableHeading = (value = '') =>
+  blogHeading({ title: stripKeywordStuffing(value) })
+    .replace(/\bPatna\s+Bihar\b/gi, 'Patna, Bihar')
+    .replace(/,\s*(?=Jh\b)/i, ', ')
+    .replace(/\s+/g, ' ')
+    .trim()
+
+export function visibleServiceName(service = {}) {
+  const raw = stripKeywordStuffing(service?.name || '').replace(/\s+/g, ' ').trim()
+  if (!raw) return ''
+  if (raw.length > 90 || (raw.match(/waterproof/gi) || []).length > 2) {
+    if (/\bbathroom\b/i.test(raw) && /\btoilet\b/i.test(raw)) {
+      return 'Professional Bathroom & Toilet Waterproofing in Patna, Bihar'
+    }
+    const description = stripKeywordStuffing(service?.description || '')
+    const firstLine = textLines(description)[0]
+    if (firstLine && firstLine.length <= 90 && !isKeywordList(description)) return readableHeading(firstLine)
+  }
+  return readableHeading(raw)
+}
+
+function serviceFallbackDescription(service = {}) {
+  const text = `${service?.name || ''} ${service?.description || ''}`
+  if (/rajgir/i.test(text)) return 'Waterproofing services for roofs, basements, bathrooms, walls and terraces in Rajgir, Bihar.'
+  if (/expansion\s+joint/i.test(text)) return 'Expansion joint sealing, leakage repair and waterproofing for roofs, basements and buildings in Patna, Bihar.'
+  return ''
+}
+
+export function visibleServiceDescription(service = {}) {
+  const cleaned = stripKeywordStuffing(service?.description || '')
+  if (!cleaned || isKeywordList(cleaned)) return serviceFallbackDescription(service)
+  return cleaned
+}
+
+export function visibleServices(services = []) {
+  return (services || []).map((service) => ({
+    ...service,
+    name: visibleServiceName(service),
+    description: visibleServiceDescription(service),
+  }))
+}
+
+export function visibleHeroSlides(slides = []) {
+  return (slides || []).map((slide) => ({
+    ...slide,
+    title: readableHeading(slide?.title || ''),
+    subtitle: stripKeywordStuffing(slide?.subtitle || ''),
+  }))
+}
 
 // Indian mobile numbers (optional +91), as owners type them in post text.
 // Same formats validPhone accepts: 7070996655, 70709 96655, +91-7070996655, +917070996655, 07070996655.
@@ -62,7 +139,7 @@ export function postHtml(text = '', title = '') {
   // Compare text, not slugs: toSlug() reduces Hindi to '' and would match any Hindi first line.
   const norm = (s) => blogHeading({ title: s }).toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim()
   const h1 = norm(title)
-  const blocks = String(text).replace(/\r\n?/g, '\n').split(/\n\s*\n/)
+  const blocks = stripKeywordStuffing(text).split(/\n\s*\n/)
     .map((b) => b.split('\n').map((l) => l.trim()).filter(Boolean))
     .filter((lines) => lines.length)
   return blocks.map((lines, i) => {

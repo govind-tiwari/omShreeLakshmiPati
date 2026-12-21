@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { findBlog, toSlug, blogTitle, blogDescription, youTubeId, blogHeading, postHtml, relatedBlogs } from '../src/utils/seo.js'
+import { findBlog, toSlug, blogTitle, blogDescription, youTubeId, blogHeading, postHtml, relatedBlogs, stripKeywordStuffing, visibleServiceName, visibleServiceDescription, visibleHeroSlides, visibleBlogDescription } from '../src/utils/seo.js'
 import { validPhone } from '../src/utils/helpers.js'
 
 test('toSlug reduces stored slugs to one clean path segment', () => {
@@ -86,6 +86,58 @@ test('relatedBlogs returns other published posts, rotating after the current one
   blogs.push({ slug: 'draft', published: false })
   assert.deepEqual(relatedBlogs(blogs, { slug: 'e' }).map((b) => b.slug), ['f', 'a', 'b', 'c'])
   assert.deepEqual(relatedBlogs(blogs, { slug: 'a' }, 10).map((b) => b.slug), ['b', 'c', 'd', 'e', 'f'])
+})
+
+test('visible copy strips keyword lists without changing metadata helpers', () => {
+  assert.equal(
+    stripKeywordStuffing('Natural sentence. Contact: 7070996655 Website: https://waterproofingoslservices.comFocus Keywords: Roof Waterproofing Contractor Terrace Waterproofing Contractor'),
+    'Natural sentence. Contact: 7070996655 Website: https://waterproofingoslservices.com',
+  )
+  assert.equal(
+    stripKeywordStuffing('Natural sentence. Website: https://waterproofingoslservices.comBasement Waterproofing Contractor Basement Leakage Repair'),
+    'Natural sentence. Website: https://waterproofingoslservices.com',
+  )
+  assert.equal(stripKeywordStuffing('SEO Keywords\nExpansion Joint Waterproofing in Patna\nExpansion Joint Leakage Repair'), '')
+  const [slide] = visibleHeroSlides([{
+    title: 'Roof, Terrace & Chhat Waterproofing Contractor in Bihar,Jh & UP',
+    subtitle: 'Natural sentence. Website: https://waterproofingoslservices.comFocus Keywords: Roof Waterproofing Contractor',
+  }])
+  assert.equal(slide.title, 'Roof, Terrace & Chhat Waterproofing Contractor in Bihar, Jh & UP')
+  assert.equal(slide.subtitle, 'Natural sentence. Website: https://waterproofingoslservices.com')
+})
+
+test('visible service headings replace keyword lists and brand suffixes', () => {
+  assert.equal(
+    visibleServiceName({ name: 'Bathroom Waterproofing Contractor in Patna Toilet Waterproofing in Patna Bihar Bathroom Leakage Repair in Patna Bathroom Waterproofing Services in Bihar Toilet Leakage Solution in Patna Bathroom Pipe Joint Waterproofing Bathroom Waterproofing Company in Patna Waterproofing Contractor Patna Bihar' }),
+    'Professional Bathroom & Toilet Waterproofing in Patna, Bihar',
+  )
+  assert.equal(visibleServiceName({ name: 'Waterproofing Contractor in Rajgir, Bihar | OSL Waterproofing' }), 'Waterproofing Contractor in Rajgir, Bihar')
+  assert.equal(visibleServiceName({ name: 'Expansion Joint Waterproofing Contractor in Patna Bihar | OSL' }), 'Expansion Joint Waterproofing Contractor in Patna, Bihar')
+})
+
+test('visible service descriptions remove keyword lists and keep natural prose', () => {
+  const rajgir = {
+    name: 'Waterproofing Contractor in Rajgir, Bihar | OSL Waterproofing',
+    description: 'Waterproofing Contractor in Rajgir\nWaterproofing Company in Rajgir Bihar\nWaterproofing Services in Rajgir\nRoof Waterproofing in Rajgir\nBasement Waterproofing Contractor in Rajgir',
+  }
+  assert.equal(visibleServiceDescription(rajgir), 'Waterproofing services for roofs, basements, bathrooms, walls and terraces in Rajgir, Bihar.')
+  const expansion = {
+    name: 'Expansion Joint Waterproofing Contractor in Patna Bihar | OSL',
+    description: 'SEO Keywords\nExpansion Joint Waterproofing in Patna\nRoof Expansion Joint Sealing\nBasement Expansion Joint Waterproofing',
+  }
+  assert.match(visibleServiceDescription(expansion), /^Expansion joint sealing, leakage repair/)
+  const natural = 'Bathroom & Toilet Waterproofing Contractor in Patna, Bihar\n\nWe provide bathroom waterproofing.'
+  assert.equal(visibleServiceDescription({ description: natural }), natural)
+})
+
+test('visible blog excerpt strips keyword lists while metadata description stays raw', () => {
+  const blog = {
+    meta_desc: 'Natural meta description with roof waterproofing keywords.',
+    content: 'SEO Keywords\nRoof Waterproofing\nTerrace Waterproofing',
+  }
+  assert.equal(blogDescription(blog), 'Natural meta description with roof waterproofing keywords.')
+  assert.equal(visibleBlogDescription({ content: 'SEO Keywords\nRoof Waterproofing Contractor\nTerrace Waterproofing Contractor' }), '')
+  assert.equal(postHtml('Intro.\n\nSEO Keywords\nRoof Waterproofing\nTerrace Waterproofing'), '<p>Intro.</p>')
 })
 
 test('validPhone accepts Indian mobiles only', () => {

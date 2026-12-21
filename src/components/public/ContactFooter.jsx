@@ -5,6 +5,7 @@ import { motion } from 'framer-motion'
 import { validPhone } from '../../utils/helpers'
 import { track } from '../../utils/analytics'
 import { createInquiry } from '../../lib/db'
+import { visibleServices } from '../../utils/seo'
 
 const tel = (phone) => `tel:${String(phone).replace(/[^\d+]/g, '')}`
 
@@ -22,6 +23,7 @@ const staggerContainer = {
 }
 
 export function Contact({ company = {}, services = [] }) {
+  const visible = visibleServices(services)
   const [sent, setSent] = useState(false)
   const [loading, setLoading] = useState(false)
   const [form, setForm] = useState({ name: '', phone: '', email: '', service: '', message: '' })
@@ -131,7 +133,7 @@ export function Contact({ company = {}, services = [] }) {
                 <label className="form-label" htmlFor="contact-service">Service Needed</label>
                 <select id="contact-service" className="form-input clickable" value={form.service} onChange={e => setForm({ ...form, service: e.target.value })}>
                   <option value="">Select a service…</option>
-                  {[...services].sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0)).map(s => (
+                  {[...visible].sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0)).map(s => (
                     <option key={s.id} value={s.name}>{s.name}</option>
                   ))}
                   <option value="Other">Other</option>
@@ -159,6 +161,7 @@ export function Contact({ company = {}, services = [] }) {
 
 /** @param {{ company?: import('../../lib/types').Company, services?: import('../../lib/types').Service[] }} props */
 export function Footer({ company = {}, services = [] }) {
+  const visible = visibleServices(services)
   const go = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
   return (
     <footer className="footer">
@@ -178,7 +181,7 @@ export function Footer({ company = {}, services = [] }) {
         <motion.div variants={fadeUpVariant} className="footer-col">
           <h2>Services</h2>
           <ul>
-            {[...services].sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0)).slice(0, 6).map(s => (
+            {[...visible].sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0)).slice(0, 6).map(s => (
               <li key={s.id}>
                 <a href="#services" className="clickable" onClick={e => { e.preventDefault(); go('services') }}>{s.name}</a>
               </li>

@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion'
 import Image from 'next/image'
-import { blogHeading, blogPath, toSlug } from '../../utils/seo'
+import { blogHeading, blogPath, toSlug, visibleServices } from '../../utils/seo'
 
 const FALLBACK_ICONS = ['🧪','🔵','🔩','🔨','⚗️','🕸️','🏺','🔧','🟡','⚙️','🔗','💊']
 
@@ -116,7 +116,7 @@ export function Products({ products = [] }) {
 
 /* ── SERVICES ────────────────────────────────────────────────── */
 export function Services({ services = [], blogs = [] }) {
-  const sorted = [...services].sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0))
+  const sorted = [...visibleServices(services)].sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0))
   // The home page links to every published service post, same as the native sitemap.
   const guides = blogs.filter(b => b.published !== false && toSlug(b.slug))
   return (
