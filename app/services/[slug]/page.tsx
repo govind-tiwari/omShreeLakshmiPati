@@ -4,10 +4,12 @@ import { notFound } from 'next/navigation'
 import Navbar from '@/components/public/Navbar'
 import { Footer } from '@/components/public/ContactFooter'
 import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema'
+import FAQSchema from '@/components/seo/FAQSchema'
 import ServiceSchema from '@/components/seo/ServiceSchema'
 import { getPublicContent, getPublishedBlogs } from '@/lib/content'
 import { buildMetadata } from '@/lib/metadata'
 import {
+  SERVICE_FAQS,
   SERVICE_PAGES,
   getServicePage,
   relatedBlogsForService,
@@ -73,6 +75,7 @@ export default async function ServicePage({ params }: Props) {
   const testimonial = pickTestimonial(content.testimonials, service)
   const relatedGuides = relatedBlogsForService(service, getPublishedBlogs(content))
   const otherServices = SERVICE_PAGES.filter((item) => item.slug !== service.slug)
+  const faqs = SERVICE_FAQS[service.slug] ?? []
   const breadcrumbs = [
     { name: 'Home', url: `${site}/` },
     { name: 'Services', url: `${site}/services` },
@@ -205,6 +208,22 @@ export default async function ServicePage({ params }: Props) {
               </li>
             </ul>
           </nav>
+
+          {faqs.length > 0 ? (
+            <section className="service-section" aria-labelledby="service-faq-heading">
+              <h2 id="service-faq-heading">{service.name} FAQs</h2>
+              <div className="faq-list">
+                {faqs.map((faq) => (
+                  <details className="faq-item" key={faq.question}>
+                    <summary>{faq.question}</summary>
+                    <p>{faq.answer}</p>
+                  </details>
+                ))}
+              </div>
+            </section>
+          ) : null}
+
+          <FAQSchema items={faqs} />
         </article>
       </main>
       <Footer company={content.company} services={visibleServices(content.services)} />

@@ -5,6 +5,11 @@ export interface ServiceMaterial {
   use: string
 }
 
+export interface ServiceFaq {
+  question: string
+  answer: string
+}
+
 export interface ServiceLanding {
   slug: string
   name: string
@@ -213,6 +218,77 @@ export const SERVICE_PAGES: ServiceLanding[] = [
     testimonialKeywords: ['expansion', 'joint', 'leak'],
   },
 ]
+
+export const SERVICE_FAQS: Record<string, ServiceFaq[]> = {
+  'bathroom-waterproofing-patna': [
+    {
+      question: 'How long does bathroom waterproofing take in Patna?',
+      answer:
+        'Typically 2-3 days for a standard bathroom, including surface preparation, Sika/Fosroc coating application and curing time. Larger bathrooms or extra repairs may take longer.',
+    },
+    {
+      question: 'Do you offer a warranty on toilet leakage repair?',
+      answer:
+        'Yes, we provide written warranty terms for toilet leakage repair and bathroom waterproofing using premium materials. Coverage depends on the site condition and scope, and we explain the terms before work begins.',
+    },
+    {
+      question: 'Do you repair pipe-joint leaks and damp walls in Patna bathrooms?',
+      answer:
+        'Yes. We inspect the wet area, seal pipe joints and floor drains, repair damaged plaster, and apply a flexible waterproofing system before tiling.',
+    },
+  ],
+  'terrace-waterproofing-bihar': [
+    {
+      question: 'How long does terrace waterproofing take in Bihar?',
+      answer:
+        'Most terrace waterproofing projects take 3-5 days, including surface preparation, crack repair, coating application and curing. The exact schedule depends on the terrace area and site conditions.',
+    },
+    {
+      question: 'Which waterproofing system is best for a terrace in Bihar?',
+      answer:
+        'The right system depends on the slab condition, drainage, cracks and exposure. After inspection, we recommend a suitable cementitious, acrylic, polyurethane or membrane system.',
+    },
+    {
+      question: 'Do you repair roof leakage and parapet seepage in Patna?',
+      answer:
+        'Yes. We handle roof leakage repair, parapet junction sealing, crack filling and old waterproofing replacement for homes and buildings across Patna and Bihar.',
+    },
+  ],
+  'basement-waterproofing-jharkhand': [
+    {
+      question: 'How do you stop basement seepage in Jharkhand?',
+      answer:
+        'We inspect the walls, floor, joints and drainage first. Active leaks may need injection grouting, followed by a suitable cementitious or crystalline waterproofing system.',
+    },
+    {
+      question: 'How long does basement waterproofing take in Jharkhand?',
+      answer:
+        'The duration depends on the basement size, water pressure and number of leaking joints. Most residential repairs take several days, and we share a clear schedule after inspection.',
+    },
+    {
+      question: 'Can you repair damp basement walls and construction joints?',
+      answer:
+        'Yes. We treat wall-to-floor junctions, construction joints, pipe sleeves and cracks separately, then apply the repair mortar and waterproof coating suited to the site.',
+    },
+  ],
+  'expansion-joint-waterproofing': [
+    {
+      question: 'How do you waterproof expansion joints in Patna?',
+      answer:
+        'We inspect the joint width, movement and condition, remove failed sealant, repair damaged edges, then install a backing rod and flexible sealant or membrane.',
+    },
+    {
+      question: 'What causes leakage at expansion joints?',
+      answer:
+        'Building movement, aged or cracked sealant, damaged concrete edges and water trapped around the joint can all create leakage paths. Correct preparation and a flexible sealant help control it.',
+    },
+    {
+      question: 'Do you seal expansion joints on roofs and terraces in Bihar?',
+      answer:
+        'Yes. We repair movement joints on roofs, terraces, basements and commercial buildings in Patna and across Bihar, and integrate them with the surrounding waterproofing layer.',
+    },
+  ],
+}
 
 export function getServicePage(slug: string): ServiceLanding | undefined {
   return SERVICE_PAGES.find((service) => service.slug === slug)
