@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from 'next'
-import { DM_Sans, Playfair_Display } from 'next/font/google'
 import '@/styles/globals.css'
 import Analytics from '@/components/Analytics'
 import { getPublicContent } from '@/lib/content'
@@ -7,19 +6,6 @@ import { getSiteUrl } from '@/lib/site'
 import { businessJsonLd, scriptJson } from '@/utils/structured-data'
 
 export const revalidate = 300
-
-const playfair = Playfair_Display({
-  subsets: ['latin'],
-  weight: ['600', '700', '900'],
-  variable: '--font-playfair',
-  display: 'swap',
-})
-const dmSans = DM_Sans({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600'],
-  variable: '--font-dm',
-  display: 'swap',
-})
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
@@ -41,8 +27,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const site = getSiteUrl()
 
   return (
-    <html lang="en-IN" className={`${playfair.variable} ${dmSans.variable}`}>
+    <html lang="en-IN">
       <head>
+        <link rel="preload" href="/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: scriptJson(businessJsonLd(site, content)) }}
