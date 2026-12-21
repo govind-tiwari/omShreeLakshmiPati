@@ -1,4 +1,5 @@
 import { useState, useRef } from 'react'
+import Image from 'next/image'
 import { fmt, fmtDate } from '../../../utils/helpers'
 import { useIsMobile } from '../../../utils/hooks'
 import { Confirm } from '../../shared'
@@ -36,7 +37,7 @@ function ImageUpload({ currentUrl, onFile }) {
         onMouseLeave={e => e.currentTarget.style.borderColor = 'var(--border)'}
       >
         {preview
-          ? <img src={preview} alt="preview" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+          ? <Image src={preview} alt="preview" fill unoptimized style={{ objectFit: 'cover' }} />
           : <div style={{ textAlign: 'center', color: 'var(--steel)' }}><div style={{ fontSize: '1.8rem', marginBottom: '.3rem' }}>📷</div><div style={{ fontSize: '.78rem' }}>Click to upload image</div></div>
         }
       </div>
@@ -319,7 +320,7 @@ export function BizInventory({ dbContext }) {
                     <tr key={item.id}>
                       <td style={{ width: 52 }}>
                         {item.image_url
-                          ? <img src={item.image_url} alt={item.name} style={{ width: 44, height: 44, objectFit: 'cover', borderRadius: 'var(--r)', border: '1px solid var(--border)' }} />
+                          ? <Image src={item.image_url} alt={item.name} width={44} height={44} style={{ objectFit: 'cover', borderRadius: 'var(--r)', border: '1px solid var(--border)' }} />
                           : <div style={{ width: 44, height: 44, background: 'var(--panel)', borderRadius: 'var(--r)', border: '1px solid var(--border)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.2rem' }}>📦</div>
                         }
                       </td>

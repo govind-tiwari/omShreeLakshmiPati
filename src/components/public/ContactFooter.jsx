@@ -1,7 +1,10 @@
+'use client'
+
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { validPhone } from '../../utils/helpers'
 import { track } from '../../utils/analytics'
+import { createInquiry } from '../../lib/db'
 
 const tel = (phone) => `tel:${String(phone).replace(/[^\d+]/g, '')}`
 
@@ -18,7 +21,7 @@ const staggerContainer = {
   }
 }
 
-export function Contact({ company = {}, saveInquiry, services = [] }) {
+export function Contact({ company = {}, services = [] }) {
   const [sent, setSent] = useState(false)
   const [loading, setLoading] = useState(false)
   const [form, setForm] = useState({ name: '', phone: '', email: '', service: '', message: '' })
@@ -27,10 +30,16 @@ export function Contact({ company = {}, saveInquiry, services = [] }) {
   const canSend = form.name.trim() && phoneOk && !loading
 
   const handleSubmit = async () => {
-    if (!saveInquiry || !canSend) return
+    if (!canSend) return
     setLoading(true)
     try {
-      await saveInquiry(form)
+      await createInquiry({
+        name: form.name.trim(),
+        phone: form.phone.trim(),
+        email: form.email.trim(),
+        service: form.service,
+        message: form.message.trim(),
+      })
       setSent(true)
       track('generate_lead', { service: form.service || 'not selected' })
     } catch (error) {
@@ -148,7 +157,8 @@ export function Contact({ company = {}, saveInquiry, services = [] }) {
   )
 }
 
-export function Footer({ company = {}, onAdmin, services = [] }) {
+/** @param {{ company?: import('../../lib/types').Company, services?: import('../../lib/types').Service[] }} props */
+export function Footer({ company = {}, services = [] }) {
   const go = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
   return (
     <footer className="footer">
@@ -187,9 +197,9 @@ export function Footer({ company = {}, onAdmin, services = [] }) {
       </motion.div>
       <div className="footer-bottom">
         <p>© {new Date().getFullYear()} OSL Waterproofing Solution & Chemicals. All rights reserved.</p>
-        <button className="btn btn-ghost btn-xs clickable" style={{ color: 'var(--steel)' }} onClick={onAdmin}>
+        <a className="btn btn-ghost btn-xs clickable" style={{ color: 'var(--steel)' }} href="/admin">
           Admin Login
-        </button>
+        </a>
       </div>
     </footer>
   )

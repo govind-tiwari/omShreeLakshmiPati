@@ -1,4 +1,7 @@
+'use client'
+
 import { motion } from 'framer-motion'
+import Image from 'next/image'
 import { blogHeading, blogPath, toSlug } from '../../utils/seo'
 
 const FALLBACK_ICONS = ['🧪','🔵','🔩','🔨','⚗️','🕸️','🏺','🔧','🟡','⚙️','🔗','💊']
@@ -90,14 +93,12 @@ export function Products({ products = [] }) {
           <motion.div variants={fadeUpVariant} className="product-card clickable" key={p.id}>
             {p.image_url ? (
               <div style={{ width: '100%', height: 140, borderRadius: 'var(--r)', overflow: 'hidden', marginBottom: '.85rem' }}>
-                <img
+                <Image
                   src={p.image_url}
                   alt={p.name}
-                  width="280"
-                  height="140"
+                  width={280}
+                  height={140}
                   style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                  loading="lazy"
-                  decoding="async"
                 />
               </div>
             ) : (
@@ -116,7 +117,7 @@ export function Products({ products = [] }) {
 /* ── SERVICES ────────────────────────────────────────────────── */
 export function Services({ services = [], blogs = [] }) {
   const sorted = [...services].sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0))
-  // Same links as serviceGuides() in scripts/prerender.mjs: the home page links to every service post.
+  // The home page links to every published service post, same as the native sitemap.
   const guides = blogs.filter(b => b.published !== false && toSlug(b.slug))
   return (
     <section className="section" id="services">

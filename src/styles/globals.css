@@ -23,8 +23,8 @@
   --amber-ink: #a85a12;
   --steel-ink: #56677d;
   --white: #f5f0eb;
-  --fd: 'Playfair Display', Georgia, serif;
-  --fb: 'DM Sans', system-ui, sans-serif;
+  --fd: var(--font-playfair), 'Playfair Display', Georgia, serif;
+  --fb: var(--font-dm), 'DM Sans', system-ui, sans-serif;
   --r: 6px;
   --rl: 12px;
 }

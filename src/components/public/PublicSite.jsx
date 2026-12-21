@@ -4,7 +4,7 @@ import { About, Products, Services, Features, Projects, Testimonials } from './S
 import { Contact, Footer } from './ContactFooter'
 import Cursor from './Cursor'
 
-export default function PublicSite({ data = {}, onAdmin, saveInquiry }) {
+export default function PublicSite({ data = {} }) {
   const {
     company = {},
     heroSlides = [],
@@ -27,9 +27,9 @@ export default function PublicSite({ data = {}, onAdmin, saveInquiry }) {
         <Features />
         <Projects projects={siteProjects} />
         <Testimonials testimonials={testimonials} />
-        <Contact company={company} saveInquiry={saveInquiry} services={services} />
+        <Contact company={company} services={services} />
       </main>
-      <Footer company={company} onAdmin={onAdmin} services={services} />
+      <Footer company={company} services={services} />
     </>
   )
 }

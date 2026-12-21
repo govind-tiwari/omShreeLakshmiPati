@@ -1,6 +1,9 @@
 import { useState } from 'react'
-import { supabase } from '../lib/supabase'
+import Image from 'next/image'
+import { getBrowserSupabase } from '../lib/supabase/client'
 
+// Authentication uses Supabase Auth. The old README's admin123 note is stale;
+// never add a hardcoded password here.
 export default function Login({ onLogin, onBack }) {
   const [email, setEmail] = useState('')
   const [pw, setPw] = useState('')
@@ -16,7 +19,7 @@ export default function Login({ onLogin, onBack }) {
     setLoading(true)
     setErr('')
     
-    const { data, error } = await supabase.auth.signInWithPassword({
+    const { data, error } = await getBrowserSupabase().auth.signInWithPassword({
       email,
       password: pw
     })
@@ -27,7 +30,7 @@ export default function Login({ onLogin, onBack }) {
       setErr(error.message)
       setTimeout(() => setErr(''), 2500)
     } else if (data.session) {
-      onLogin()
+      onLogin(data.session)
     }
   }
 
@@ -35,7 +38,7 @@ export default function Login({ onLogin, onBack }) {
     <div className="login-wrapper">
       <div className="login-card">
         <div className="login-logo">
-          <img src="/oslLogo.jpeg" alt="OSL Logo" style={{ height: '60px', margin: '0 auto 1rem', display: 'block' }} />
+          <Image src="/oslLogo.jpeg" alt="OSL Logo" width={60} height={60} style={{ margin: '0 auto 1rem', display: 'block', height: '60px', width: 'auto' }} />
         </div>
         <div className="login-sub">Admin Panel · Enter credentials to continue</div>
         {err && <div className="login-error">{err}</div>}

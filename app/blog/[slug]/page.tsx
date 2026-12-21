@@ -1,0 +1,137 @@
+import type { Metadata } from 'next'
+import { notFound } from 'next/navigation'
+import Link from 'next/link'
+import Image from 'next/image'
+import Navbar from '@/components/public/Navbar'
+import { Footer } from '@/components/public/ContactFooter'
+import { getPublicContent, getPublishedBlogs } from '@/lib/content'
+import { buildMetadata } from '@/lib/metadata'
+import { SITE_NAME, getSiteUrl } from '@/lib/site'
+import {
+  blogDescription,
+  blogHeading,
+  blogPath,
+  blogTitle,
+  findBlog,
+  postHtml,
+  relatedBlogs,
+  toSlug,
+  youTubeId,
+} from '@/utils/seo'
+import { blogImage, blogPostJsonLd, scriptJson } from '@/utils/structured-data'
+
+export const revalidate = 300
+export const dynamicParams = true
+
+type Props = { params: Promise<{ slug: string }> }
+
+const fmtDate = (iso?: string) =>
+  iso
+    ? new Date(iso).toLocaleDateString('en-US', {
+        month: 'long',
+        day: 'numeric',
+        year: 'numeric',
+        timeZone: 'UTC',
+      })
+    : ''
+
+export async function generateStaticParams() {
+  const content = await getPublicContent()
+  return getPublishedBlogs(content)
+    .map((blog) => ({ slug: toSlug(blog.slug) }))
+    .filter(({ slug }) => slug)
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params
+  const content = await getPublicContent()
+  const blog = findBlog(getPublishedBlogs(content), slug)
+
+  if (!blog) {
+    return buildMetadata({
+      title: `Post not found | ${SITE_NAME}`,
+      description: 'The article you requested does not exist or has moved.',
+    })
+  }
+
+  const image = blogImage(blog)
+  return buildMetadata({
+    title: blogTitle(blog),
+    description: blogDescription(blog),
+    path: blogPath(blog.slug),
+    type: 'article',
+    ...(image ? { image: { ...image, alt: blog.title } } : {}),
+  })
+}
+
+export default async function BlogPostPage({ params }: Props) {
+  const { slug } = await params
+  const content = await getPublicContent()
+  const blogs = getPublishedBlogs(content)
+  const blog = findBlog(blogs, slug)
+
+  if (!blog) notFound()
+
+  const site = getSiteUrl()
+  const ytID = youTubeId(blog.youtube_url)
+  const related = relatedBlogs(blogs, blog)
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', background: '#fff' }}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: scriptJson(blogPostJsonLd(site, blog)) }}
+      />
+      <Navbar />
+      <main style={{ flex: 1, padding: '6rem 2rem 4rem', maxWidth: '800px', width: '100%', margin: '0 auto', minHeight: '80vh' }}>
+        <article>
+          <Link href="/blogs" style={{ display: 'inline-block', marginBottom: '2rem', color: 'var(--amber-ink)', textDecoration: 'none', fontWeight: 600 }}>
+            ← Back to all posts
+          </Link>
+
+          <header style={{ marginBottom: '3rem' }}>
+            <div style={{ fontSize: '0.9rem', color: 'var(--steel-ink)', marginBottom: '1rem', textTransform: 'uppercase', letterSpacing: '1px', fontWeight: 600 }}>
+              {fmtDate(blog.created_at)}
+            </div>
+            <h1 style={{ fontSize: 'clamp(2rem, 5vw, 3rem)', fontWeight: 800, color: 'var(--navy)', lineHeight: 1.2, marginBottom: '1.5rem' }}>
+              {blogHeading(blog)}
+            </h1>
+          </header>
+
+          {ytID && (
+            <div style={{ position: 'relative', paddingBottom: '56.25%', height: 0, overflow: 'hidden', borderRadius: '12px', marginBottom: '3rem', boxShadow: '0 20px 40px rgba(0,0,0,0.1)' }}>
+              <iframe
+                style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', border: 0 }}
+                src={`https://www.youtube.com/embed/${ytID}`}
+                title={blog.title}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              />
+            </div>
+          )}
+
+          {!ytID && blog.image_url && (
+            <div style={{ width: '100%', borderRadius: '12px', overflow: 'hidden', marginBottom: '3rem', boxShadow: '0 20px 40px rgba(0,0,0,0.1)' }}>
+              <Image src={blog.image_url} alt={blog.title} width={1200} height={675} sizes="(max-width: 800px) 100vw, 800px" style={{ width: '100%', height: 'auto', display: 'block' }} />
+            </div>
+          )}
+
+          {/* postHtml escapes all stored text, so this HTML holds only the tags it builds. */}
+          <div className="post-content" dangerouslySetInnerHTML={{ __html: postHtml(blog.content, blog.title) }} />
+
+          {related.length > 0 && (
+            <nav className="related-posts" aria-label="Related services">
+              <h2>Related waterproofing services</h2>
+              <ul>
+                {related.map((r) => (
+                  <li key={r.id}><Link href={blogPath(r.slug)}>{blogHeading(r)}</Link></li>
+                ))}
+              </ul>
+            </nav>
+          )}
+        </article>
+      </main>
+      <Footer company={content.company} services={content.services} />
+    </div>
+  )
+}

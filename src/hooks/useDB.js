@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react'
 import * as DB from '../lib/db'
-import { uploadImage, deleteImage } from '../lib/supabase'
+import { uploadImage, deleteImage } from '../lib/supabase/storage'
 
 const EMPTY = {
   company: {}, heroSlides: [], siteProducts: [], services: [],
@@ -8,27 +8,22 @@ const EMPTY = {
   orders: [], employees: [], inquiries: [],
 }
 
-// Public content embedded in the page by scripts/prerender.mjs at build time.
-const PRELOADED = typeof window !== 'undefined' ? window.__OSL_DATA__ : undefined
-
 export function useDB() {
-  const [db, setDB] = useState(PRELOADED ? { ...EMPTY, ...PRELOADED } : EMPTY)
-  const [loading, setLoading] = useState(!PRELOADED)
+  const [db, setDB] = useState(EMPTY)
+  const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
 
   // ── Initial load ──────────────────────────────────────────
-  // silent: refresh embedded content in the background; on failure keep showing it instead of an error screen.
-  const reload = useCallback(async ({ silent = false } = {}) => {
+  const reload = useCallback(async () => {
     try {
-      if (!silent) setLoading(true)
+      setLoading(true)
       const data = await DB.loadPublic()
       setDB(prev => ({ ...prev, ...data }))
       setError(null)
     } catch (e) {
-      if (silent) console.warn('Background content refresh failed:', e)
-      else setError(e.message)
+      setError(e.message)
     } finally {
-      if (!silent) setLoading(false)
+      setLoading(false)
     }
   }, [])
   
@@ -41,7 +36,7 @@ export function useDB() {
     }
   }, [])
 
-  useEffect(() => { reload({ silent: !!PRELOADED }) }, [reload])
+  useEffect(() => { reload() }, [reload])
 
   // ── Generic patcher ───────────────────────────────────────
   const patch = (key, fn) => setDB(prev => ({ ...prev, [key]: fn(prev[key]) }))

@@ -1,4 +1,8 @@
+'use client'
+
 import { useState, useEffect } from 'react'
+import { usePathname } from 'next/navigation'
+import Image from 'next/image'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 
@@ -10,7 +14,8 @@ const LINKS = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
-  const isBlog = window.location.pathname.startsWith('/blog')
+  const pathname = usePathname()
+  const isBlog = pathname?.startsWith('/blog') ?? false
 
   useEffect(() => {
     const fn = () => setScrolled(window.scrollY > 40)
@@ -56,7 +61,7 @@ export default function Navbar() {
             }
           }}
         >
-          <img src="/logo-80.webp" width="40" height="40" alt="OSL Waterproofing Solution & Chemicals logo" style={{ height: '40px', display: 'block' }} />
+          <Image src="/logo-80.webp" width={40} height={40} alt="OSL Waterproofing Solution & Chemicals logo" style={{ height: '40px', width: 'auto', display: 'block' }} priority />
         </a>
         
         <ul className="navbar-links">

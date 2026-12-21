@@ -1,4 +1,4 @@
-// Shared by the React app and scripts/prerender.mjs (Node), so keep it free of browser and React APIs.
+// Shared by React components and Next.js server routes, so keep it free of browser and React APIs.
 
 export const BRAND = 'OSL Waterproofing'
 

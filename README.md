@@ -1,208 +1,162 @@
 # OSL Waterproofing Solution & Chemicals
-### Full-Stack Business Website — React + Vite + Supabase + Vercel
 
----
+Full-stack business website and admin panel for OSL Waterproofing, built with **Next.js App Router + TypeScript + Supabase** and deployed on Vercel.
 
-## ⚡ Tech Stack
+## Tech Stack
 
-| Layer       | Technology                    |
-|-------------|-------------------------------|
-| Frontend    | React 18 + Vite 5             |
-| Database    | Supabase (PostgreSQL)         |
-| Storage     | Supabase Storage (images)     |
-| Deployment  | Vercel                        |
-| Styling     | Pure CSS (no Tailwind needed) |
+| Layer | Technology |
+|---|---|
+| Framework | Next.js 15 (App Router, Server Components, Metadata API) |
+| Language | TypeScript (with `allowJs` for legacy admin components) |
+| Database | Supabase (PostgreSQL) |
+| Auth & Storage | Supabase Auth and Storage (`product-images` bucket) |
+| Styling | Existing pure CSS |
+| Deployment | Vercel |
 
----
+## 1. Set up Supabase
 
-## 🗄️ Step 1 — Set up Supabase
+1. Create a project in [supabase.com](https://supabase.com).
+2. Open **SQL Editor** and run `supabase/schema.sql`.
+3. In **Storage**, confirm the public bucket `product-images` exists.
+4. In **Authentication → Users**, create the admin user with an email and password. The admin panel uses Supabase Auth; access to business tables requires the `authenticated` role through RLS.
 
-1. Go to [supabase.com](https://supabase.com) → **New Project**
-2. Name it `omshreelakshmipati`, choose a region close to India (e.g. `ap-south-1`)
-3. Go to **SQL Editor** → paste the entire contents of `supabase/schema.sql` → **Run**
-4. Go to **Storage** → **New Bucket**
-   - Name: `product-images`
-   - Public: ✅ **Yes**
-5. Go to **Settings → API** → copy:
-   - **Project URL** → `VITE_SUPABASE_URL`
-   - **anon public key** → `VITE_SUPABASE_ANON_KEY`
-
----
-
-## 🔑 Step 2 — Environment Variables
+## 2. Environment Variables
 
 ```bash
-cp .env.example .env
+cp .env.example .env.local
 ```
 
-Edit `.env`:
+Fill `.env.local`:
+
 ```env
-VITE_SUPABASE_URL=https://your-project-id.supabase.co
-VITE_SUPABASE_ANON_KEY=your-anon-key-here
+NEXT_PUBLIC_SUPABASE_URL=https://your-project-id.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key-here
 ```
 
----
+Optional:
 
-## 💻 Step 3 — Run locally
+```env
+SITE_URL=https://www.waterproofingoslservices.com
+NEXT_PUBLIC_GA_ID=G-XXXXXXXXXX
+```
+
+The old `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` names still work as fallbacks in `next.config.ts`.
+
+## 3. Run Locally
 
 ```bash
 npm install
 npm run dev
-# → http://localhost:3000
 ```
 
----
+Open http://localhost:3000.
 
-## 🚀 Step 4 — Deploy to Vercel
+## 4. Build and Start
 
-### Option A — Vercel CLI (fastest)
 ```bash
-npm install -g vercel
-vercel
-# Follow prompts, then add env vars when asked
+npm run typecheck
+npm run build
+npm run start
 ```
 
-### Option B — Vercel Dashboard
-1. Push your code to GitHub
-2. Go to [vercel.com](https://vercel.com) → **Add New Project** → Import your repo
-3. Add environment variables in Vercel dashboard:
-   - `VITE_SUPABASE_URL`
-   - `VITE_SUPABASE_ANON_KEY`
-4. Click **Deploy** ✅
+The production build renders `/`, `/blogs`, every published `/blog/[slug]`, `/sitemap.xml`, `/robots.txt` and `/manifest.webmanifest` natively through Next.js. No custom prerender or Vite step is required.
 
----
+On Vercel, a build without Supabase credentials fails clearly instead of deploying an empty site. For a local offline build using sample data:
 
-## 🔎 SEO: prerendered pages
-
-`npm run build` runs `vite build` and then `scripts/prerender.mjs`. The script reads the public website content from Supabase and writes crawlable HTML for `/`, `/blogs` and every published post, plus `sitemap.xml`, `robots.txt` and `404.html`.
-
-- **`SITE_URL`** (optional env var): the canonical site address. Default: `https://www.waterproofingoslservices.com`.
-- **Content changes** show to visitors at once, but reach the static HTML, sitemap and link previews only after the next deployment. Use a Vercel Deploy Hook after publishing posts.
-- On Vercel the build fails if Supabase cannot be reached, so the previous deployment stays live. Locally it only warns.
-- Offline build with sample content: `PRERENDER_DATA=tests/fixtures/content.json npm run build`. Tests: `npm test`.
-
-Reports: [docs/seo/](docs/seo/).
-
----
-
-## 🔐 Admin Access
-
-- Scroll to the very bottom of the website footer
-- Click the tiny **"admin"** link (low-contrast, hidden from regular visitors)
-- **Default password:** `admin123`
-- Change it in: `src/components/Login.jsx` → `if (pw === 'admin123')`
-
----
-
-## 📁 Project Structure
-
-```
-omshreelakshmipati/
-├── .env.example              ← Copy to .env and fill values
-├── .gitignore
-├── vercel.json               ← SPA routing for Vercel
-├── package.json
-├── vite.config.js
-├── index.html
-├── public/
-│   └── favicon.svg
-├── supabase/
-│   └── schema.sql            ← Run this in Supabase SQL Editor first
-└── src/
-    ├── App.jsx               ← Root: public / login / admin switcher
-    ├── main.jsx
-    ├── styles/globals.css    ← All CSS
-    ├── data/seed.js          ← (legacy reference only, data is in Supabase)
-    ├── lib/
-    │   ├── supabase.js       ← Supabase client + image upload helpers
-    │   └── db.js             ← All CRUD operations + inventory deduction
-    ├── hooks/
-    │   └── useDB.js          ← Central state + all actions (React hook)
-    ├── utils/
-    │   └── helpers.js        ← fmt, fmtDate, grandTotal, sendWA, etc.
-    └── components/
-        ├── shared/index.jsx  ← Toast, Confirm, Modal
-        ├── Login.jsx
-        ├── public/
-        │   ├── PublicSite.jsx
-        │   ├── Navbar.jsx
-        │   ├── Hero.jsx       ← Auto-rotating slides from DB
-        │   ├── Sections.jsx   ← Products show real images from Storage
-        │   └── ContactFooter.jsx
-        └── admin/
-            ├── AdminPanel.jsx
-            ├── website/
-            │   └── WebsiteEditors.jsx   ← All CRUD with image upload
-            └── business/
-                ├── BizPages1.jsx        ← Dashboard, Clients, Orders
-                ├── BizPages2.jsx        ← Employees, Salaries, Notify
-                ├── Inventory.jsx        ← Stock management with images
-                └── PrintViews.jsx       ← Invoice + Payslip print/PDF
+```bash
+CONTENT_FIXTURE=tests/fixtures/content.json npm run build
 ```
 
----
+## 5. Deploy to Vercel
 
-## ✨ Feature Summary
+1. Import the repository in Vercel.
+2. Add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` (and optional variables) in project settings.
+3. Deploy. Vercel detects Next.js automatically.
 
-### Public Website (live from Supabase)
-- Hero slides with auto-rotation — editable in admin
-- Products with real uploaded photos
-- Services, Testimonials, Projects — all DB-driven
-- Contact form opens pre-filled email
+Public content pages revalidate every 5 minutes. Published changes reach HTML, metadata, sitemap and JSON-LD without a manual rebuild.
 
-### Admin Panel — Website Management
-| Section | Features |
-|---|---|
-| Company Info | Edit all text, phones, email |
-| Hero Slides | Add/edit/delete with sort order |
-| Products | Full CRUD + image upload to Supabase Storage |
-| Services | Edit with emoji icon picker |
-| Testimonials | Add/edit reviews with star rating |
+## SEO and Structured Data
 
-### Admin Panel — Business Operations
-| Section | Features |
-|---|---|
-| Dashboard | Revenue, pending, overdue, low-stock alerts |
-| Clients | Full CRUD + WhatsApp / Email per client |
-| Invoices | Create invoices → auto-deducts inventory → print PDF → send WhatsApp/Email |
-| Inventory | Products with images, stock levels, low-stock alerts, full history log |
-| Employees | Profiles with bank + IFSC details |
-| Salary Manager | Monthly payroll, pay button → auto-sends WhatsApp payslip |
-| Notifications | Bulk reminders, monsoon alerts, overdue alerts, thank-you messages |
+- Native `generateMetadata` supplies titles, descriptions, canonical URLs, Open Graph and Twitter tags.
+- `app/layout.tsx` injects `HomeAndConstructionBusiness`, `WebSite` and real testimonial review/rating JSON-LD in the homepage `<head>`.
+- `app/sitemap.ts` lists the homepage, blog index and published posts only.
+- `app/robots.ts` points crawlers to the canonical sitemap.
+- `/admin` is excluded from indexing with metadata and an `X-Robots-Tag: noindex` header.
+- `/waterproofing-contractor-rajgir` and `/roof-waterproofing-contractor-patna` redirect permanently to their blog URLs.
+- The apex domain redirects to `https://www.waterproofingoslservices.com`.
+- `app/manifest.ts` preserves the installable web app manifest.
 
-### Inventory & Stock
-- Every invoice automatically deducts stock quantities
-- Editing/deleting an invoice restores stock
-- Full transaction history per item (deduct / restock / adjust)
-- Low stock alerts on dashboard and inventory page
+## Admin Access
 
----
+- Scroll to the bottom of the public footer and open the low-contrast **Admin Login** link, or visit `/admin`.
+- Sign in with the Supabase Auth user created in Step 1. There is no hardcoded password in source code.
+- On sign-in, the panel loads admin-only data (clients, orders, inventory, employees, inquiries and drafts). The public site only reads published records.
+- Image uploads use browser compression and the `product-images` Storage bucket.
 
-## 🔄 How Inventory Works
+## Tests
 
-```
-Create Invoice
-     │
-     ▼
-For each line item with inventory_id:
-     │
-     ├─→ Deduct qty from inventory.stock_qty
-     └─→ Log to inventory_transactions (type: 'deduct')
-
-Delete Invoice
-     │
-     ▼
-Restore all deducted quantities
-     └─→ Log to inventory_transactions (type: 'restock')
+```bash
+npm test
 ```
 
----
+The test suite covers URL/slug normalization, meta titles and descriptions, YouTube URL validation, phone links, post HTML formatting, related posts and Indian mobile validation.
 
-## 🎨 Customisation
+## Project Structure
+
+```
+app/
+  layout.tsx              Root metadata, fonts, business JSON-LD
+  page.tsx                Home page (Server Component)
+  blogs/page.tsx          Blog index
+  blog/[slug]/page.tsx    Published blog posts (SSG + ISR, metadata, JSON-LD)
+  admin/page.tsx          Admin entry (client-side auth)
+  admin/[...slug]/page.tsx  Redirect nested admin URLs to /admin
+  sitemap.ts, robots.ts   Native SEO routes
+  manifest.ts             PWA manifest
+  not-found.tsx           404 page
+src/
+  components/
+    Analytics.tsx         GA4 loader
+    admin/                Admin app shell and existing admin panels
+    public/               Public site, sections, navbar, contact footer
+  hooks/useDB.js          Supabase CRUD state and actions
+  lib/
+    supabase/client.ts    Browser client
+    supabase/server.ts    Public Server Component client
+    supabase/storage.ts   Image upload/delete
+    content.ts            Cached public content loader
+    metadata.ts           Metadata builder
+    site.ts, types.ts     Site constants and shared types
+    db.js                 CRUD operations and inventory logic
+  styles/globals.css      Site and admin styles
+  utils/                  SEO helpers, JSON-LD builders, analytics, helpers
+supabase/schema.sql       Tables, RLS policies and storage setup
+tests/                    Node tests and content fixture
+```
+
+## Feature Summary
+
+### Public Website
+
+- Hero slides, products, services, testimonials and projects read from Supabase.
+- Products show uploaded images through `next/image`.
+- Home page links to published service guides.
+- Contact form validates Indian mobile numbers and inserts inquiries.
+- Blog index and posts support YouTube videos and uploaded images.
+
+### Admin Panel
+
+- Website editors for company info, hero slides, products, services, testimonials and blogs.
+- Business tools for clients, inquiries, orders/invoices, inventory, employees, salaries and notifications.
+- Creating an invoice deducts linked inventory; editing/deleting restores stock and logs transactions.
+- Printable invoice, payslip, warranty and quote views open in a separate window.
+
+## Customisation
 
 | What | Where |
 |---|---|
-| Admin password | `src/components/Login.jsx` |
 | Brand colours | `:root` in `src/styles/globals.css` |
-| GST rate | `src/utils/helpers.js` → `gst()` function |
+| Site URL / brand | `src/lib/site.ts` |
+| GST rate | `src/utils/helpers.js` (`gst()`) |
 | WhatsApp number | `src/components/public/ContactFooter.jsx` |
+| Public URL redirects / headers | `next.config.ts` |

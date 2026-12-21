@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import Image from 'next/image'
 import { Toast } from '../shared'
 import { SiteOverview, AdmCompany, AdmHero, AdmSiteProducts, AdmServices, AdmTestimonials, AdmBlogs } from './website/WebsiteEditors'
 import { BizDashboard, BizClients, BizOrders, BizInquiries } from './business/BizPages1'
@@ -71,7 +72,7 @@ export default function AdminPanel({ dbContext, onBack, onLogout }) {
       <aside className={`sidebar ${sidebarOpen ? 'open' : ''}`}>
         <div className="sidebar-head">
           <div className="sidebar-logo">
-            <img src="/oslLogo.jpeg" alt="OSL Logo" style={{ height: '40px', display: 'block' }} />
+            <Image src="/oslLogo.jpeg" alt="OSL Logo" width={40} height={40} style={{ height: '40px', width: 'auto', display: 'block' }} />
           </div>
           <div className="sidebar-sub">Admin Panel</div>
         </div>
