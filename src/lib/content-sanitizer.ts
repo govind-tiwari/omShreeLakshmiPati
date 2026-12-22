@@ -1,5 +1,6 @@
 import type { Company, PublicContent } from './types'
 import {
+  cleanSeoText,
   stripKeywordStuffing,
   visibleServiceDescription,
   visibleServiceName,
@@ -7,6 +8,8 @@ import {
 
 const cleanText = (value: string) => stripKeywordStuffing(value)
 const cleanOptional = (value?: string) => (typeof value === 'string' ? cleanText(value) : value)
+const cleanMeta = (value?: string) =>
+  typeof value === 'string' ? stripKeywordStuffing(cleanSeoText(value)) : value
 
 function cleanCompany(company: Company): Company {
   return Object.fromEntries(
@@ -56,8 +59,8 @@ export function sanitizePublicContent(content: PublicContent): PublicContent {
       ...blog,
       title: cleanText(blog.title),
       content: cleanOptional(blog.content),
-      meta_title: cleanOptional(blog.meta_title),
-      meta_desc: cleanOptional(blog.meta_desc),
+      meta_title: cleanMeta(blog.meta_title),
+      meta_desc: cleanMeta(blog.meta_desc),
     })),
   }
 }

@@ -53,18 +53,35 @@ export default async function ProjectsPage() {
           </div>
         </header>
 
+        <section className="service-cta-panel" aria-label="How OSL plans waterproofing work">
+          <h2>How OSL plans a waterproofing project</h2>
+          <p>
+            Every site starts with the water source, not the visible stain. The team checks the
+            surface, joints, slope, drainage and earlier repairs before choosing a method.
+          </p>
+          <ul>
+            <li>Find the leak source and check the affected area.</li>
+            <li>Choose a repair method for the surface and water load.</li>
+            <li>Use materials suited to the site and the surface.</li>
+            <li>Check the treated area and explain the next steps.</li>
+          </ul>
+          <div className="service-cta-row">
+            <Link href="/services" className="btn btn-outline clickable">
+              Browse Services
+            </Link>
+            <Link href="/blogs" className="btn btn-outline clickable">
+              Read Waterproofing Guides
+            </Link>
+          </div>
+        </section>
+
         {projects.length === 0 ? (
-          <section className="service-cta-panel" aria-label="Projects coming soon">
-            <h2>Project case studies are coming soon</h2>
+          <section className="service-cta-panel" aria-label="Project case studies in preparation">
+            <h2>Project write-ups are being prepared</h2>
             <p>
-              We are preparing detailed write-ups from recent waterproofing sites. Call or WhatsApp
+              We are preparing detailed notes from recent waterproofing sites. Call or WhatsApp
               our Patna team to discuss a similar problem at your property.
             </p>
-            <div className="service-cta-row">
-              <Link href="/services" className="btn btn-outline clickable">
-                Browse Services
-              </Link>
-            </div>
           </section>
         ) : (
           <section aria-label="Waterproofing project case studies">

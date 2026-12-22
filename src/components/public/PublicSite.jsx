@@ -4,7 +4,7 @@ import { About, Products, Services, Features, Projects, Testimonials } from './S
 import { Contact, Footer } from './ContactFooter'
 import Cursor from './Cursor'
 import { FAQSection } from '../seo/FAQSchema'
-import { visibleHeroSlides, visibleServices } from '../../utils/seo'
+import { isPublishableBlog, visibleHeroSlides, visibleServices } from '../../utils/seo'
 
 /** @param {{ data?: Partial<import('../../lib/types').PublicContent>, faqs?: import('../seo/FAQSchema').FAQItem[] }} props */
 export default function PublicSite({ data = {}, faqs = [] }) {
@@ -19,7 +19,7 @@ export default function PublicSite({ data = {}, faqs = [] }) {
   } = data
   const visibleSlides = visibleHeroSlides(heroSlides)
   const visible = visibleServices(services)
-  const serviceGuides = blogs.map(({ id, slug, title, published }) => ({ id, slug, title, published }))
+  const serviceGuides = blogs.filter(isPublishableBlog)
 
   return (
     <>

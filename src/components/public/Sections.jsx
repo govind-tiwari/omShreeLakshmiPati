@@ -3,7 +3,7 @@
 import { motion } from 'framer-motion'
 import Image from 'next/image'
 import Link from 'next/link'
-import { blogHeading, blogPath, serviceCardSummary, toSlug, visibleServices } from '../../utils/seo'
+import { blogHeading, blogPath, isPublishableBlog, serviceCardSummary, visibleServices } from '../../utils/seo'
 import { serviceLinkFor } from '../../lib/services'
 
 const FALLBACK_ICONS = ['🧪','🔵','🔩','🔨','⚗️','🕸️','🏺','🔧','🟡','⚙️','🔗','💊']
@@ -119,8 +119,8 @@ export function Products({ products = [] }) {
 /* ── SERVICES ────────────────────────────────────────────────── */
 export function Services({ services = [], blogs = [] }) {
   const sorted = [...visibleServices(services)].sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0))
-  // The home page links to every published service post, same as the native sitemap.
-  const guides = blogs.filter(b => b.published !== false && toSlug(b.slug))
+  // The home page links only to published posts with real content, same as the native sitemap.
+  const guides = blogs.filter(isPublishableBlog)
   return (
     <section className="section" id="services">
       <motion.div 

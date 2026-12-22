@@ -14,7 +14,7 @@ import type {
   SiteProject,
   Testimonial,
 } from './types'
-import { stripKeywordStuffing } from '../utils/seo'
+import { isPublishableBlog, stripKeywordStuffing } from '../utils/seo'
 
 const EMPTY: PublicContent = {
   company: {},
@@ -134,7 +134,7 @@ export async function getProjectBySlug(slug: string): Promise<Project | undefine
   return projects.find((project) => project.slug === slug)
 }
 
-// Only published posts appear on the public site.
+// Only published posts with real content appear on the public site.
 export function getPublishedBlogs(content: PublicContent) {
-  return content.blogs.filter((b) => b.published !== false && b.slug?.trim())
+  return content.blogs.filter(isPublishableBlog)
 }

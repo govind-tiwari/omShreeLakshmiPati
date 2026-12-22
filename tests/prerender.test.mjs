@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { findBlog, toSlug, blogTitle, blogDescription, youTubeId, blogHeading, postHtml, relatedBlogs, stripKeywordStuffing, stripKeywordListTail, serviceCardSummary, visibleServiceName, visibleServiceDescription, visibleHeroSlides, visibleBlogDescription } from '../src/utils/seo.js'
+import { findBlog, toSlug, blogTitle, blogDescription, youTubeId, blogHeading, postHtml, relatedBlogs, stripKeywordStuffing, stripKeywordListTail, serviceCardSummary, visibleServiceName, visibleServiceDescription, visibleHeroSlides, visibleBlogDescription, cleanSeoText, normalizeBrand, blogPublishIssues, isPublishableBlog, REDIRECTED_BLOG_SLUGS } from '../src/utils/seo.js'
 import { validPhone } from '../src/utils/helpers.js'
 
 test('toSlug reduces stored slugs to one clean path segment', () => {
@@ -156,6 +156,64 @@ test('visible blog excerpt strips keyword lists while metadata description stays
   assert.equal(blogDescription(blog), 'Natural meta description with roof waterproofing keywords.')
   assert.equal(visibleBlogDescription({ content: 'SEO Keywords\nRoof Waterproofing Contractor\nTerrace Waterproofing Contractor' }), '')
   assert.equal(postHtml('Intro.\n\nSEO Keywords\nRoof Waterproofing\nTerrace Waterproofing'), '<p>Intro.</p>')
+})
+
+test('metadata helpers strip pasted admin labels and fix brand variants', () => {
+  assert.equal(cleanSeoText('SEO Meta Description: Looking for roof waterproofing?'), 'Looking for roof waterproofing?')
+  assert.equal(cleanSeoText('SEO Meta Title: Waterproofing in Patna'), 'Waterproofing in Patna')
+  assert.equal(cleanSeoText('URL Slug: "waterproofing-patna"'), '')
+  assert.equal(normalizeBrand('OSL Waterproofing Solution & Services'), 'OSL Waterproofing Solution & Chemicals')
+  assert.equal(normalizeBrand('OSL Waterproofing Solution | Chemicals'), 'OSL Waterproofing Solution & Chemicals')
+  assert.equal(
+    blogTitle({ title: 'Waterproofing Service | Contractor | Company in Sasaram Bihar | OSL', meta_title: 'SEO Meta Title: Waterproofing Service | Contractor | Company in Sasaram Bihar | OSL' }),
+    'Waterproofing Contractor in Sasaram Bihar | OSL',
+  )
+  assert.equal(blogDescription({ meta_desc: 'SEO Meta Description: Looking for waterproofing in Gaya? Call us.' }), 'Looking for waterproofing in Gaya? Call us.')
+})
+
+test('quality gate detects placeholder labels, thin content, duplicates and accepts real posts', () => {
+  const real = {
+    slug: 'waterproofing-contractor-gaya-bihar',
+    title: 'Waterproofing Contractor in Gaya, Bihar',
+    published: true,
+    content: 'We inspect terrace, bathroom and basement leakage in Gaya. The team checks joints, cracks and drainage before suggesting a repair. Call OSL to confirm site availability and get a written scope of work.',
+  }
+  assert.deepEqual(blogPublishIssues(real), [])
+  assert.equal(isPublishableBlog(real), true)
+
+  const placeholder = { ...real, slug: 'waterproofing-service-contractor-company-in-sasaram-rohtas-bihar', content: 'SEO Meta Details\nSEO Meta Title: Thin page\nURL Slug: sasaram' }
+  assert.ok(blogPublishIssues(placeholder).some((issue) => /admin form labels/i.test(issue)))
+  assert.equal(isPublishableBlog(placeholder), false)
+
+  const thin = { ...real, slug: 'thin-page', content: 'Waterproofing in Gaya.' }
+  assert.ok(blogPublishIssues(thin).some((issue) => /too short/i.test(issue)))
+  assert.equal(isPublishableBlog(thin), false)
+
+  const videoOnly = { ...thin, youtube_url: 'https://youtu.be/dQw4w9WgXcQ' }
+  assert.deepEqual(blogPublishIssues(videoOnly), [])
+  assert.equal(isPublishableBlog(videoOnly), true)
+
+  assert.equal(isPublishableBlog({ ...real, slug: 'waterproofing-services-in-gaya-bihar' }), false)
+  assert.ok(REDIRECTED_BLOG_SLUGS.has('waterproofing-services-in-gaya-bihar'))
+  assert.equal(isPublishableBlog({ ...real, published: false }), false)
+})
+
+test('visible copy removes internal SEO planning notes', () => {
+  const ranchi = 'OSL Waterproofing Solution & Services\n\nOur local SEO coverage includes:\nRanchi\nDoranda\n\nIf your property is nearby, contact us.'
+  const cleaned = stripKeywordStuffing(ranchi)
+  assert.match(cleaned, /^OSL Waterproofing Solution & Chemicals/)
+  assert.match(cleaned, /Areas we serve include:/)
+  assert.doesNotMatch(cleaned, /local SEO/i)
+  assert.doesNotMatch(cleaned, /& Services/)
+
+  const gaya = 'Future district-wise articles will also be connected through relevant internal links.\nMore related OSL waterproofing blogs will be linked here as their verified website URLs become available.\nReal paragraph.'
+  assert.equal(stripKeywordStuffing(gaya), 'Real paragraph.')
+
+  const patna = 'The following block names are included for district-level local SEO.\nPatna District | All 23 Blocks | Local SEO Areas\nAdditional local location keywords:\nLocal\nPatna\nReal sentence.'
+  const patnaCleaned = stripKeywordStuffing(patna)
+  assert.doesNotMatch(patnaCleaned, /district-level local SEO|Local SEO|location keywords/i)
+  assert.match(patnaCleaned, /Patna District \| Blocks and Nearby Areas/)
+  assert.match(patnaCleaned, /Additional nearby areas include:/)
 })
 
 test('validPhone accepts Indian mobiles only', () => {

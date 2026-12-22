@@ -1,4 +1,5 @@
 import type { Blog, Service } from './types'
+import { isPublishableBlog } from '../utils/seo'
 
 export interface ServiceMaterial {
   name: string
@@ -427,7 +428,7 @@ export function relatedServicePagesForBlog(
 
 export function relatedBlogsForService(service: ServiceLanding, blogs: Blog[]): Blog[] {
   return blogs
-    .filter((blog) => blog.published !== false)
+    .filter(isPublishableBlog)
     .map((blog) => {
       const text = `${blog.title} ${blog.slug} ${blog.meta_desc ?? ''} ${blog.content ?? ''}`.toLowerCase()
       const score = service.keywords.reduce(

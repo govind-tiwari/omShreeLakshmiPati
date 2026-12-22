@@ -2,7 +2,7 @@ import { useState, useRef } from 'react'
 import Image from 'next/image'
 import { Modal, Confirm } from '../../shared'
 import { useIsMobile } from '../../../utils/hooks'
-import { toSlug } from '../../../utils/seo'
+import { blogPublishIssues, toSlug } from '../../../utils/seo'
 
 import imageCompression from 'browser-image-compression'
 
@@ -602,8 +602,16 @@ export function AdmBlogs({ dbContext, toast }) {
     // Store a clean URL segment even if a full URL or stray slashes were typed into the slug field.
     // Non-Latin titles reduce to an empty slug; keep the existing one or make a unique fallback.
     const slug = toSlug(form.slug || form.title) || toSlug(form.id) || `post-${Date.now()}`
+    const next = { ...form, slug }
+    if (next.published) {
+      const issues = blogPublishIssues(next)
+      if (issues.length) {
+        toast(issues[0])
+        return
+      }
+    }
 
-    await saveBlog({ ...form, slug })
+    await saveBlog(next)
     toast(form.id ? 'Blog updated ✓' : 'Blog published ✓')
     setModal(false)
   })

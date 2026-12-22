@@ -1,6 +1,11 @@
 // Shared by React components and Next.js server routes, so keep it free of browser and React APIs.
 
 export const BRAND = 'OSL Waterproofing'
+export const SITE_BRAND = 'OSL Waterproofing Solution & Chemicals'
+export const REDIRECTED_BLOG_SLUGS = new Set(['waterproofing-services-in-gaya-bihar'])
+export const PLACEHOLDER_BLOG_LABELS =
+  /\b(?:SEO\s+Meta\s+Details|SEO\s+Meta\s+Title|SEO\s+Meta\s+Description|URL\s+Slug|Blog\s+Title|YouTube\s+Video\s+URL|Published\s+to\s+Website|Add\s+YouTube\s+Video\s+URL|After\s+Publishing)\b/i
+export const MIN_BLOG_CONTENT_CHARS = 120
 
 export const BLOG_LIST_TITLE = `Waterproofing Tips & Updates | ${BRAND}`
 export const BLOG_LIST_DESC =
@@ -23,16 +28,50 @@ export function findBlog(blogs = [], slug) {
   return wanted ? blogs.find((b) => toSlug(b.slug) === wanted) : undefined
 }
 
+const BRAND_VARIANTS = /\bOSL\s+Waterproofing\s+Solution\s*(?:&|\||and)\s*(?:Services|Chemicals)\b/gi
+const TITLE_STUFFING = [
+  [
+    /\bWaterproofing\s+Services?\s*\|\s*(?:Waterproofing\s+)?Contractor\s*\|\s*(?:Waterproofing\s+)?Company\b/gi,
+    'Waterproofing Contractor',
+  ],
+  [/\bWaterproofing\s+Services?\s*\|\s*Waterproofing\s+Contractor\b/gi, 'Waterproofing Contractor'],
+]
+
+export function cleanSeoText(value = '') {
+  return String(value ?? '')
+    .replace(/\r\n?/g, '\n')
+    .replace(/^\s*(?:SEO\s+)?Meta\s+Title\s*:?\s*/i, '')
+    .replace(/^\s*(?:SEO\s+)?Meta\s+Description\s*:?\s*/i, '')
+    .replace(/^\s*["']?URL\s+Slug["']?\s*:.*(?:\n|$)/i, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
+export function normalizeBrand(value = '') {
+  return String(value ?? '').replace(BRAND_VARIANTS, SITE_BRAND)
+}
+
+function simplifyTitle(value = '') {
+  let out = String(value ?? '')
+  for (const [pattern, replacement] of TITLE_STUFFING) out = out.replace(pattern, replacement)
+  return out.replace(/\s*\|\s*\|\s*/g, ' | ').replace(/\s+/g, ' ').trim()
+}
+
 // Many stored titles already end with "| OSL…"; add the brand only when it is missing.
-export const blogTitle = (blog) =>
-  blog.meta_title || (/\bOSL\b/i.test(blog.title) ? blog.title : `${blog.title} | ${BRAND}`)
+export const blogTitle = (blog = {}) => {
+  const raw = cleanSeoText(blog.meta_title || '') || cleanSeoText(blog.title || '')
+  const title = normalizeBrand(simplifyTitle(raw)).replace(/\s*\|\s*$/, '')
+  if (!title) return BRAND
+  return /\bOSL\b/i.test(title) ? title : `${title} | ${BRAND}`
+}
 
 export function plainExcerpt(text = '', max = 160) {
   const flat = String(text).replace(/\s+/g, ' ').trim()
   return flat.length <= max ? flat : `${flat.slice(0, max - 1).replace(/\s+\S*$/, '')}…`
 }
 
-export const blogDescription = (blog = {}) => plainExcerpt(blog.meta_desc || blog.content || '', 160)
+export const blogDescription = (blog = {}) =>
+  plainExcerpt(cleanSeoText(blog.meta_desc || '') || stripKeywordStuffing(blog.content || ''), 160)
 
 const KEYWORD_LABEL = /(?:focus|seo)\s+keywords?\s*:?[\s\S]*$/i
 // Some CMS copy has keyword lists appended directly after a URL: "...comBathroom Waterproofing Contractor ...".
@@ -40,16 +79,38 @@ const URL_WITH_KEYWORD_TAIL = /(https?:\/\/[a-z0-9.-]+\.[a-z]{2,})(?=[A-Z])[\s\S
 const textLines = (value = '') => String(value).split('\n').map((line) => line.trim()).filter(Boolean)
 const SERVICE_KEYWORD = /waterproof|seal|repair|contractor|service|company|grouting|coating|membrane|leakage|basement|terrace|roof|bathroom|toilet|wall|foundation|pool|coba/i
 
+// Editorial notes that made it into published posts. Keep real copy, drop the SEO planning language.
+const INTERNAL_SEO_REPLACEMENTS = [
+  [/\bOur local SEO coverage includes:[ \t]*/gi, 'Areas we serve include:'],
+  [/\bThe following block names are included for district-level local SEO\.?[ \t]*\n?/gi, ''],
+  [/\bAdditional local location keywords:[ \t]*/gi, 'Additional nearby areas include:'],
+  [/\bPatna District\s*\|\s*All 23 Blocks\s*\|\s*Local SEO Areas\b/gi, 'Patna District | Blocks and Nearby Areas'],
+  [/\blocal SEO coverage\b/gi, 'service areas'],
+  [/\blocal SEO\b/gi, 'local service area'],
+  [/\btargets waterproofing service enquiries across /gi, 'handles waterproofing projects across '],
+  [/\bWe target waterproofing requirements in /gi, 'We serve waterproofing projects in '],
+  [/\bOur targeted local areas include /gi, 'Nearby areas include '],
+  [
+    /\bNote: These are location-targeting areas, not a claim that OSL has a separate office or branch in each location\. Confirm exact service availability before booking\./gi,
+    'Service availability depends on the project location. Confirm your area before booking.',
+  ],
+  [/\bMore related OSL waterproofing blogs will be linked here as their verified website URLs become available\.?[ \t]*\n?/gi, ''],
+  [/\bFuture district-wise articles will also be connected through relevant internal links\.?[ \t]*\n?/gi, ''],
+]
+
 // Visible copy only. Metadata and JSON-LD helpers keep using the raw stored values.
 export function stripKeywordStuffing(value = '') {
-  const cleaned = String(value ?? '')
+  let cleaned = String(value ?? '')
     .replace(/\r\n?/g, '\n')
     .replace(KEYWORD_LABEL, '')
     .replace(URL_WITH_KEYWORD_TAIL, '$1')
+  for (const [pattern, replacement] of INTERNAL_SEO_REPLACEMENTS) cleaned = cleaned.replace(pattern, replacement)
+  cleaned = cleaned
+    .replace(/(?:^|\n)[ \t]*Local[ \t]*(?=\n|$)/g, '\n')
     .replace(/[ \t]+\n/g, '\n')
     .replace(/\n{3,}/g, '\n\n')
     .trim()
-  return stripKeywordListTail(cleaned)
+  return stripKeywordListTail(normalizeBrand(cleaned))
 }
 
 // Older CMS posts sometimes end with four or more bare keyword lines and no label.
@@ -87,8 +148,10 @@ const ENTITIES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '
 export const esc = (value = '') => String(value ?? '').replace(/[&<>"']/g, (c) => ENTITIES[c])
 
 // Visible heading: a trailing "| OSL …" belongs in <title>, not in the H1 or link text.
-export const blogHeading = (blog) =>
-  stripKeywordStuffing(blog.title || '').replace(/\s*\|\s*OSL\b.*$/i, '').trim() || String(blog.title || '')
+export const blogHeading = (blog = {}) => {
+  const raw = stripKeywordStuffing(blog.title || '').replace(/\s*\|\s*OSL\b.*$/i, '').trim()
+  return normalizeBrand(simplifyTitle(raw)) || String(blog.title || '')
+}
 
 const readableHeading = (value = '') =>
   blogHeading({ title: stripKeywordStuffing(value) })
@@ -211,6 +274,28 @@ export function relatedBlogs(blogs = [], blog, n = 4) {
   const list = blogs.filter((b) => b.published !== false && toSlug(b.slug))
   const i = list.findIndex((b) => toSlug(b.slug) === toSlug(blog.slug))
   return [...list.slice(i + 1), ...list.slice(0, Math.max(i, 0))].slice(0, n)
+}
+
+export function blogPublishIssues(blog = {}) {
+  const issues = []
+  const slug = toSlug(blog.slug)
+  if (!slug) issues.push('Add a valid URL slug.')
+  if (!String(blog.title || '').trim()) issues.push('Add a blog title.')
+  if (slug && REDIRECTED_BLOG_SLUGS.has(slug)) issues.push('This URL redirects to another post. Use the canonical URL.')
+  if (PLACEHOLDER_BLOG_LABELS.test(String(blog.content || ''))) {
+    issues.push('Remove admin form labels from the article content.')
+  }
+  const text = stripKeywordStuffing(blog.content || '').replace(/\s+/g, ' ').trim()
+  if (!text) {
+    issues.push('Add real article content before publishing.')
+  } else if (text.length < MIN_BLOG_CONTENT_CHARS && !youTubeId(blog.youtube_url)) {
+    issues.push(`Article content is too short (${text.length} characters). Add at least ${MIN_BLOG_CONTENT_CHARS} characters or attach a video.`)
+  }
+  return issues
+}
+
+export function isPublishableBlog(blog = {}) {
+  return blog.published !== false && blogPublishIssues(blog).length === 0
 }
 
 export function youTubeId(url) {
