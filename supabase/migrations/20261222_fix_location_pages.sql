@@ -58,8 +58,7 @@ What should I send before a site visit?
 Send your location, photos of the leak and the affected area. Mention any earlier repair work.
 
 Call OSL Waterproofing Solution & Chemicals at 7070996655 to discuss your Sasaram project.$content$,
-  published = true,
-  updated_at = now()
+  published = true
 where slug = 'waterproofing-service-contractor-company-in-sasaram-rohtas-bihar';
 
 update blogs
@@ -100,8 +99,7 @@ What details help before a site visit?
 Send your location, photos of the leak and the affected room or terrace. Mention any earlier repair work.
 
 Call OSL Waterproofing Solution & Chemicals at 7070996655 to discuss your Bodh Gaya project.$content$,
-  published = true,
-  updated_at = now()
+  published = true
 where slug = 'waterproofing-service-contractor-company-in-bodh-gaya-bihar';
 
 update blogs
@@ -142,8 +140,7 @@ What should I send before a site visit?
 Send your location, photos of the leak and the affected area. Mention any earlier repair work.
 
 Call OSL Waterproofing Solution & Chemicals at 7070996655 to discuss your Biharsharif project.$content$,
-  published = true,
-  updated_at = now()
+  published = true
 where slug = 'waterproofing-service-contractor-company-in-biharsharif-nalanda-bihar';
 
 update blogs
@@ -184,8 +181,7 @@ What should I send before a site visit?
 Send your location, photos of the leak and the affected area. Mention any earlier repair work.
 
 Call OSL Waterproofing Solution & Chemicals at 7070996655 to discuss your Purnia project.$content$,
-  published = true,
-  updated_at = now()
+  published = true
 where slug = 'waterproofing-service-contractor-company-in-purnia-bihar';
 
 update blogs
@@ -226,8 +222,7 @@ What should I send before a site visit?
 Send your location, photos of the leak and the affected area. Mention any earlier repair work.
 
 Call OSL Waterproofing Solution & Chemicals at 7070996655 to discuss your Darbhanga project.$content$,
-  published = true,
-  updated_at = now()
+  published = true
 where slug = 'waterproofing-service-contractor-company-in-darbhanga-bihar';
 
 update blogs
@@ -268,8 +263,7 @@ What should I send before a site visit?
 Send your location, photos of the leak and the affected area. Mention any earlier repair work.
 
 Call OSL Waterproofing Solution & Chemicals at 7070996655 to discuss your Lucknow project.$content$,
-  published = true,
-  updated_at = now()
+  published = true
 where slug = 'waterproofing-service-contractor-company-in-lucknow-uttar-pradesh';
 
 update blogs
@@ -310,14 +304,12 @@ What should I send before a site visit?
 Send your location, photos of the leak and the affected area. Mention any earlier repair work.
 
 Call OSL Waterproofing Solution & Chemicals at 7070996655 to discuss your Varanasi project.$content$,
-  published = true,
-  updated_at = now()
+  published = true
 where slug = 'waterproofing-service-waterproofing-contractor-waterproofing-company-in-varanasi-banaras-uttar-pradesh-osl-waterproofing-solution-chemicals';
 
 -- 2. Hide the duplicate Gaya URL. next.config.ts also sends it to the canonical Gaya page.
 update blogs
-set published = false,
-    updated_at = now()
+set published = false
 where slug = 'waterproofing-services-in-gaya-bihar';
 
 -- 3. Clean titles and meta descriptions for the remaining location pages.
@@ -325,63 +317,55 @@ update blogs
 set
   title = 'Waterproofing Contractor in Patna, Bihar',
   meta_title = 'Waterproofing Contractor in Patna, Bihar | OSL Waterproofing',
-  meta_desc = 'Waterproofing contractor in Patna, Bihar for roof, terrace, bathroom, basement and wall leakage. Call OSL Waterproofing Solution & Chemicals to discuss your site.',
-  updated_at = now()
+  meta_desc = 'Waterproofing contractor in Patna, Bihar for roof, terrace, bathroom, basement and wall leakage. Call OSL Waterproofing Solution & Chemicals to discuss your site.'
 where slug = 'waterproofing-service-contractor-company-in-patna-bihar';
 
 update blogs
 set
   title = 'Waterproofing Contractor in Buxar, Bihar',
   meta_title = 'Waterproofing Contractor in Buxar, Bihar | OSL Waterproofing',
-  meta_desc = 'Waterproofing contractor in Buxar, Bihar for roof, terrace, bathroom, basement and wall leakage. Call OSL Waterproofing Solution & Chemicals to confirm your site.',
-  updated_at = now()
+  meta_desc = 'Waterproofing contractor in Buxar, Bihar for roof, terrace, bathroom, basement and wall leakage. Call OSL Waterproofing Solution & Chemicals to confirm your site.'
 where slug = 'waterproofing-service-contractor-company-in-buxar-bihar';
 
 update blogs
 set
   title = 'Waterproofing Contractor in Ara, Bihar',
   meta_title = 'Waterproofing Contractor in Ara, Bihar | OSL Waterproofing',
-  meta_desc = 'Waterproofing contractor in Ara, Bihar for roof, terrace, bathroom, basement and wall leakage. Call OSL Waterproofing Solution & Chemicals to confirm your site.',
-  updated_at = now()
+  meta_desc = 'Waterproofing contractor in Ara, Bihar for roof, terrace, bathroom, basement and wall leakage. Call OSL Waterproofing Solution & Chemicals to confirm your site.'
 where slug = 'waterproofing-services-contractor-in-ara-bihar';
 
 update blogs
 set
   title = 'Waterproofing Contractor in Hajipur, Bihar',
   meta_title = 'Waterproofing Contractor in Hajipur, Bihar | OSL Waterproofing',
-  meta_desc = 'Waterproofing contractor in Hajipur, Bihar for roof, terrace, bathroom, basement and wall leakage. Call OSL Waterproofing Solution & Chemicals to confirm your site.',
-  updated_at = now()
+  meta_desc = 'Waterproofing contractor in Hajipur, Bihar for roof, terrace, bathroom, basement and wall leakage. Call OSL Waterproofing Solution & Chemicals to confirm your site.'
 where slug = 'waterproofing-services-contractor-in-hajipur-bihar';
 
 update blogs
 set
   title = 'Waterproofing Contractor in Bhagalpur, Bihar',
   meta_title = 'Waterproofing Contractor in Bhagalpur, Bihar | OSL Waterproofing',
-  meta_desc = 'Waterproofing contractor in Bhagalpur, Bihar for roof, terrace, bathroom, basement and wall leakage. Call OSL Waterproofing Solution & Chemicals to confirm your site.',
-  updated_at = now()
+  meta_desc = 'Waterproofing contractor in Bhagalpur, Bihar for roof, terrace, bathroom, basement and wall leakage. Call OSL Waterproofing Solution & Chemicals to confirm your site.'
 where slug = 'waterproofing-services-contractor-in-bhagalpur-bihar';
 
 update blogs
 set
   title = 'Waterproofing Contractor in Gaya, Bihar',
   meta_title = 'Waterproofing Contractor in Gaya, Bihar | OSL Waterproofing',
-  meta_desc = 'Waterproofing contractor in Gaya, Bihar for roof, terrace, bathroom, basement and foundation leakage. Call OSL Waterproofing Solution & Chemicals to confirm your site.',
-  updated_at = now()
+  meta_desc = 'Waterproofing contractor in Gaya, Bihar for roof, terrace, bathroom, basement and foundation leakage. Call OSL Waterproofing Solution & Chemicals to confirm your site.'
 where slug = 'waterproofing-contractor-gaya-bihar';
 
 update blogs
 set
   title = 'Waterproofing Contractor in Ranchi, Jharkhand',
   meta_title = 'Waterproofing Contractor in Ranchi, Jharkhand | OSL Waterproofing',
-  meta_desc = 'Waterproofing contractor in Ranchi, Jharkhand for roof, terrace, basement, bathroom and wall leakage. Call OSL Waterproofing Solution & Chemicals to confirm your site.',
-  updated_at = now()
+  meta_desc = 'Waterproofing contractor in Ranchi, Jharkhand for roof, terrace, basement, bathroom and wall leakage. Call OSL Waterproofing Solution & Chemicals to confirm your site.'
 where slug = 'waterproofing-services-in-ranchi-jharkhand';
 
 -- Remove pasted field labels from metadata fields.
 update blogs
 set meta_title = nullif(btrim(regexp_replace(meta_title, '^\s*(SEO\s+)?Meta\s+Title\s*:?\s*', '', 'i')), ''),
-    meta_desc = nullif(btrim(regexp_replace(meta_desc, '^\s*(SEO\s+)?Meta\s+Description\s*:?\s*', '', 'i')), ''),
-    updated_at = now()
+    meta_desc = nullif(btrim(regexp_replace(meta_desc, '^\s*(SEO\s+)?Meta\s+Description\s*:?\s*', '', 'i')), '')
 where meta_title ~* '^\s*(SEO\s+)?Meta\s+Title\s*:'
    or meta_desc ~* '^\s*(SEO\s+)?Meta\s+Description\s*:';
 
@@ -390,8 +374,7 @@ update blogs
 set title = regexp_replace(title, 'OSL\s+Waterproofing\s+Solution\s*(?:&|\||and)\s*(?:Services|Chemicals)', 'OSL Waterproofing Solution & Chemicals', 'gi'),
     content = regexp_replace(content, 'OSL\s+Waterproofing\s+Solution\s*(?:&|\||and)\s*(?:Services|Chemicals)', 'OSL Waterproofing Solution & Chemicals', 'gi'),
     meta_title = regexp_replace(meta_title, 'OSL\s+Waterproofing\s+Solution\s*(?:&|\||and)\s*(?:Services|Chemicals)', 'OSL Waterproofing Solution & Chemicals', 'gi'),
-    meta_desc = regexp_replace(meta_desc, 'OSL\s+Waterproofing\s+Solution\s*(?:&|\||and)\s*(?:Services|Chemicals)', 'OSL Waterproofing Solution & Chemicals', 'gi'),
-    updated_at = now()
+    meta_desc = regexp_replace(meta_desc, 'OSL\s+Waterproofing\s+Solution\s*(?:&|\||and)\s*(?:Services|Chemicals)', 'OSL Waterproofing Solution & Chemicals', 'gi')
 where coalesce(title, '') ~* 'OSL\s+Waterproofing\s+Solution\s*(?:&|\||and)\s*(?:Services|Chemicals)'
    or coalesce(content, '') ~* 'OSL\s+Waterproofing\s+Solution\s*(?:&|\||and)\s*(?:Services|Chemicals)'
    or coalesce(meta_title, '') ~* 'OSL\s+Waterproofing\s+Solution\s*(?:&|\||and)\s*(?:Services|Chemicals)'
