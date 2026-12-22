@@ -1,13 +1,22 @@
 'use client'
 
 import { useState } from 'react'
+import { usePathname } from 'next/navigation'
 import { motion } from 'framer-motion'
 import { validPhone } from '../../utils/helpers'
 import { track } from '../../utils/analytics'
-import { createInquiry } from '../../lib/db'
+import { ENQUIRY_TYPES, validateInquiry } from '../../utils/inquiry'
+import { PHONE_DISPLAY, PHONE_TEL, WHATSAPP_NUMBER } from '../../lib/site'
 import { visibleServices } from '../../utils/seo'
 
 const tel = (phone) => `tel:${String(phone).replace(/[^\d+]/g, '')}`
+
+const waNumber = (phone) => {
+  const digits = String(phone || WHATSAPP_NUMBER).replace(/\D/g, '')
+  return digits.length === 10 ? `91${digits}` : digits
+}
+
+const fieldErrorStyle = { fontSize: '.78rem', color: 'var(--red)', marginTop: '.3rem' }
 
 const fadeUpVariant = {
   hidden: { opacity: 0, y: 40 },
@@ -26,30 +35,87 @@ export function Contact({ company = {}, services = [] }) {
   const visible = visibleServices(services)
   const [sent, setSent] = useState(false)
   const [loading, setLoading] = useState(false)
-  const [form, setForm] = useState({ name: '', phone: '', email: '', service: '', message: '' })
+  const [started, setStarted] = useState(false)
+  const [error, setError] = useState('')
+  const [errors, setErrors] = useState({})
+  const [form, setForm] = useState({
+    name: '',
+    phone: '',
+    email: '',
+    service: '',
+    location: '',
+    enquiryType: 'Quotation',
+    message: '',
+    website: '',
+  })
 
   const phoneOk = validPhone(form.phone)
-  const canSend = form.name.trim() && phoneOk && !loading
+  const primaryPhone = company.phone1 || PHONE_DISPLAY
+  const primaryPhoneHref = company.phone1 ? tel(company.phone1) : PHONE_TEL
+  const waHref = `https://wa.me/${waNumber(primaryPhone)}`
 
-  const handleSubmit = async () => {
-    if (!canSend) return
+  const updateField = (field) => (event) => {
+    if (!started) {
+      setStarted(true)
+      track('form_start', { page_path: window.location.pathname })
+    }
+    const value = event.target.value
+    setForm((current) => ({ ...current, [field]: value }))
+    setErrors((current) => (current[field] ? { ...current, [field]: undefined } : current))
+    setError('')
+  }
+
+  const handleSubmit = async (event) => {
+    event.preventDefault()
+    const check = validateInquiry(form)
+    if (!check.ok) {
+      setErrors(check.errors)
+      return
+    }
+
     setLoading(true)
+    setErrors({})
+    setError('')
+
     try {
-      await createInquiry({
-        name: form.name.trim(),
-        phone: form.phone.trim(),
-        email: form.email.trim(),
-        service: form.service,
-        message: form.message.trim(),
+      const response = await fetch('/api/inquiry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
       })
+      const data = await response.json().catch(() => ({}))
+      if (!response.ok || !data.ok) {
+        if (data.errors) setErrors(data.errors)
+        throw new Error(data.error || 'Failed to send message. Please try again or call us.')
+      }
       setSent(true)
-      track('generate_lead', { service: form.service || 'not selected' })
-    } catch (error) {
-      alert("Failed to send message. Please try again or call us.")
+      track('form_submit', { service: form.service || 'not selected' })
+      if (form.enquiryType === 'Site inspection') {
+        track('inspection_request', { service: form.service || 'not selected' })
+      }
+      if (form.enquiryType === 'Quotation') {
+        track('quotation_request', { service: form.service || 'not selected' })
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to send message. Please try again or call us.')
     } finally {
       setLoading(false)
     }
   }
+
+  const resetForm = () => {
+    setSent(false)
+    setStarted(false)
+    setError('')
+    setErrors({})
+  }
+
+  const fieldError = (field) =>
+    errors[field] ? (
+      <div id={`contact-${field}-error`} role="alert" style={fieldErrorStyle}>
+        {errors[field]}
+      </div>
+    ) : null
 
   return (
     <section className="section" id="contact">
@@ -74,7 +140,7 @@ export function Contact({ company = {}, services = [] }) {
         <motion.div variants={fadeUpVariant} className="contact-info">
           {[
             ['📞', 'Phone',   <>
-              <a href={tel(company.phone1 || '+91-7070996655')} className="clickable" style={{ color: 'inherit' }}>{company.phone1 || '+91-7070996655'}</a>
+              <a href={primaryPhoneHref} className="clickable" style={{ color: 'inherit' }}>{primaryPhone}</a>
               {company.phone2 && <><br /><a href={tel(company.phone2)} className="clickable" style={{ color: 'inherit' }}>{company.phone2}</a></>}
             </>],
             ['✉️', 'Email',   company.email],
@@ -92,7 +158,7 @@ export function Contact({ company = {}, services = [] }) {
 
           {/* WhatsApp CTA */}
           <a
-            href={`https://wa.me/${(company.phone1 || '917070996655').replace(/\D/g, '')}`}
+            href={waHref}
             target="_blank"
             rel="noreferrer"
             className="btn btn-wa clickable"
@@ -108,50 +174,152 @@ export function Contact({ company = {}, services = [] }) {
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: '3rem', color: 'var(--amber)', fontFamily: 'var(--fd)', fontSize: '1.25rem', flexDirection: 'column', gap: '1rem' }}>
               <div style={{ fontSize: '3rem' }}>✓</div>
               <div>Message sent!<br />We'll get back to you soon.</div>
-              <button className="btn btn-ghost btn-sm clickable" onClick={() => setSent(false)}>Send another</button>
+              <button type="button" className="btn btn-ghost btn-sm clickable" onClick={resetForm}>Send another</button>
             </div>
           ) : (
-            <div className="contact-form">
+            <form className="contact-form" onSubmit={handleSubmit} noValidate>
               <div className="form-row">
                 <div className="form-group">
                   <label className="form-label" htmlFor="contact-name">Your Name *</label>
-                  <input id="contact-name" className="form-input" autoComplete="name" required placeholder="Ramesh Kumar" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} />
+                  <input
+                    id="contact-name"
+                    className="form-input"
+                    autoComplete="name"
+                    required
+                    maxLength={100}
+                    placeholder="Ramesh Kumar"
+                    aria-invalid={Boolean(errors.name)}
+                    aria-describedby={errors.name ? 'contact-name-error' : undefined}
+                    value={form.name}
+                    onChange={updateField('name')}
+                  />
+                  {fieldError('name')}
                 </div>
                 <div className="form-group">
                   <label className="form-label" htmlFor="contact-phone">Phone *</label>
-                  <input id="contact-phone" className="form-input" type="tel" inputMode="tel" autoComplete="tel" required placeholder="+91-" aria-invalid={!!form.phone && !phoneOk} aria-describedby="contact-phone-hint" value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })} />
+                  <input
+                    id="contact-phone"
+                    className="form-input"
+                    type="tel"
+                    inputMode="tel"
+                    autoComplete="tel"
+                    required
+                    maxLength={20}
+                    placeholder="+91-"
+                    aria-invalid={Boolean(errors.phone) || (!!form.phone && !phoneOk)}
+                    aria-describedby={errors.phone ? 'contact-phone-error' : 'contact-phone-hint'}
+                    value={form.phone}
+                    onChange={updateField('phone')}
+                  />
                   <div id="contact-phone-hint" aria-live="polite" style={{ fontSize: '.78rem', color: 'var(--amber-l)', marginTop: '.3rem', minHeight: '1em' }}>
-                    {form.phone && !phoneOk ? 'Enter a 10-digit mobile number' : ''}
+                    {form.phone && !phoneOk && !errors.phone ? 'Enter a 10-digit mobile number' : ''}
                   </div>
+                  {fieldError('phone')}
+                </div>
+              </div>
+              <div className="form-row">
+                <div className="form-group">
+                  <label className="form-label" htmlFor="contact-location">Location *</label>
+                  <input
+                    id="contact-location"
+                    className="form-input"
+                    autoComplete="address-level2"
+                    required
+                    maxLength={120}
+                    placeholder="Area, city"
+                    aria-invalid={Boolean(errors.location)}
+                    aria-describedby={errors.location ? 'contact-location-error' : undefined}
+                    value={form.location}
+                    onChange={updateField('location')}
+                  />
+                  {fieldError('location')}
+                </div>
+                <div className="form-group">
+                  <label className="form-label" htmlFor="contact-email">Email</label>
+                  <input
+                    id="contact-email"
+                    className="form-input"
+                    type="email"
+                    autoComplete="email"
+                    maxLength={200}
+                    placeholder="your@email.com"
+                    aria-invalid={Boolean(errors.email)}
+                    aria-describedby={errors.email ? 'contact-email-error' : undefined}
+                    value={form.email}
+                    onChange={updateField('email')}
+                  />
+                  {fieldError('email')}
+                </div>
+              </div>
+              <div className="form-row">
+                <div className="form-group">
+                  <label className="form-label" htmlFor="contact-service">Service Needed</label>
+                  <select
+                    id="contact-service"
+                    className="form-input clickable"
+                    aria-invalid={Boolean(errors.service)}
+                    aria-describedby={errors.service ? 'contact-service-error' : undefined}
+                    value={form.service}
+                    onChange={updateField('service')}
+                  >
+                    <option value="">Select a service…</option>
+                    {[...visible].sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0)).map(s => (
+                      <option key={s.id} value={s.name}>{s.name}</option>
+                    ))}
+                    <option value="Other">Other</option>
+                  </select>
+                  {fieldError('service')}
+                </div>
+                <div className="form-group">
+                  <label className="form-label" htmlFor="contact-enquiry-type">Enquiry Type</label>
+                  <select
+                    id="contact-enquiry-type"
+                    className="form-input clickable"
+                    value={form.enquiryType}
+                    onChange={updateField('enquiryType')}
+                  >
+                    {ENQUIRY_TYPES.map((type) => (
+                      <option key={type} value={type}>{type}</option>
+                    ))}
+                  </select>
                 </div>
               </div>
               <div className="form-group">
-                <label className="form-label" htmlFor="contact-email">Email</label>
-                <input id="contact-email" className="form-input" type="email" autoComplete="email" placeholder="your@email.com" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} />
-              </div>
-              <div className="form-group">
-                <label className="form-label" htmlFor="contact-service">Service Needed</label>
-                <select id="contact-service" className="form-input clickable" value={form.service} onChange={e => setForm({ ...form, service: e.target.value })}>
-                  <option value="">Select a service…</option>
-                  {[...visible].sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0)).map(s => (
-                    <option key={s.id} value={s.name}>{s.name}</option>
-                  ))}
-                  <option value="Other">Other</option>
-                </select>
-              </div>
-              <div className="form-group">
                 <label className="form-label" htmlFor="contact-message">Message</label>
-                <textarea id="contact-message" className="form-input" rows={4} placeholder="Tell us about your project…" value={form.message} onChange={e => setForm({ ...form, message: e.target.value })} />
+                <textarea
+                  id="contact-message"
+                  className="form-input"
+                  rows={4}
+                  maxLength={2000}
+                  placeholder="Tell us about your project…"
+                  aria-invalid={Boolean(errors.message)}
+                  aria-describedby={errors.message ? 'contact-message-error' : undefined}
+                  value={form.message}
+                  onChange={updateField('message')}
+                />
+                {fieldError('message')}
               </div>
+              <div aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', overflow: 'hidden' }}>
+                <label htmlFor="contact-website">Website</label>
+                <input
+                  id="contact-website"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={form.website}
+                  onChange={(e) => setForm((current) => ({ ...current, website: e.target.value }))}
+                />
+              </div>
+              {error ? <div role="alert" style={{ color: 'var(--red)', fontSize: '.85rem' }}>{error}</div> : null}
               <button
+                type="submit"
                 className="btn btn-primary clickable"
                 style={{ padding: '.85rem 2rem' }}
-                onClick={handleSubmit}
-                disabled={!canSend}
+                disabled={loading}
               >
                 {loading ? 'Sending…' : 'Send Message →'}
               </button>
-            </div>
+            </form>
           )}
         </motion.div>
       </motion.div>
@@ -162,7 +330,12 @@ export function Contact({ company = {}, services = [] }) {
 /** @param {{ company?: import('../../lib/types').Company, services?: import('../../lib/types').Service[] }} props */
 export function Footer({ company = {}, services = [] }) {
   const visible = visibleServices(services)
+  const pathname = usePathname()
+  const onHome = pathname === '/'
   const go = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+  const primaryPhone = company.phone1 || PHONE_DISPLAY
+  const primaryPhoneHref = company.phone1 ? tel(company.phone1) : PHONE_TEL
+  const serviceHref = onHome ? '#services' : '/#services'
   return (
     <footer className="footer">
       <motion.div 
@@ -183,7 +356,13 @@ export function Footer({ company = {}, services = [] }) {
           <ul>
             {[...visible].sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0)).slice(0, 6).map(s => (
               <li key={s.id}>
-                <a href="#services" className="clickable" onClick={e => { e.preventDefault(); go('services') }}>{s.name}</a>
+                <a
+                  href={serviceHref}
+                  className="clickable"
+                  onClick={onHome ? (e) => { e.preventDefault(); go('services') } : undefined}
+                >
+                  {s.name}
+                </a>
               </li>
             ))}
           </ul>
@@ -191,10 +370,10 @@ export function Footer({ company = {}, services = [] }) {
         <motion.div variants={fadeUpVariant} className="footer-col">
           <h2>Contact</h2>
           <ul>
-            <li><a href={`tel:${company.phone1}`} className="clickable">{company.phone1}</a></li>
-            <li><a href={`tel:${company.phone2}`} className="clickable">{company.phone2}</a></li>
-            <li><a href={`mailto:${company.email}`} className="clickable">{company.email}</a></li>
-            <li style={{ color: 'var(--steel)', fontSize: '.82rem', lineHeight: 1.6 }}>{company.address}</li>
+            <li><a href={primaryPhoneHref} className="clickable">{primaryPhone}</a></li>
+            {company.phone2 ? <li><a href={tel(company.phone2)} className="clickable">{company.phone2}</a></li> : null}
+            {company.email ? <li><a href={`mailto:${company.email}`} className="clickable">{company.email}</a></li> : null}
+            {company.address ? <li style={{ color: 'var(--steel)', fontSize: '.82rem', lineHeight: 1.6 }}>{company.address}</li> : null}
           </ul>
         </motion.div>
       </motion.div>

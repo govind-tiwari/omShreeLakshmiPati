@@ -523,6 +523,12 @@ select.form-input-modal option { background: var(--card); }
 .breadcrumb a { color: var(--amber-l); text-decoration: none; }
 .breadcrumb a:hover { text-decoration: underline; }
 .breadcrumb [aria-current="page"] { color: var(--steel-l); }
+.breadcrumb-light ol, .breadcrumb-light li + li::before, .breadcrumb-light [aria-current="page"] { color: var(--steel-ink); }
+.breadcrumb-light a { color: var(--amber-ink); }
+.blog-cta { margin-top: 3rem; padding: 2rem; background: #f8fafc; border: 1px solid #e5e7eb; border-radius: 12px; text-align: center; }
+.blog-cta h2 { font-size: 1.5rem; color: var(--navy); margin-bottom: 0.75rem; }
+.blog-cta p { color: var(--steel-ink); line-height: 1.7; margin-bottom: 1.25rem; }
+.blog-cta .service-cta-row { justify-content: center; }
 .service-page-wrap { min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); color: var(--white); }
 .service-page { flex: 1; width: 100%; max-width: 1120px; margin: 0 auto; padding: 7rem 2rem 4rem; }
 .service-article { max-width: 860px; margin: 0 auto; }

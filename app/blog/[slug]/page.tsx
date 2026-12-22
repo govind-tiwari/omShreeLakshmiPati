@@ -4,10 +4,17 @@ import Link from 'next/link'
 import Image from 'next/image'
 import Navbar from '@/components/public/Navbar'
 import { Footer } from '@/components/public/ContactFooter'
+import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema'
 import { getPublicContent, getPublishedBlogs } from '@/lib/content'
 import { buildMetadata } from '@/lib/metadata'
 import { relatedServicePagesForBlog } from '@/lib/services'
-import { SITE_NAME, getSiteUrl } from '@/lib/site'
+import {
+  PHONE_DISPLAY,
+  PHONE_TEL,
+  SITE_NAME,
+  WHATSAPP_NUMBER,
+  getSiteUrl,
+} from '@/lib/site'
 import {
   blogDescription,
   blogHeading,
@@ -53,6 +60,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return buildMetadata({
       title: `Post not found | ${SITE_NAME}`,
       description: 'The article you requested does not exist or has moved.',
+      robots: { index: false, follow: false },
     })
   }
 
@@ -87,11 +95,15 @@ export default async function BlogPostPage({ params }: Props) {
       />
       <Navbar />
       <main style={{ flex: 1, padding: '6rem 2rem 4rem', maxWidth: '800px', width: '100%', margin: '0 auto', minHeight: '80vh' }}>
+        <BreadcrumbSchema
+          light
+          items={[
+            { name: 'Home', url: `${site}/` },
+            { name: 'Blog', url: `${site}/blogs` },
+            { name: blogHeading(blog), url: `${site}${blogPath(blog.slug)}` },
+          ]}
+        />
         <article>
-          <Link href="/blogs" style={{ display: 'inline-block', marginBottom: '2rem', color: 'var(--amber-ink)', textDecoration: 'none', fontWeight: 600 }}>
-            ← Back to all posts
-          </Link>
-
           <header style={{ marginBottom: '3rem' }}>
             <div style={{ fontSize: '0.9rem', color: 'var(--steel-ink)', marginBottom: '1rem', textTransform: 'uppercase', letterSpacing: '1px', fontWeight: 600 }}>
               {fmtDate(blog.created_at)}
@@ -121,6 +133,27 @@ export default async function BlogPostPage({ params }: Props) {
 
           {/* postHtml escapes all stored text, so this HTML holds only the tags it builds. */}
           <div className="post-content" dangerouslySetInnerHTML={{ __html: postHtml(blog.content, blog.title) }} />
+
+          <section className="blog-cta" aria-label="Contact OSL Waterproofing">
+            <h2>Need help with leakage or seepage?</h2>
+            <p>
+              Call or WhatsApp our Patna team with the property location and the problem you see.
+              We will discuss the site, arrange an inspection and share a clear scope and quote.
+            </p>
+            <div className="service-cta-row">
+              <a className="btn btn-primary clickable" href={PHONE_TEL}>
+                Call Now: {PHONE_DISPLAY}
+              </a>
+              <a
+                className="btn btn-wa clickable"
+                href={`https://wa.me/${WHATSAPP_NUMBER}`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Chat on WhatsApp
+              </a>
+            </div>
+          </section>
 
           {related.length > 0 && (
             <nav className="related-posts" aria-label="Related blog posts">

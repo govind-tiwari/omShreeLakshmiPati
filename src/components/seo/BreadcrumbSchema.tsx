@@ -7,9 +7,10 @@ export interface BreadcrumbItem {
 
 interface BreadcrumbSchemaProps {
   items: BreadcrumbItem[]
+  light?: boolean
 }
 
-export default function BreadcrumbSchema({ items }: BreadcrumbSchemaProps) {
+export default function BreadcrumbSchema({ items, light = false }: BreadcrumbSchemaProps) {
   if (items.length === 0) return null
 
   const schema = {
@@ -29,7 +30,7 @@ export default function BreadcrumbSchema({ items }: BreadcrumbSchemaProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: scriptJson(schema) }}
       />
-      <nav aria-label="breadcrumb" className="breadcrumb">
+      <nav aria-label="breadcrumb" className={light ? 'breadcrumb breadcrumb-light' : 'breadcrumb'}>
         <ol>
           {items.map((item, index) => {
             const isLast = index === items.length - 1

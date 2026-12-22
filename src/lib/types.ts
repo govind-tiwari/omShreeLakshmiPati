@@ -67,6 +67,7 @@ export type Blog = {
   image_url?: string
   published?: boolean
   created_at?: string
+  updated_at?: string
 }
 
 export type PublicContent = {

@@ -80,12 +80,12 @@ Public content pages revalidate every 5 minutes. Published changes reach HTML, m
 ## SEO and Structured Data
 
 - Native `generateMetadata` supplies titles, descriptions, canonical URLs, and absolute Open Graph and Twitter image URLs (default `/og-default.jpg`).
-- `app/layout.tsx` injects `HomeAndConstructionBusiness`, `WebSite` and real testimonial review/rating JSON-LD site-wide.
-- The home page adds `FAQPage` JSON-LD for four visible FAQs; each service page adds `BreadcrumbList`, visible breadcrumb navigation and `Service` JSON-LD.
+- `app/layout.tsx` injects `HomeAndConstructionBusiness` and `WebSite` JSON-LD site-wide. Review and Product catalog markup are not used.
+- The home page adds `FAQPage` JSON-LD for four visible FAQs; each service page adds `BreadcrumbList`, visible breadcrumb navigation and `Service` JSON-LD. The blog index and blog posts also show visible breadcrumbs with `BreadcrumbList` JSON-LD.
 - Blog posts link programmatically to related service pages, and service pages link back to related guides.
-- `app/sitemap.ts` lists the homepage, service directory, four service pages, blog index and published posts.
-- `app/robots.ts` points crawlers to the canonical sitemap.
-- `/admin` is excluded from indexing with metadata and an `X-Robots-Tag: noindex` header.
+- `app/sitemap.ts` lists the homepage, service directory, four service pages, blog index and published posts. Blog entries use `updated_at` when present, falling back to `created_at`, and static service URLs stay in the sitemap if content loading fails.
+- `app/robots.ts` disallows `/admin` and points crawlers to the canonical sitemap.
+- `/admin` is excluded from indexing with metadata, a `robots.txt` disallow rule and an `X-Robots-Tag: noindex` header.
 - `/waterproofing-contractor-rajgir` and `/roof-waterproofing-contractor-patna` redirect permanently to their blog URLs.
 - The apex domain redirects to `https://www.waterproofingoslservices.com`.
 - `app/manifest.ts` preserves the installable web app manifest.
@@ -103,7 +103,7 @@ Public content pages revalidate every 5 minutes. Published changes reach HTML, m
 npm test
 ```
 
-The test suite covers URL/slug normalization, meta titles and descriptions, YouTube URL validation, phone links, post HTML formatting, related posts and Indian mobile validation.
+The test suite covers URL/slug normalization, meta titles and descriptions, YouTube URL validation, phone links, post HTML formatting, related posts, Indian mobile validation and enquiry form validation.
 
 ## Project Structure
 
@@ -117,6 +117,7 @@ app/
   blog/[slug]/page.tsx    Published blog posts (SSG + ISR, metadata, JSON-LD)
   admin/page.tsx          Admin entry (client-side auth)
   admin/[...slug]/page.tsx  Redirect nested admin URLs to /admin
+  api/inquiry/route.ts    Public enquiry endpoint (validation, honeypot, insert)
   sitemap.ts, robots.ts   Native SEO routes
   manifest.ts             PWA manifest
   not-found.tsx           404 page
@@ -149,7 +150,7 @@ tests/                    Node tests and content fixture
 - Hero slides, products, services, testimonials and projects read from Supabase.
 - Products show uploaded images through `next/image`.
 - Home page links to published service guides.
-- Contact form validates Indian mobile numbers and inserts inquiries.
+- Contact form validates name, phone, location and optional fields on the client and in `/api/inquiry`, uses a honeypot field, inserts inquiries and shows inline errors.
 - Blog index and posts support YouTube videos and uploaded images.
 
 ### Admin Panel
@@ -166,5 +167,5 @@ tests/                    Node tests and content fixture
 | Brand colours | `:root` in `src/styles/globals.css` |
 | Site URL / brand | `src/lib/site.ts` |
 | GST rate | `src/utils/helpers.js` (`gst()`) |
-| WhatsApp number | `src/components/public/ContactFooter.jsx` |
+| Phone / WhatsApp constants | `src/lib/site.ts` |
 | Public URL redirects / headers | `next.config.ts` |

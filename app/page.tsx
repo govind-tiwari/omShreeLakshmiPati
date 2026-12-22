@@ -3,32 +3,18 @@ import PublicSite from '@/components/public/PublicSite'
 import FAQSchema, { type FAQItem } from '@/components/seo/FAQSchema'
 import { getPublicContent } from '@/lib/content'
 import { buildMetadata } from '@/lib/metadata'
-import { scriptJson } from '@/utils/structured-data'
 
 export const revalidate = 300
 
 const HOME_TITLE = 'Waterproofing Contractor in Patna, Bihar | OSL Waterproofing'
 const HOME_DESC =
-  'OSL Waterproofing, Patna, Bihar: roof and chhat waterproofing, wall seepage, bathroom, basement and water tank work. Sika and Fosroc chemicals. Free quote.'
+  'OSL Waterproofing, Patna, Bihar: roof and chhat waterproofing, wall seepage, bathroom, basement and water tank work. Sika and Fosroc chemicals.'
 
 export const metadata: Metadata = buildMetadata({
   title: HOME_TITLE,
   description: HOME_DESC,
   path: '/',
 })
-
-const HOME_BREADCRUMB = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    {
-      '@type': 'ListItem',
-      position: 1,
-      name: 'Home',
-      item: 'https://www.waterproofingoslservices.com',
-    },
-  ],
-}
 
 const HOME_FAQS: FAQItem[] = [
   {
@@ -57,10 +43,6 @@ export default async function HomePage() {
   const content = await getPublicContent()
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: scriptJson(HOME_BREADCRUMB) }}
-      />
       <FAQSchema items={HOME_FAQS} />
       <PublicSite data={content} faqs={HOME_FAQS} />
     </>

@@ -3,6 +3,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import Navbar from '@/components/public/Navbar'
 import { Footer } from '@/components/public/ContactFooter'
+import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema'
 import { getPublicContent, getPublishedBlogs } from '@/lib/content'
 import { buildMetadata } from '@/lib/metadata'
 import { getSiteUrl } from '@/lib/site'
@@ -49,6 +50,13 @@ export default async function BlogsPage() {
       />
       <Navbar />
       <main style={{ flex: 1, padding: '6rem 2rem 4rem', maxWidth: '1200px', width: '100%', margin: '0 auto', minHeight: '80vh' }}>
+        <BreadcrumbSchema
+          light
+          items={[
+            { name: 'Home', url: `${site}/` },
+            { name: 'Blog', url: `${site}/blogs` },
+          ]}
+        />
         <h1 style={{ fontSize: '2.5rem', fontWeight: 800, color: 'var(--navy)', marginBottom: '1rem', textAlign: 'center' }}>
           Waterproofing Tips &amp; Updates
         </h1>

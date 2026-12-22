@@ -15,7 +15,7 @@ import {
   relatedBlogsForService,
   type ServiceLanding,
 } from '@/lib/services'
-import { SITE_NAME, getSiteUrl } from '@/lib/site'
+import { PHONE_DISPLAY, PHONE_TEL, SITE_NAME, WHATSAPP_NUMBER, getSiteUrl } from '@/lib/site'
 import type { Testimonial } from '@/lib/types'
 import { blogHeading, blogPath, visibleServices } from '@/utils/seo'
 
@@ -25,9 +25,6 @@ export const dynamicParams = false
 type Props = {
   params: Promise<{ slug: string }>
 }
-
-const PHONE_DISPLAY = '7070996655'
-const PHONE_HREF = 'tel:+917070996655'
 
 function pickTestimonial(
   testimonials: Testimonial[],
@@ -81,7 +78,7 @@ export default async function ServicePage({ params }: Props) {
     { name: 'Services', url: `${site}/services` },
     { name: service.breadcrumbName, url: `${site}/services/${service.slug}` },
   ]
-  const whatsappHref = `https://wa.me/917070996655?text=${encodeURIComponent(
+  const whatsappHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
     `Hello OSL Waterproofing, I need help with ${service.name.toLowerCase()} in ${service.location}.`,
   )}`
 
@@ -96,7 +93,7 @@ export default async function ServicePage({ params }: Props) {
           description={`${service.summary} ${service.description[0]}`}
           url={`${site}/services/${service.slug}`}
           siteUrl={site}
-          areaServed={[service.location, 'Bihar', 'Jharkhand']}
+          areaServed={[service.location]}
           providerName={content.company.name}
           providerTelephone={content.company.phone1 || PHONE_DISPLAY}
         />
@@ -106,7 +103,7 @@ export default async function ServicePage({ params }: Props) {
             <h1>{service.h1}</h1>
             <p className="service-lead">{service.summary}</p>
             <div className="service-cta-row">
-              <a className="btn btn-primary clickable" href={PHONE_HREF}>
+              <a className="btn btn-primary clickable" href={PHONE_TEL}>
                 {`Call Now: ${PHONE_DISPLAY}`}
               </a>
               <a
@@ -127,6 +124,20 @@ export default async function ServicePage({ params }: Props) {
             ))}
           </section>
 
+          <section className="service-section" aria-labelledby="service-causes-heading">
+            <h2 id="service-causes-heading">Common causes we find on site</h2>
+            <ul className="service-materials">
+              {service.commonCauses.map((cause) => <li key={cause}>{cause}</li>)}
+            </ul>
+          </section>
+
+          <section className="service-section" aria-labelledby="service-inspection-heading">
+            <h2 id="service-inspection-heading">How we inspect and diagnose the problem</h2>
+            <ul className="service-materials">
+              {service.inspection.map((step) => <li key={step}>{step}</li>)}
+            </ul>
+          </section>
+
           <section className="service-section" aria-labelledby="service-materials-heading">
             <h2 id="service-materials-heading">Materials we use</h2>
             <ul className="service-materials">
@@ -143,6 +154,20 @@ export default async function ServicePage({ params }: Props) {
             <ol className="service-process">
               {service.process.map((step) => <li key={step}>{step}</li>)}
             </ol>
+          </section>
+
+          <section className="service-section" aria-labelledby="service-maintenance-heading">
+            <h2 id="service-maintenance-heading">Maintenance advice after waterproofing</h2>
+            <ul className="service-materials">
+              {service.maintenance.map((tip) => <li key={tip}>{tip}</li>)}
+            </ul>
+          </section>
+
+          <section className="service-section" aria-labelledby="service-property-types-heading">
+            <h2 id="service-property-types-heading">Property types we work with</h2>
+            <ul className="service-materials">
+              {service.propertyTypes.map((type) => <li key={type}>{type}</li>)}
+            </ul>
           </section>
 
           {testimonial ? (
@@ -166,7 +191,7 @@ export default async function ServicePage({ params }: Props) {
               We will discuss the site, arrange an inspection and share a clear scope and quote.
             </p>
             <div className="service-cta-row">
-              <a className="btn btn-primary clickable" href={PHONE_HREF}>
+              <a className="btn btn-primary clickable" href={PHONE_TEL}>
                 {`Call Now: ${PHONE_DISPLAY}`}
               </a>
               <a

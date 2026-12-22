@@ -6,7 +6,7 @@ import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema'
 import { getPublicContent } from '@/lib/content'
 import { buildMetadata } from '@/lib/metadata'
 import { SERVICE_PAGES } from '@/lib/services'
-import { getSiteUrl } from '@/lib/site'
+import { PHONE_DISPLAY, PHONE_TEL, WHATSAPP_NUMBER, getSiteUrl } from '@/lib/site'
 import { visibleServices } from '@/utils/seo'
 
 export const revalidate = 300
@@ -17,8 +17,6 @@ export const metadata: Metadata = buildMetadata({
     'Bathroom, terrace, basement and expansion-joint waterproofing in Patna, Bihar and Jharkhand. Compare OSL services and call 7070996655.',
   path: '/services',
 })
-
-const PHONE_HREF = 'tel:+917070996655'
 
 export default async function ServicesPage() {
   const content = await getPublicContent()
@@ -43,7 +41,7 @@ export default async function ServicesPage() {
             and how to request a site inspection.
           </p>
           <div className="service-cta-row">
-            <a className="btn btn-primary clickable" href={PHONE_HREF}>Call Now: 7070996655</a>
+            <a className="btn btn-primary clickable" href={PHONE_TEL}>Call Now: {PHONE_DISPLAY}</a>
             <a className="btn btn-outline clickable" href="#service-list">Browse Services</a>
           </div>
         </header>
@@ -71,10 +69,10 @@ export default async function ServicesPage() {
             right inspection and repair scope.
           </p>
           <div className="service-cta-row">
-            <a className="btn btn-primary clickable" href={PHONE_HREF}>Call Now: 7070996655</a>
+            <a className="btn btn-primary clickable" href={PHONE_TEL}>Call Now: {PHONE_DISPLAY}</a>
             <a
               className="btn btn-wa clickable"
-              href="https://wa.me/917070996655"
+              href={`https://wa.me/${WHATSAPP_NUMBER}`}
               target="_blank"
               rel="noreferrer"
             >

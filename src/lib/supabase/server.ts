@@ -1,6 +1,6 @@
 import { createServerClient } from '@supabase/ssr'
+import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import { cookies } from 'next/headers'
-import type { SupabaseClient } from '@supabase/supabase-js'
 
 function requireServerEnv() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.VITE_SUPABASE_URL
@@ -42,5 +42,13 @@ export function getPublicSupabase() {
       // Public content is cached for 5 minutes; published changes reach HTML and sitemap automatically.
       fetch: (input, init) => fetch(input, { ...init, next: { revalidate: 300 } }),
     },
+  })
+}
+
+// Anonymous write client for public inquiry inserts. No cookies and no ISR cache.
+export function getPublicWriteSupabase(): SupabaseClient {
+  const { url, key } = requireServerEnv()
+  return createClient(url, key, {
+    auth: { persistSession: false, autoRefreshToken: false },
   })
 }

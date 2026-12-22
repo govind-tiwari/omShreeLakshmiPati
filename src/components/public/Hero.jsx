@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { visibleHeroSlides } from '../../utils/seo'
 
 export default function Hero({ slides = [], company = {} }) {
@@ -17,19 +17,6 @@ export default function Hero({ slides = [], company = {} }) {
   const go = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
   const slide = sorted[idx] || { title: 'Expert Waterproofing Contractors', subtitle: 'Serving Patna, Bihar since 2014' }
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: { 
-      opacity: 1,
-      transition: { staggerChildren: 0.2, delayChildren: 0.3 }
-    }
-  }
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } }
-  }
-
   return (
     <section className="hero" id="home">
       <div className="hero-grid" />
@@ -44,52 +31,26 @@ export default function Hero({ slides = [], company = {} }) {
         transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
       />
       
-      <motion.div 
-        className="hero-content"
-        variants={containerVariants}
-        initial="hidden"
-        animate="visible"
-      >
-        <motion.div variants={itemVariants} className="hero-badge">
+      <div className="hero-content">
+        <div className="hero-badge">
           Trusted Since {company.founded || '2014'} · Patna, Bihar
-        </motion.div>
+        </div>
         
         <div style={{ position: 'relative', height: '140px', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1.25rem' }}>
-          <AnimatePresence mode="wait">
-            <motion.h1 
-              key={idx}
-              className="hero-title"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.5 }}
-              style={{ position: 'absolute', margin: 0 }}
-            >
-              <em>{slide.title}</em>
-            </motion.h1>
-          </AnimatePresence>
+          <h1 className="hero-title" style={{ position: 'absolute', margin: 0 }}>
+            <em>{slide.title}</em>
+          </h1>
         </div>
 
-        <AnimatePresence mode="wait">
-          <motion.p 
-            key={idx + 'sub'}
-            className="hero-subtitle"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            {slide.subtitle}
-          </motion.p>
-        </AnimatePresence>
+        <p className="hero-subtitle">{slide.subtitle}</p>
 
-        <motion.div variants={itemVariants} className="hero-actions">
+        <div className="hero-actions">
           <button
             className="btn btn-primary clickable"
             style={{ padding: '.85rem 2rem', fontSize: '.9rem' }}
             onClick={() => go('contact')}
           >
-            Get Free Quote
+            Get a Quote
           </button>
           <button
             className="btn btn-outline clickable"
@@ -98,9 +59,9 @@ export default function Hero({ slides = [], company = {} }) {
           >
             Our Services
           </button>
-        </motion.div>
+        </div>
 
-        <motion.div variants={itemVariants} className="hero-stats">
+        <div className="hero-stats">
           <div>
             <div className="hero-stat-num">{company.projects || '500+'}</div>
             <div className="hero-stat-lbl">Projects Done</div>
@@ -113,8 +74,8 @@ export default function Hero({ slides = [], company = {} }) {
             <div className="hero-stat-num">{company.experience || '10+'}yrs</div>
             <div className="hero-stat-lbl">Experience</div>
           </div>
-        </motion.div>
-      </motion.div>
+        </div>
+      </div>
       
       <div className="hero-scroll">scroll ↓</div>
     </section>

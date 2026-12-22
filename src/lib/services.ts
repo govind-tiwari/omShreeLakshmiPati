@@ -23,6 +23,10 @@ export interface ServiceLanding {
   summary: string
   description: string[]
   process: string[]
+  commonCauses: string[]
+  inspection: string[]
+  maintenance: string[]
+  propertyTypes: string[]
   materials: ServiceMaterial[]
   keywords: string[]
   testimonialKeywords: string[]
@@ -37,7 +41,7 @@ export const SERVICE_PAGES: ServiceLanding[] = [
     location: 'Patna, Bihar',
     metaTitle: 'Bathroom Waterproofing in Patna, Bihar | OSL Waterproofing',
     metaDescription:
-      'Bathroom and toilet waterproofing in Patna, Bihar. OSL Waterproofing stops seepage, pipe-joint leaks and damp walls using Sika and Fosroc systems. Call 7070996655.',
+      'Bathroom and toilet waterproofing in Patna, Bihar. We stop seepage, pipe-joint leaks and damp walls with Sika and Fosroc systems. Call 7070996655.',
     h1: 'Bathroom & Toilet Waterproofing in Patna, Bihar',
     anchorText: 'Need professional bathroom waterproofing in Patna? Contact our experts',
     summary:
@@ -54,6 +58,29 @@ export const SERVICE_PAGES: ServiceLanding[] = [
       'Remove loose finish, clean the surface and seal cracks and pipe joints.',
       'Apply flexible waterproofing and reinforcing mesh at corners and junctions.',
       'Cure the coating and test water tightness before tiles or final finish.',
+    ],
+    commonCauses: [
+      'Cracked or missing tile joints and grout that let water into the screed.',
+      'Leaking pipe joints, floor drains and shower outlets.',
+      'Failed waterproofing at corners, wall-to-floor junctions and pipe penetrations.',
+      'Old or thin coatings that have worn away under regular use.',
+    ],
+    inspection: [
+      'We check the wet area, nearby walls and the ceiling below for damp patches and seepage paths.',
+      'We inspect tile joints, drain outlets, pipe joints and corners for damage.',
+      'We explain the likely source, the repair scope and what must be removed before work starts.',
+    ],
+    maintenance: [
+      'Keep floor drains clear of hair and debris so water does not stand.',
+      'Repair cracked grout or loose tiles quickly to protect the waterproofing layer.',
+      'Check pipe joints and seals after any plumbing work, then re-test the wet area.',
+      'Avoid puncturing the waterproofing layer during deep tile or fixture installation.',
+    ],
+    propertyTypes: [
+      'Homes and apartments',
+      'Hotels and guest houses',
+      'Hostels and hospitals',
+      'Offices and commercial buildings',
     ],
     materials: [
       {
@@ -102,6 +129,29 @@ export const SERVICE_PAGES: ServiceLanding[] = [
       'Seal joints and corners, then apply the chosen waterproofing system.',
       'Cure the system and test ponding before adding any protective finish.',
     ],
+    commonCauses: [
+      'Aged or worn waterproofing layers that have lost flexibility.',
+      'Cracks in the slab, parapet and parapet-to-floor junctions.',
+      'Blocked drains and standing water that finds weak points.',
+      'Failed seals around pipe penetrations and construction joints.',
+    ],
+    inspection: [
+      'We inspect the slab, parapet, slope, drains and existing waterproofing layers.',
+      'We look for hollow plaster, open cracks and low spots where water ponds.',
+      'Where needed, we check the terrace after heavy rain to trace hidden leakage paths.',
+    ],
+    maintenance: [
+      'Clear drains and outlets before the monsoon so rainwater flows off quickly.',
+      'Fill cracks and repair loose or hollow plaster as soon as they appear.',
+      'Check parapet corners, pipe entries and joints for damaged sealant.',
+      'Schedule a terrace inspection after long dry or rainy spells.',
+    ],
+    propertyTypes: [
+      'Homes and apartments',
+      'Housing societies',
+      'Schools and offices',
+      'Industrial and commercial buildings',
+    ],
     materials: [
       {
         name: 'Sika Latex SBR',
@@ -131,7 +181,7 @@ export const SERVICE_PAGES: ServiceLanding[] = [
     location: 'Jharkhand',
     metaTitle: 'Basement Waterproofing in Jharkhand | Seepage & Leakage Repair | OSL',
     metaDescription:
-      'Basement waterproofing in Jharkhand. OSL Waterproofing treats wall seepage, dampness and leakage with injection grouting and Sika, Fosroc systems. Call 7070996655.',
+      'Basement waterproofing in Jharkhand. We treat wall seepage, dampness and leaks with injection grouting and Sika, Fosroc systems. Call 7070996655.',
     h1: 'Basement Waterproofing in Jharkhand',
     anchorText: 'Need basement waterproofing in Jharkhand? Contact our experts',
     summary:
@@ -148,6 +198,29 @@ export const SERVICE_PAGES: ServiceLanding[] = [
       'Clean and open cracks and joints so repair materials can bond.',
       'Treat active leaks with grouting where needed, then apply the waterproofing system.',
       'Protect wall-to-floor junctions, pipe sleeves and construction joints.',
+    ],
+    commonCauses: [
+      'Water pressure from soil moisture and rainwater against below-grade walls and floors.',
+      'Leaks at construction joints, cold joints and wall-to-floor junctions.',
+      'Cracks, lift holes and pipe sleeves without proper sealing.',
+      'Failed old coatings or drainage problems that keep moisture trapped.',
+    ],
+    inspection: [
+      'We inspect walls, floors, joints, pipe entries and drainage for the source of moisture.',
+      'We check whether the problem is active seepage, condensation or a plumbing leak.',
+      'We explain whether inside or outside treatment suits the site and what it can achieve.',
+    ],
+    maintenance: [
+      'Keep drains, sumps and outlets clear so water does not collect.',
+      'Repair cracks and damaged plaster before water finds a new path.',
+      'Check wall-to-floor junctions, pipe sleeves and joints after heavy rain.',
+      'Address plumbing leaks promptly so moisture does not spread.',
+    ],
+    propertyTypes: [
+      'Homes and apartments',
+      'Shops and warehouses',
+      'Hospitals and institutions',
+      'Commercial and mixed-use buildings',
     ],
     materials: [
       {
@@ -178,7 +251,7 @@ export const SERVICE_PAGES: ServiceLanding[] = [
     location: 'Patna, Bihar',
     metaTitle: 'Expansion Joint Waterproofing in Patna, Bihar | OSL Waterproofing',
     metaDescription:
-      'Expansion joint waterproofing in Patna, Bihar. OSL seals movement joints on roofs, terraces, basements and buildings to stop leakage. Call 7070996655.',
+      'Expansion joint waterproofing in Patna, Bihar. We seal movement joints on roofs, terraces and basements to stop leakage. Call 7070996655.',
     h1: 'Expansion Joint Waterproofing in Patna, Bihar',
     anchorText: 'Need expansion joint waterproofing in Patna? Contact our experts',
     summary:
@@ -195,6 +268,29 @@ export const SERVICE_PAGES: ServiceLanding[] = [
       'Remove failed sealant and repair damaged joint edges.',
       'Clean, prime and install the backing rod and flexible sealant.',
       'Check adhesion and water tightness, then protect the joint if needed.',
+    ],
+    commonCauses: [
+      'Building movement from temperature change or settlement that stretches the joint.',
+      'Aged, cracked or detached sealant that has lost adhesion.',
+      'Damaged concrete edges beside the joint.',
+      'Water trapped around the joint or a failed connection with the waterproofing layer.',
+    ],
+    inspection: [
+      'We inspect joint width, depth, movement, backing material and the adjacent concrete.',
+      'We check sealant adhesion, joint edges and surrounding waterproofing for leak paths.',
+      'We explain whether the joint needs resealing, edge repair or a new membrane detail.',
+    ],
+    maintenance: [
+      'Inspect joints before the monsoon and after any sign of movement.',
+      'Replace cracked or detached sealant early before water reaches the structure.',
+      'Keep roof joints clear of debris and standing water.',
+      'Repair damaged concrete edges next to the joint before resealing.',
+    ],
+    propertyTypes: [
+      'Roofs and terraces',
+      'Basements and podium slabs',
+      'Car parks and industrial floors',
+      'Commercial and residential buildings',
     ],
     materials: [
       {
@@ -229,7 +325,7 @@ export const SERVICE_FAQS: Record<string, ServiceFaq[]> = {
     {
       question: 'Do you offer a warranty on toilet leakage repair?',
       answer:
-        'Yes, we provide written warranty terms for toilet leakage repair and bathroom waterproofing using premium materials. Coverage depends on the site condition and scope, and we explain the terms before work begins.',
+        'Warranty terms depend on the scope, materials and site condition. We explain any applicable terms in writing before work begins.',
     },
     {
       question: 'Do you repair pipe-joint leaks and damp walls in Patna bathrooms?',
