@@ -43,6 +43,7 @@ export default async function ServicesPage() {
           <div className="service-cta-row">
             <a className="btn btn-primary clickable" href={PHONE_TEL}>Call Now: {PHONE_DISPLAY}</a>
             <a className="btn btn-outline clickable" href="#service-list">Browse Services</a>
+            <Link href="/products" className="btn btn-outline clickable">View Products</Link>
           </div>
         </header>
 

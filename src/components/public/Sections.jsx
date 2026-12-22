@@ -112,6 +112,13 @@ export function Products({ products = [] }) {
           </motion.div>
         ))}
       </motion.div>
+      {sorted.length > 0 && (
+        <div style={{ textAlign: 'center', marginTop: '2rem' }}>
+          <Link href="/products" className="btn btn-outline clickable">
+            View all waterproofing products
+          </Link>
+        </div>
+      )}
     </section>
   )
 }

@@ -203,6 +203,9 @@ export default async function ServicePage({ params }: Props) {
               >
                 Chat on WhatsApp
               </a>
+              <Link href="/products" className="btn btn-outline clickable">
+                View Waterproofing Products
+              </Link>
             </div>
           </section>
 

@@ -93,6 +93,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     ...projectUrls,
     {
+      url: `${site}/products`,
+      ...(companyUpdated ? { lastModified: companyUpdated } : {}),
+    },
+    {
       url: `${site}/blogs`,
       ...(latestPost ? { lastModified: latestPost } : {}),
     },
