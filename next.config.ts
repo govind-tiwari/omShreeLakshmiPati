@@ -26,6 +26,26 @@ const locationBlogSlugs = [
   'waterproofing-contractor-hazaribagh-jharkhand',
 ]
 
+const locationBlogAliases: [string, string][] = [
+  ['waterproofing-contractor-sasaram', 'waterproofing-service-contractor-company-in-sasaram-rohtas-bihar'],
+  ['waterproofing-contractor-bodh-gaya', 'waterproofing-service-contractor-company-in-bodh-gaya-bihar'],
+  ['waterproofing-contractor-biharsharif', 'waterproofing-service-contractor-company-in-biharsharif-nalanda-bihar'],
+  ['waterproofing-contractor-purnia', 'waterproofing-service-contractor-company-in-purnia-bihar'],
+  ['waterproofing-contractor-darbhanga', 'waterproofing-service-contractor-company-in-darbhanga-bihar'],
+  ['waterproofing-contractor-lucknow', 'waterproofing-service-contractor-company-in-lucknow-uttar-pradesh'],
+  ['waterproofing-contractor-varanasi', 'waterproofing-service-waterproofing-contractor-waterproofing-company-in-varanasi-banaras-uttar-pradesh-osl-waterproofing-solution-chemicals'],
+  ['waterproofing-contractor-buxar', 'waterproofing-service-contractor-company-in-buxar-bihar'],
+  ['waterproofing-contractor-ara', 'waterproofing-services-contractor-in-ara-bihar'],
+  ['waterproofing-contractor-hajipur', 'waterproofing-services-contractor-in-hajipur-bihar'],
+  ['waterproofing-contractor-bhagalpur', 'waterproofing-services-contractor-in-bhagalpur-bihar'],
+  ['waterproofing-contractor-ranchi', 'waterproofing-services-in-ranchi-jharkhand'],
+  ['waterproofing-contractor-gaya', 'waterproofing-contractor-gaya-bihar'],
+  ['waterproofing-contractor-patna', 'waterproofing-service-contractor-company-in-patna-bihar'],
+  ['waterproofing-contractor-deoghar', 'waterproofing-contractor-deoghar-jharkhand'],
+  ['waterproofing-contractor-hazaribagh', 'waterproofing-contractor-hazaribagh-jharkhand'],
+  ['waterproofing-contractor-bokaro', 'waterproofing-services-in-bokaro-jharkhand'],
+]
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
@@ -51,6 +71,11 @@ const nextConfig: NextConfig = {
       },
       ...locationBlogSlugs.map((slug) => ({
         source: `/${slug}`,
+        destination: `/blog/${slug}`,
+        permanent: true,
+      })),
+      ...locationBlogAliases.map(([alias, slug]) => ({
+        source: `/${alias}`,
         destination: `/blog/${slug}`,
         permanent: true,
       })),
