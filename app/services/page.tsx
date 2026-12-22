@@ -12,9 +12,9 @@ import { visibleServices } from '@/utils/seo'
 export const revalidate = 300
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Waterproofing Services in Patna, Bihar & Jharkhand | OSL Waterproofing',
+  title: 'Waterproofing Services in Patna, Bihar, Jharkhand & Uttar Pradesh | OSL Waterproofing',
   description:
-    'Bathroom, terrace, basement and expansion-joint waterproofing in Patna, Bihar and Jharkhand. Compare OSL services and call 7070996655.',
+    'Bathroom, terrace, basement, wall, water tank and expansion-joint waterproofing in Patna, Bihar, Jharkhand and Uttar Pradesh. Compare OSL services and call 7070996655.',
   path: '/services',
 })
 
@@ -34,7 +34,7 @@ export default async function ServicesPage() {
         <BreadcrumbSchema items={breadcrumbs} />
         <header className="service-header">
           <div className="section-lbl">Our Services</div>
-          <h1>Waterproofing Services in Patna, Bihar &amp; Jharkhand</h1>
+          <h1>Waterproofing Services in Patna, Bihar, Jharkhand &amp; Uttar Pradesh</h1>
           <p className="service-lead">
             Compare our core waterproofing services for homes, apartments, offices and commercial
             buildings. Each service page explains the problem, our process, the materials we use

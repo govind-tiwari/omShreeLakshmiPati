@@ -17,7 +17,7 @@ const defaultSocialImage = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  description: 'Waterproofing contractor in Patna, Bihar for roofs, terraces, bathrooms, basements and water tanks.',
+  description: 'Waterproofing contractor in Patna, Bihar, Jharkhand and Uttar Pradesh for roofs, terraces, bathrooms, basements and water tanks.',
   manifest: '/manifest.webmanifest',
   icons: {
     icon: [{ url: '/favicon-48.png', sizes: '48x48', type: 'image/png' }],
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: SITE_NAME,
-    description: 'Waterproofing contractor in Patna, Bihar for roofs, terraces, bathrooms, basements and water tanks.',
+    description: 'Waterproofing contractor in Patna, Bihar, Jharkhand and Uttar Pradesh for roofs, terraces, bathrooms, basements and water tanks.',
     url: `${siteUrl}/`,
     siteName: SITE_NAME,
     locale: 'en_IN',
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: SITE_NAME,
-    description: 'Waterproofing contractor in Patna, Bihar for roofs, terraces, bathrooms, basements and water tanks.',
+    description: 'Waterproofing contractor in Patna, Bihar, Jharkhand and Uttar Pradesh for roofs, terraces, bathrooms, basements and water tanks.',
     images: [defaultSocialImage.url],
   },
 }

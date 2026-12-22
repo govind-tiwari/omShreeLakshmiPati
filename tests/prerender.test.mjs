@@ -76,6 +76,20 @@ test('postHtml: heading directly above a list, and escaping', () => {
   assert.equal(postHtml('Roof Work | OSL Waterproofing\n\nText.', 'Roof Work | OSL'), '<p>Text.</p>', 'H1 repeat with a brand suffix is dropped')
 })
 
+test('postHtml handles older location posts with headings and FAQs typed inside one block', () => {
+  assert.equal(
+    postHtml('Common Waterproofing Problems\nCheck terrace joints and bathroom corners.', 'Sasaram | OSL'),
+    '<h2>Common Waterproofing Problems</h2><p>Check terrace joints and bathroom corners.</p>',
+  )
+  const faq = postHtml(
+    'Frequently Asked Questions\nDo you serve Sasaram and Rohtas district?\nYes, we accept enquiries from nearby areas.\nCan you repair a roof leak without full rework?\nSometimes. An inspection is needed.',
+    'Sasaram | OSL',
+  )
+  assert.match(faq, /<h2>Frequently Asked Questions<\/h2>/)
+  assert.match(faq, /<h3>Do you serve Sasaram and Rohtas district\?<\/h3><p>Yes, we accept enquiries from nearby areas\.<\/p>/)
+  assert.match(faq, /<h3>Can you repair a roof leak without full rework\?<\/h3><p>Sometimes\. An inspection is needed\.<\/p>/)
+})
+
 test('blogHeading drops the "| OSL" suffix only', () => {
   assert.equal(blogHeading({ title: 'Roof Waterproofing in Patna | OSL Waterproofing' }), 'Roof Waterproofing in Patna')
   assert.equal(blogHeading({ title: 'OSL Waterproofing — Roof Patna' }), 'OSL Waterproofing — Roof Patna')

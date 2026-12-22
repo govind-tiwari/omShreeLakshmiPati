@@ -223,10 +223,10 @@ const NUMBERED = /^\d+[.)]\s/
 // Not headings: "Label: value" lines (Business Name: …, Location: …), URLs, phone numbers.
 const isHeading = (line) => line.length <= 90 && /[\p{L}\p{M}\p{N}?)]$/u.test(line) && !/https?:\/\/|\d[\d\s-]{8,}\d|^[^:]{1,30}:\s/.test(line)
 // Numbered lines ("1. Roof waterproofing", "2. Who provides …?") sit under a section heading, so they get h3.
-const heading = (line) => {
-  const tag = NUMBERED.test(line) ? 'h3' : 'h2'
-  return `<${tag}>${inline(blogHeading({ title: line }))}</${tag}>`
-}
+const heading = (line, tag = NUMBERED.test(line) ? 'h3' : 'h2') =>
+  `<${tag}>${inline(blogHeading({ title: line }))}</${tag}>`
+const isFaqHeading = (line) => /^frequently asked questions\b/i.test(line)
+const isQuestion = (line) => /\?$/.test(line) && isHeading(line)
 
 // Post text is plain text from the admin editor: blank lines separate blocks, "- " starts a list item.
 // shortcut: headings are inferred from line shape, not marked up; switch to explicit "## " syntax if authors need control.
@@ -242,7 +242,33 @@ export function postHtml(text = '', title = '') {
       if (i === 0 && h1 && norm(lines[0]) === h1) return '' // repeats the page H1
       return heading(lines[0])
     }
+    const isH1Repeat = i === 0 && h1 && norm(lines[0]) === h1
+    const body = isH1Repeat ? lines.slice(1) : lines
+    if (!body.length) return ''
+
+    // Older posts put a heading directly above its paragraph, or a whole FAQ section in one block.
+    if (isFaqHeading(body[0]) && body.length > 1) {
+      let html = heading(body[0], 'h2')
+      let answer = []
+      const flushAnswer = () => {
+        if (answer.length) html += `<p>${answer.map(inline).join('<br />')}</p>`
+        answer = []
+      }
+      for (const line of body.slice(1)) {
+        if (isQuestion(line)) {
+          flushAnswer()
+          html += heading(line, 'h3')
+        } else {
+          answer.push(line)
+        }
+      }
+      flushAnswer()
+      return html
+    }
+
     let html = ''
+    const start = body.length > 1 && isHeading(body[0]) && !BULLET.test(body[1] || '') ? 1 : 0
+    if (start) html += heading(body[0])
     let list = []
     let para = []
     const flush = () => {
@@ -251,11 +277,12 @@ export function postHtml(text = '', title = '') {
       para = []
       list = []
     }
-    lines.forEach((line, j) => {
+    for (let j = start; j < body.length; j++) {
+      const line = body[j]
       if (BULLET.test(line)) {
         if (para.length) flush()
         list.push(line.replace(BULLET, ''))
-      } else if (!para.length && isHeading(line) && BULLET.test(lines[j + 1] || '')) {
+      } else if (!para.length && isHeading(line) && BULLET.test(body[j + 1] || '')) {
         // A heading typed directly above its list, with no blank line between them.
         flush()
         html += heading(line)
@@ -263,7 +290,7 @@ export function postHtml(text = '', title = '') {
         if (list.length) flush()
         para.push(line)
       }
-    })
+    }
     flush()
     return html
   }).filter(Boolean).join('\n')
