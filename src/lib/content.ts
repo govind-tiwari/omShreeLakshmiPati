@@ -39,6 +39,9 @@ function assertResult<T>(result: { data: T | null; error: { message?: string } |
   return (result.data ?? ([] as T))
 }
 
+const isMissingProjectsTable = (message?: string) =>
+  /public\.projects|relation "projects" does not exist/i.test(message || '')
+
 async function fetchPublicContent(): Promise<PublicContent> {
   const fixture = fixturePath()
   if (fixture) {
@@ -116,6 +119,11 @@ async function fetchPublicProjects(): Promise<Project[]> {
     .from('projects')
     .select('*')
     .order('created_at', { ascending: false })
+  if (result.error && isMissingProjectsTable(result.error.message)) {
+    // Keep deploys working until the reviewed projects migration runs. Remove after rollout.
+    console.warn('Supabase projects table is missing. Run supabase/migrations/20261222_projects.sql.')
+    return []
+  }
   return sanitizeProjects(assertResult<Project[]>(result, 'projects'))
 }
 
