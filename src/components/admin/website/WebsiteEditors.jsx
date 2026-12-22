@@ -37,7 +37,7 @@ function ImageUpload({ currentUrl, onFile }) {
         onMouseLeave={e => e.currentTarget.style.borderColor = 'var(--border)'}
       >
         {preview
-          ? <Image src={preview} alt="preview" fill unoptimized style={{ objectFit: 'cover' }} />
+          ? <Image src={preview} alt="Selected product image preview" fill unoptimized style={{ objectFit: 'cover' }} />
           : <div style={{ textAlign: 'center', color: 'var(--steel)' }}>
               <div style={{ fontSize: '1.6rem', marginBottom: '.3rem' }}>📷</div>
               <div style={{ fontSize: '.75rem' }}>Click to upload</div>
@@ -321,7 +321,7 @@ export function AdmSiteProducts({ dbContext, toast }) {
               <div className="mobile-card" key={p.id}>
                 <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
                   {p.image_url
-                        ? <Image src={p.image_url} alt={p.name} width={44} height={44} style={{ objectFit: 'cover', borderRadius: 'var(--r)', border: '1px solid var(--border)' }} />
+                        ? <Image src={p.image_url} alt={`${p.name} product image`} width={44} height={44} style={{ objectFit: 'cover', borderRadius: 'var(--r)', border: '1px solid var(--border)' }} />
                     : <div style={{ width: 44, height: 44, background: 'var(--panel)', borderRadius: 'var(--r)', border: '1px solid var(--border)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.2rem' }}>🧪</div>
                   }
                   <div style={{ flex: 1 }}>
@@ -348,7 +348,7 @@ export function AdmSiteProducts({ dbContext, toast }) {
                   <tr key={p.id}>
                     <td style={{ width: 52 }}>
                       {p.image_url
-                    ? <Image src={p.image_url} alt={p.name} width={44} height={44} style={{ objectFit: 'cover', borderRadius: 'var(--r)', border: '1px solid var(--border)' }} />
+                    ? <Image src={p.image_url} alt={`${p.name} product image`} width={44} height={44} style={{ objectFit: 'cover', borderRadius: 'var(--r)', border: '1px solid var(--border)' }} />
                         : <div style={{ width: 44, height: 44, background: 'var(--panel)', borderRadius: 'var(--r)', border: '1px solid var(--border)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.2rem' }}>🧪</div>
                       }
                     </td>

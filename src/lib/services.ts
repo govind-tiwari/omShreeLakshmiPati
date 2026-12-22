@@ -1,4 +1,4 @@
-import type { Blog } from './types'
+import type { Blog, Service } from './types'
 
 export interface ServiceMaterial {
   name: string
@@ -39,9 +39,9 @@ export const SERVICE_PAGES: ServiceLanding[] = [
     breadcrumbName: 'Bathroom Waterproofing in Patna',
     serviceType: 'Bathroom and toilet waterproofing',
     location: 'Patna, Bihar',
-    metaTitle: 'Bathroom Waterproofing in Patna, Bihar | OSL Waterproofing',
+    metaTitle: 'Bathroom & Toilet Waterproofing in Patna | OSL Waterproofing',
     metaDescription:
-      'Bathroom and toilet waterproofing in Patna, Bihar. We stop seepage, pipe-joint leaks and damp walls with Sika and Fosroc systems. Call 7070996655.',
+      'Bathroom and toilet waterproofing in Patna, Bihar. We stop seepage, pipe-joint leaks and damp walls with trusted Sika and Fosroc systems. Call 7070996655.',
     h1: 'Bathroom & Toilet Waterproofing in Patna, Bihar',
     anchorText: 'Need professional bathroom waterproofing in Patna? Contact our experts',
     summary:
@@ -109,9 +109,9 @@ export const SERVICE_PAGES: ServiceLanding[] = [
     breadcrumbName: 'Terrace Waterproofing in Bihar',
     serviceType: 'Terrace and roof waterproofing',
     location: 'Bihar',
-    metaTitle: 'Terrace Waterproofing in Bihar | Roof Leakage Repair | OSL Waterproofing',
+    metaTitle: 'Terrace & Roof Waterproofing in Bihar | OSL Waterproofing',
     metaDescription:
-      'Terrace and roof waterproofing in Bihar. OSL Waterproofing treats leaks, cracks and ponding with Sika and Fosroc systems. Call 7070996655.',
+      'Terrace and roof waterproofing in Bihar. OSL Waterproofing treats roof leaks, cracks and ponding with trusted Sika and Fosroc systems. Call 7070996655.',
     h1: 'Terrace & Roof Waterproofing in Bihar',
     anchorText: 'Need terrace waterproofing in Bihar? Contact our experts',
     summary:
@@ -179,9 +179,9 @@ export const SERVICE_PAGES: ServiceLanding[] = [
     breadcrumbName: 'Basement Waterproofing in Jharkhand',
     serviceType: 'Basement and foundation waterproofing',
     location: 'Jharkhand',
-    metaTitle: 'Basement Waterproofing in Jharkhand | Seepage & Leakage Repair | OSL',
+    metaTitle: 'Basement Waterproofing in Jharkhand | OSL Waterproofing',
     metaDescription:
-      'Basement waterproofing in Jharkhand. We treat wall seepage, dampness and leaks with injection grouting and Sika, Fosroc systems. Call 7070996655.',
+      'Basement waterproofing in Jharkhand. We treat wall seepage, dampness and leaks with injection grouting and trusted Sika, Fosroc systems. Call 7070996655.',
     h1: 'Basement Waterproofing in Jharkhand',
     anchorText: 'Need basement waterproofing in Jharkhand? Contact our experts',
     summary:
@@ -249,9 +249,9 @@ export const SERVICE_PAGES: ServiceLanding[] = [
     breadcrumbName: 'Expansion Joint Waterproofing in Patna',
     serviceType: 'Expansion and movement joint waterproofing',
     location: 'Patna, Bihar',
-    metaTitle: 'Expansion Joint Waterproofing in Patna, Bihar | OSL Waterproofing',
+    metaTitle: 'Expansion Joint Waterproofing in Patna | OSL Waterproofing',
     metaDescription:
-      'Expansion joint waterproofing in Patna, Bihar. We seal movement joints on roofs, terraces and basements to stop leakage. Call 7070996655.',
+      'Expansion joint waterproofing in Patna, Bihar. We seal movement joints on roofs, terraces and basements with flexible systems to stop leakage. Call 7070996655.',
     h1: 'Expansion Joint Waterproofing in Patna, Bihar',
     anchorText: 'Need expansion joint waterproofing in Patna? Contact our experts',
     summary:
@@ -388,6 +388,20 @@ export const SERVICE_FAQS: Record<string, ServiceFaq[]> = {
 
 export function getServicePage(slug: string): ServiceLanding | undefined {
   return SERVICE_PAGES.find((service) => service.slug === slug)
+}
+
+// Point each CMS service card at the closest static service page, or the directory.
+export function serviceLinkFor(service: Pick<Service, 'name' | 'description'>): string {
+  const text = `${service.name ?? ''} ${service.description ?? ''}`.toLowerCase()
+  let best: { slug: string; score: number } | undefined
+  for (const page of SERVICE_PAGES) {
+    const score = page.keywords.reduce(
+      (total, keyword) => total + (text.includes(keyword.toLowerCase()) ? 1 : 0),
+      0,
+    )
+    if (score > 0 && (!best || score > best.score)) best = { slug: page.slug, score }
+  }
+  return best ? `/services/${best.slug}` : '/services'
 }
 
 export function relatedServicePagesForBlog(

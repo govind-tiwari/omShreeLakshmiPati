@@ -80,7 +80,7 @@ export default async function BlogsPage() {
                       {yt ? (
                         <Image
                           src={`https://img.youtube.com/vi/${yt}/hqdefault.jpg`}
-                          alt={title}
+                          alt={`${title} video thumbnail`}
                           width={480}
                           height={360}
                           style={{ width: '100%', height: '100%', objectFit: 'cover' }}
@@ -88,7 +88,7 @@ export default async function BlogsPage() {
                       ) : blog.image_url ? (
                         <Image
                           src={blog.image_url}
-                          alt={title}
+                          alt={`${title} waterproofing article cover`}
                           fill
                           sizes="(max-width: 720px) 100vw, 360px"
                           style={{ objectFit: 'cover' }}

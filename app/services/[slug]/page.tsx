@@ -18,6 +18,7 @@ import {
 import { PHONE_DISPLAY, PHONE_TEL, SITE_NAME, WHATSAPP_NUMBER, getSiteUrl } from '@/lib/site'
 import type { Testimonial } from '@/lib/types'
 import { blogHeading, blogPath, visibleServices } from '@/utils/seo'
+import { SERVICE_AREA_SERVED } from '@/utils/structured-data'
 
 export const revalidate = 300
 export const dynamicParams = false
@@ -93,7 +94,7 @@ export default async function ServicePage({ params }: Props) {
           description={`${service.summary} ${service.description[0]}`}
           url={`${site}/services/${service.slug}`}
           siteUrl={site}
-          areaServed={[service.location]}
+          areaServed={SERVICE_AREA_SERVED}
           providerName={content.company.name}
           providerTelephone={content.company.phone1 || PHONE_DISPLAY}
         />

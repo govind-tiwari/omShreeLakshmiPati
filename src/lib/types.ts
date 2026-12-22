@@ -56,6 +56,19 @@ export type SiteProject = {
   sort_order?: number
 }
 
+export type Project = {
+  id: string
+  slug: string
+  title: string
+  location?: string
+  problem?: string
+  solution?: string
+  materials_used?: string
+  image_urls?: string[]
+  created_at?: string
+  updated_at?: string
+}
+
 export type Blog = {
   id: string
   title: string

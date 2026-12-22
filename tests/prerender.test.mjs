@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { findBlog, toSlug, blogTitle, blogDescription, youTubeId, blogHeading, postHtml, relatedBlogs, stripKeywordStuffing, visibleServiceName, visibleServiceDescription, visibleHeroSlides, visibleBlogDescription } from '../src/utils/seo.js'
+import { findBlog, toSlug, blogTitle, blogDescription, youTubeId, blogHeading, postHtml, relatedBlogs, stripKeywordStuffing, stripKeywordListTail, serviceCardSummary, visibleServiceName, visibleServiceDescription, visibleHeroSlides, visibleBlogDescription } from '../src/utils/seo.js'
 import { validPhone } from '../src/utils/helpers.js'
 
 test('toSlug reduces stored slugs to one clean path segment', () => {
@@ -104,6 +104,24 @@ test('visible copy strips keyword lists without changing metadata helpers', () =
   }])
   assert.equal(slide.title, 'Roof, Terrace & Chhat Waterproofing Contractor in Bihar, Jh & UP')
   assert.equal(slide.subtitle, 'Natural sentence. Website: https://waterproofingoslservices.com')
+})
+
+test('stripKeywordListTail removes trailing keyword-only lines but keeps normal copy', () => {
+  const stuffed = 'Roof leakage can start at a parapet joint.\n\nRoof Waterproofing Patna\nTerrace Leakage Repair\nBasement Waterproofing\nExpansion Joint Sealing'
+  assert.equal(stripKeywordListTail(stuffed), 'Roof leakage can start at a parapet joint.')
+  const shortList = 'Roof leakage can start at a parapet joint.\n\nTerrace Leakage Repair\nBasement Waterproofing\nExpansion Joint Sealing'
+  assert.equal(stripKeywordListTail(shortList), shortList)
+})
+
+test('serviceCardSummary gives readable 3-sentence card copy', () => {
+  const service = {
+    name: 'Basement Waterproofing',
+    description: 'We inspect walls, floors and joints first. Then we seal cracks and active leaks with injection grouting. Finally we apply a waterproof coating suited to the site. Extra detail stays off the card.',
+  }
+  const summary = serviceCardSummary(service)
+  assert.equal(summary, 'We inspect walls, floors and joints first. Then we seal cracks and active leaks with injection grouting. Finally we apply a waterproof coating suited to the site.')
+  assert.ok(serviceCardSummary({ description: 'Long sentence. '.repeat(40) }).length <= 260)
+  assert.match(serviceCardSummary({}), /Practical waterproofing support/)
 })
 
 test('visible service headings replace keyword lists and brand suffixes', () => {

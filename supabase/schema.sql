@@ -70,6 +70,20 @@ create table if not exists site_projects (
   sort_order  int default 0
 );
 
+-- Case studies shown on /projects and /projects/[slug]
+create table if not exists projects (
+  id            uuid primary key default gen_random_uuid(),
+  slug          text unique not null,
+  title         text not null,
+  location      text,
+  problem       text,
+  solution      text,
+  materials_used text,
+  image_urls    text[] default '{}',
+  created_at    timestamptz default now(),
+  updated_at    timestamptz default now()
+);
+
 -- ── BUSINESS ─────────────────────────────────────────────────
 
 create table if not exists clients (
@@ -194,6 +208,7 @@ alter table site_products         enable row level security;
 alter table services              enable row level security;
 alter table testimonials          enable row level security;
 alter table site_projects         enable row level security;
+alter table projects              enable row level security;
 alter table clients               enable row level security;
 alter table inventory             enable row level security;
 alter table orders                enable row level security;
@@ -211,6 +226,8 @@ create policy "public read blogs"          on blogs          for select using (p
 create policy "public read services"       on services       for select using (true);
 create policy "public read testimonials"   on testimonials   for select using (true);
 create policy "public read site_projects"  on site_projects  for select using (true);
+drop policy if exists "public read projects" on projects;
+create policy "public read projects"       on projects       for select using (true);
 
 -- Authenticated access for all tables
 create policy "auth all company"                   on company                  for all using (auth.role() = 'authenticated') with check (auth.role() = 'authenticated');
@@ -219,6 +236,8 @@ create policy "auth all site_products"             on site_products            f
 create policy "auth all services"                  on services                 for all using (auth.role() = 'authenticated') with check (auth.role() = 'authenticated');
 create policy "auth all testimonials"              on testimonials             for all using (auth.role() = 'authenticated') with check (auth.role() = 'authenticated');
 create policy "auth all site_projects"             on site_projects            for all using (auth.role() = 'authenticated') with check (auth.role() = 'authenticated');
+drop policy if exists "auth all projects" on projects;
+create policy "auth all projects"                  on projects                 for all using (auth.role() = 'authenticated') with check (auth.role() = 'authenticated');
 create policy "auth all clients"                   on clients                  for all using (auth.role() = 'authenticated') with check (auth.role() = 'authenticated');
 create policy "auth all inventory"                 on inventory                for all using (auth.role() = 'authenticated') with check (auth.role() = 'authenticated');
 create policy "auth all orders"                    on orders                   for all using (auth.role() = 'authenticated') with check (auth.role() = 'authenticated');

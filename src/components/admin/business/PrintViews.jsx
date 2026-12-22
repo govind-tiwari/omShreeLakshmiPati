@@ -63,7 +63,7 @@ export function InvoiceView({ order, client }) {
         <span>📍 Ground Floor S/O- JAGNNATH OJHA, P.S.- Ramkrishana Nagar... Patna</span>
       </div>
       <div class="dark-shape">
-        <img src="/oslLogo.jpeg" alt="OSL Logo" style="height:45px;display:block;margin-bottom:8px">
+        <img src="/oslLogo.jpeg" alt="OSL Waterproofing Solution & Chemicals logo" style="height:45px;display:block;margin-bottom:8px">
         <div class="co-name">OSL WATERPROOFING SOLUTION &amp; CHEMICALS</div>
         <div class="co-det">GSTIN: ${companyGstin}<br>State: ${companyState}</div>
       </div>
@@ -164,7 +164,7 @@ export function InvoiceView({ order, client }) {
             <span>📞 7070996655</span><span>✉️ omshreelakshmipati@gmail.com</span>
           </div>
           <div style={{ background: '#2a303e', color: '#fff', padding: '1.5rem', position: 'absolute', top: 0, left: 0, width: '55%', borderBottomRightRadius: '40px', borderTopLeftRadius: '4px', boxShadow: '2px 2px 5px rgba(0,0,0,0.2)' }}>
-            <Image src="/oslLogo.jpeg" alt="OSL Logo" width={45} height={45} style={{ height: '45px', width: 'auto', display: 'block', marginBottom: '8px' }} />
+            <Image src="/oslLogo.jpeg" alt="OSL Waterproofing Solution & Chemicals logo" width={45} height={45} style={{ height: '45px', width: 'auto', display: 'block', marginBottom: '8px' }} />
             <div style={{ fontSize: '1.1rem', fontWeight: 700, marginBottom: '.3rem', letterSpacing: '1px' }}>OSL WATERPROOFING SOLUTION & CHEMICALS</div>
             <div style={{ fontSize: '.65rem', color: '#ddd', lineHeight: 1.5 }}>GSTIN: {companyGstin}<br/>State: {companyState}</div>
           </div>
@@ -276,7 +276,7 @@ export function PayslipView({ emp, sal }) {
     </style></head><body>
     <div class="h">
       <div style="display:flex;gap:15px;align-items:center">
-        <img src="/oslLogo.jpeg" alt="OSL Logo" style="height:40px;border-radius:4px">
+        <img src="/oslLogo.jpeg" alt="OSL Waterproofing Solution & Chemicals logo" style="height:40px;border-radius:4px">
         <div>
           <div style="font-size:1.05rem;font-weight:800">OSL <span style="color:#e8923a">Waterproofing</span></div>
           <div style="font-size:.77rem;opacity:.8;margin-top:3px">Payslip — ${sal.month} ${sal.year}</div>
@@ -306,7 +306,7 @@ export function PayslipView({ emp, sal }) {
       <div style={{ background: '#fff', color: '#1a1a1a', borderRadius: 'var(--r)', padding: '1.75rem', fontFamily: 'DM Sans, sans-serif' }}>
         <div style={{ background: '#0a1628', color: '#fff', padding: '1.25rem', borderRadius: 'var(--r)', marginBottom: '1.25rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <div style={{ display: 'flex', gap: '15px', alignItems: 'center' }}>
-            <Image src="/oslLogo.jpeg" alt="OSL Logo" width={40} height={40} style={{ height: '40px', width: 'auto', borderRadius: '4px' }} />
+            <Image src="/oslLogo.jpeg" alt="OSL Waterproofing Solution & Chemicals logo" width={40} height={40} style={{ height: '40px', width: 'auto', borderRadius: '4px' }} />
             <div>
               <div style={{ fontWeight: 800, fontSize: '1.05rem' }}>OSL <span style={{ color: '#e8923a' }}>Waterproofing</span></div>
               <div style={{ fontSize: '.77rem', opacity: .8, marginTop: 3 }}>Payslip — {sal.month} {sal.year}</div>
@@ -368,7 +368,7 @@ export function WarrantyView({ order, client }) {
     <div class="watermark">WARRANTY CERTIFICATE</div>
     <div class="content">
       <div class="center mb-2">
-        <img src="/oslLogo.jpeg" alt="OSL Logo" style="height:60px;display:block;margin:0 auto 10px;border-radius:4px">
+        <img src="/oslLogo.jpeg" alt="OSL Waterproofing Solution & Chemicals logo" style="height:60px;display:block;margin:0 auto 10px;border-radius:4px">
         <span class="bg-yellow bold-italic" style="font-size: 1.1rem">WARRANTY CERTIFICATE</span>
       </div>
       <div class="center mb-1">
@@ -433,7 +433,7 @@ export function WarrantyView({ order, client }) {
         
         <div style={{ position: 'relative', zIndex: 1 }}>
           <div style={{ textAlign: 'center', marginBottom: '1.5rem' }}>
-            <Image src="/oslLogo.jpeg" alt="OSL Logo" width={60} height={60} style={{ height: '60px', width: 'auto', display: 'block', margin: '0 auto 10px', borderRadius: '4px' }} />
+            <Image src="/oslLogo.jpeg" alt="OSL Waterproofing Solution & Chemicals logo" width={60} height={60} style={{ height: '60px', width: 'auto', display: 'block', margin: '0 auto 10px', borderRadius: '4px' }} />
             <span style={{ backgroundColor: 'yellow', padding: '2px 8px', fontWeight: 'bold', fontStyle: 'italic', fontSize: '1.1rem' }}>WARRANTY CERTIFICATE</span>
           </div>
           <div style={{ textAlign: 'center', marginBottom: '0.5rem' }}>
@@ -506,7 +506,7 @@ export function QuoteView({ inquiry, quotePrice, quoteSqft, quoteTotal, quoteDet
         {/* Header */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', borderBottom: '2px solid #ddd', paddingBottom: '1rem', marginBottom: '1.5rem' }}>
           <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
-            <Image src="/oslLogo.jpeg" alt="OSL Logo" width={80} height={80} style={{ width: '80px', height: '80px', objectFit: 'cover', borderRadius: '4px' }} />
+            <Image src="/oslLogo.jpeg" alt="OSL Waterproofing Solution & Chemicals logo" width={80} height={80} style={{ width: '80px', height: '80px', objectFit: 'cover', borderRadius: '4px' }} />
             <div>
               <div style={{ fontSize: '1.2rem', fontWeight: 800, color: '#0a1628' }}>OSL WATERPROOFING SOLUTION & CHEMICALS</div>
               <div style={{ fontSize: '.75rem', color: '#555', lineHeight: 1.5 }}>

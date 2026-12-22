@@ -12,6 +12,47 @@ export const scriptJson = (value: unknown) =>
 
 const businessId = (site: string) => `${site}/#business`
 
+export const SERVICE_AREA_SERVED = ['Patna', 'Bihar', 'Jharkhand', 'Uttar Pradesh']
+
+export interface ServiceSchemaInput {
+  name: string
+  serviceType: string
+  description: string
+  url: string
+  siteUrl: string
+  areaServed: string[]
+  providerName?: string
+  providerTelephone?: string
+}
+
+export function generateServiceSchema({
+  name,
+  serviceType,
+  description,
+  url,
+  siteUrl,
+  areaServed,
+  providerName,
+  providerTelephone,
+}: ServiceSchemaInput) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name,
+    serviceType,
+    description,
+    url,
+    areaServed,
+    provider: {
+      '@type': 'HomeAndConstructionBusiness',
+      '@id': businessId(siteUrl),
+      name: providerName || SITE_NAME,
+      url: `${siteUrl}/`,
+      ...(providerTelephone ? { telephone: providerTelephone } : {}),
+    },
+  }
+}
+
 export function businessJsonLd(site: string, content: PublicContent) {
   const company: Company = content.company || {}
   const name = company.name || SITE_NAME
@@ -24,6 +65,8 @@ export function businessJsonLd(site: string, content: PublicContent) {
     areaServed: [
       { '@type': 'City', name: 'Patna' },
       { '@type': 'State', name: 'Bihar' },
+      { '@type': 'State', name: 'Jharkhand' },
+      { '@type': 'State', name: 'Uttar Pradesh' },
     ],
     url: `${site}/`,
     logo: { '@type': 'ImageObject', url: site + LOGO.path, width: LOGO.width, height: LOGO.height },

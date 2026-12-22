@@ -42,13 +42,36 @@ const SERVICE_KEYWORD = /waterproof|seal|repair|contractor|service|company|grout
 
 // Visible copy only. Metadata and JSON-LD helpers keep using the raw stored values.
 export function stripKeywordStuffing(value = '') {
-  return String(value ?? '')
+  const cleaned = String(value ?? '')
     .replace(/\r\n?/g, '\n')
     .replace(KEYWORD_LABEL, '')
     .replace(URL_WITH_KEYWORD_TAIL, '$1')
     .replace(/[ \t]+\n/g, '\n')
     .replace(/\n{3,}/g, '\n\n')
     .trim()
+  return stripKeywordListTail(cleaned)
+}
+
+// Older CMS posts sometimes end with four or more bare keyword lines and no label.
+export function stripKeywordListTail(value = '') {
+  const text = String(value ?? '').trim()
+  if (!text) return ''
+  const lines = text.split('\n')
+  let end = lines.length
+  let removed = 0
+  while (end > 0) {
+    const line = lines[end - 1].trim()
+    const isBareKeyword =
+      line.length > 0 &&
+      line.length <= 120 &&
+      !/^[-•*]\s+/.test(line) &&
+      !/[.!?]$/.test(line) &&
+      SERVICE_KEYWORD.test(line)
+    if (!isBareKeyword) break
+    end -= 1
+    removed += 1
+  }
+  return removed >= 4 ? lines.slice(0, end).join('\n').trim() : text
 }
 
 function isKeywordList(value = '') {
@@ -99,6 +122,15 @@ export function visibleServiceDescription(service = {}) {
   const cleaned = stripKeywordStuffing(service?.description || '')
   if (!cleaned || isKeywordList(cleaned)) return serviceFallbackDescription(service)
   return cleaned
+}
+
+// Card copy stays short and readable: keep the first two or three complete sentences.
+export function serviceCardSummary(service = {}, max = 260) {
+  const text = visibleServiceDescription(service)
+  if (!text) return 'Practical waterproofing support for homes and buildings. Contact our team to discuss your site.'
+  const sentences = text.match(/[^.!?]+[.!?]+/g) || [text]
+  const summary = sentences.slice(0, 3).join(' ').replace(/\s+/g, ' ').trim()
+  return plainExcerpt(summary || text, max)
 }
 
 export function visibleServices(services = []) {

@@ -3,7 +3,8 @@
 import { motion } from 'framer-motion'
 import Image from 'next/image'
 import Link from 'next/link'
-import { blogHeading, blogPath, toSlug, visibleServices } from '../../utils/seo'
+import { blogHeading, blogPath, serviceCardSummary, toSlug, visibleServices } from '../../utils/seo'
+import { serviceLinkFor } from '../../lib/services'
 
 const FALLBACK_ICONS = ['🧪','🔵','🔩','🔨','⚗️','🕸️','🏺','🔧','🟡','⚙️','🔗','💊']
 
@@ -96,7 +97,7 @@ export function Products({ products = [] }) {
               <div style={{ width: '100%', height: 140, borderRadius: 'var(--r)', overflow: 'hidden', marginBottom: '.85rem' }}>
                 <Image
                   src={p.image_url}
-                  alt={p.name}
+                  alt={`${p.name}${p.category ? ` — ${p.category}` : ''} waterproofing product`}
                   width={280}
                   height={140}
                   style={{ width: '100%', height: '100%', objectFit: 'cover' }}
@@ -140,13 +141,23 @@ export function Services({ services = [], blogs = [] }) {
         viewport={{ once: true, margin: "-100px" }}
         variants={staggerContainer}
       >
-        {sorted.map(s => (
-          <motion.div variants={fadeUpVariant} className="service-card clickable" key={s.id}>
-            <span className="service-icon">{s.icon || '🔧'}</span>
-            <h3 className="service-name">{s.name}</h3>
-            <div className="service-desc">{s.description}</div>
-          </motion.div>
-        ))}
+        {sorted.map(s => {
+          const href = serviceLinkFor(s)
+          return (
+            <motion.div variants={fadeUpVariant} className="service-card" key={s.id}>
+              <span className="service-icon" aria-hidden="true">{s.icon || '🔧'}</span>
+              <h3 className="service-name">{s.name}</h3>
+              <div className="service-desc">{serviceCardSummary(s)}</div>
+              <Link
+                href={href}
+                className="service-card-link clickable"
+                aria-label={href === '/services' ? `View all waterproofing services for ${s.name}` : `Learn more about ${s.name}`}
+              >
+                {href === '/services' ? 'View all services →' : 'Learn More →'}
+              </Link>
+            </motion.div>
+          )
+        })}
       </motion.div>
       <div className="service-directory-cta">
         <Link href="/services" className="btn btn-outline clickable">Explore All Waterproofing Services →</Link>
@@ -232,6 +243,9 @@ export function Projects({ projects = [] }) {
           </motion.div>
         ))}
       </motion.div>
+      <div className="service-directory-cta">
+        <Link href="/projects" className="btn btn-outline clickable">View All Projects →</Link>
+      </div>
     </section>
   )
 }

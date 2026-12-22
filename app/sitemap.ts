@@ -1,8 +1,8 @@
 import type { MetadataRoute } from 'next'
-import { getPublicContent, getPublishedBlogs } from '@/lib/content'
+import { getPublicContent, getPublicProjects, getPublishedBlogs } from '@/lib/content'
 import { SERVICE_PAGES } from '@/lib/services'
 import { getSiteUrl } from '@/lib/site'
-import type { PublicContent } from '@/lib/types'
+import type { Project, PublicContent } from '@/lib/types'
 import { blogPath } from '@/utils/seo'
 
 export const revalidate = 300
@@ -22,12 +22,19 @@ const latest = (dates: (Date | undefined)[]) =>
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const site = getSiteUrl()
   let content: PublicContent | undefined
+  let projects: Project[] = []
 
   try {
     content = await getPublicContent()
   } catch (error) {
     // Keep the static service URLs available if the content database is down.
     console.error('Sitemap: failed to load content', error)
+  }
+
+  try {
+    projects = await getPublicProjects()
+  } catch (error) {
+    console.error('Sitemap: failed to load projects', error)
   }
 
   const companyUpdated = asDate(content?.company.updated_at)
@@ -49,6 +56,23 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
 
   const latestPost = latest(postDates)
+  const seenProjects = new Set<string>()
+  const projectUrls: MetadataRoute.Sitemap = []
+  const projectDates: (Date | undefined)[] = []
+
+  for (const project of projects) {
+    const slug = project.slug?.trim()
+    if (!slug || seenProjects.has(slug)) continue
+    seenProjects.add(slug)
+    const lastModified = asDate(project.updated_at) ?? asDate(project.created_at)
+    projectDates.push(lastModified)
+    projectUrls.push({
+      url: `${site}/projects/${encodeURIComponent(slug)}`,
+      ...(lastModified ? { lastModified } : {}),
+    })
+  }
+
+  const latestProject = latest(projectDates)
 
   return [
     {
@@ -63,6 +87,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${site}/services/${service.slug}`,
       ...(companyUpdated ? { lastModified: companyUpdated } : {}),
     })),
+    {
+      url: `${site}/projects`,
+      ...(latestProject ? { lastModified: latestProject } : {}),
+    },
+    ...projectUrls,
     {
       url: `${site}/blogs`,
       ...(latestPost ? { lastModified: latestPost } : {}),

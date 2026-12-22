@@ -5,9 +5,9 @@ import Image from 'next/image'
 import Navbar from '@/components/public/Navbar'
 import { Footer } from '@/components/public/ContactFooter'
 import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema'
+import RelatedServices from '@/components/seo/RelatedServices'
 import { getPublicContent, getPublishedBlogs } from '@/lib/content'
 import { buildMetadata } from '@/lib/metadata'
-import { relatedServicePagesForBlog } from '@/lib/services'
 import {
   PHONE_DISPLAY,
   PHONE_TEL,
@@ -85,7 +85,6 @@ export default async function BlogPostPage({ params }: Props) {
   const site = getSiteUrl()
   const ytID = youTubeId(blog.youtube_url)
   const related = relatedBlogs(blogs, blog)
-  const relatedServices = relatedServicePagesForBlog(blog)
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', background: '#fff' }}>
@@ -127,7 +126,7 @@ export default async function BlogPostPage({ params }: Props) {
 
           {!ytID && blog.image_url && (
             <div style={{ width: '100%', borderRadius: '12px', overflow: 'hidden', marginBottom: '3rem', boxShadow: '0 20px 40px rgba(0,0,0,0.1)' }}>
-              <Image src={blog.image_url} alt={blog.title} width={1200} height={675} sizes="(max-width: 800px) 100vw, 800px" style={{ width: '100%', height: 'auto', display: 'block' }} />
+              <Image src={blog.image_url} alt={`${blogHeading(blog)} waterproofing article cover`} width={1200} height={675} sizes="(max-width: 800px) 100vw, 800px" style={{ width: '100%', height: 'auto', display: 'block' }} />
             </div>
           )}
 
@@ -155,6 +154,11 @@ export default async function BlogPostPage({ params }: Props) {
             </div>
           </section>
 
+          <RelatedServices
+            serviceCategory={blog.title}
+            tags={[blog.slug, blog.meta_desc ?? '', blog.content ?? '']}
+          />
+
           {related.length > 0 && (
             <nav className="related-posts" aria-label="Related blog posts">
               <h2>Related waterproofing guides</h2>
@@ -164,19 +168,6 @@ export default async function BlogPostPage({ params }: Props) {
                 ))}
               </ul>
             </nav>
-          )}
-
-          {relatedServices.length > 0 && (
-            <section className="related-posts related-service-links" aria-label="Related services">
-              <h2>Related Services</h2>
-              <ul>
-                {relatedServices.map((service) => (
-                  <li key={service.slug}>
-                    <Link href={`/services/${service.slug}`}>{service.anchorText}</Link>
-                  </li>
-                ))}
-              </ul>
-            </section>
           )}
         </article>
       </main>
