@@ -29,7 +29,7 @@ export default async function ProjectsPage() {
   return (
     <div className="service-page-wrap">
       <Navbar />
-      <main className="service-page">
+      <main className="service-page" id="main-content">
         <BreadcrumbSchema items={breadcrumbs} />
         <header className="service-header">
           <div className="section-lbl">Our Work</div>

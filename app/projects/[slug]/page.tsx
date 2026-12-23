@@ -86,7 +86,7 @@ export default async function ProjectDetailPage({ params }: Props) {
   return (
     <div className="service-page-wrap">
       <Navbar />
-      <main className="service-page">
+      <main className="service-page" id="main-content">
         <BreadcrumbSchema items={breadcrumbs} />
         <article className="service-article">
           <header className="service-header">

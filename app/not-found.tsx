@@ -17,7 +17,7 @@ export default async function NotFound() {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', background: '#fff' }}>
       <Navbar />
-      <main style={{ flex: 1, padding: '8rem 2rem', textAlign: 'center', minHeight: '60vh' }}>
+      <main id="main-content" style={{ flex: 1, padding: '8rem 2rem', textAlign: 'center', minHeight: '60vh' }}>
         <h1 style={{ fontSize: '2rem', color: 'var(--navy)', marginBottom: '1rem' }}>Page not found</h1>
         <p style={{ color: 'var(--steel-ink)', marginBottom: '1.5rem' }}>The page you requested does not exist or has moved.</p>
         <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>

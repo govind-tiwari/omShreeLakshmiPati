@@ -26,7 +26,7 @@ export default function PublicSite({ data = {}, faqs = [] }) {
     <>
       <Cursor />
       <Navbar />
-      <main>
+      <main id="main-content">
         <Hero slides={visibleSlides} company={company} />
         <About company={company} />
         <Products products={siteProducts} />

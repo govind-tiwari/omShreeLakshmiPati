@@ -796,3 +796,16 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .cursor-dot, .cursor-outline { display: none !important; }
   body, a, button, .clickable, input, select, textarea { cursor: auto !important; }
 }
+
+/* Phase 10: skip link, definition lead, answer-first Q&A, rates table */
+.skip-link { position: absolute; left: -9999px; top: 0; z-index: 1000; background: var(--amber); color: #111; padding: 0.6rem 1rem; font-weight: 700; }
+.skip-link:focus { left: 0; }
+.hero-definition { font-size: 0.95rem; color: var(--steel-l); max-width: 720px; margin: -1.25rem auto 2rem; line-height: 1.75; }
+.patna-qa { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.35rem; margin: 2rem 0 0.5rem; }
+.patna-qa article { background: var(--card); border: 1px solid var(--border); border-radius: var(--rl); padding: 1.4rem; }
+.patna-qa h3 { font-family: var(--fd); font-size: 1.05rem; font-weight: 700; color: var(--white); margin-bottom: 0.6rem; }
+.patna-qa p { font-size: 0.88rem; color: var(--steel-l); line-height: 1.75; }
+.patna-rates-table { margin-top: 1.25rem; }
+.patna-rates-table caption { text-align: left; font-size: 0.85rem; color: var(--steel-l); padding-bottom: 0.75rem; line-height: 1.6; }
+.patna-rates-table th[scope="row"] { text-align: left; }
+.patna-rates-table th[scope="row"] a { color: inherit; }

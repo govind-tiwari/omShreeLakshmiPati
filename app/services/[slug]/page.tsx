@@ -88,7 +88,7 @@ export default async function ServicePage({ params }: Props) {
   return (
     <div className="service-page-wrap">
       <Navbar />
-      <main className="service-page">
+      <main className="service-page" id="main-content">
         <BreadcrumbSchema items={breadcrumbs} />
         <ServiceSchema
           name={service.h1}

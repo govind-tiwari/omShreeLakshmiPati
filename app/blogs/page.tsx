@@ -50,7 +50,7 @@ export default async function BlogsPage() {
         dangerouslySetInnerHTML={{ __html: scriptJson(blogListJsonLd(site)) }}
       />
       <Navbar />
-      <main style={{ flex: 1, padding: '6rem 2rem 4rem', maxWidth: '1200px', width: '100%', margin: '0 auto', minHeight: '80vh' }}>
+      <main id="main-content" style={{ flex: 1, padding: '6rem 2rem 4rem', maxWidth: '1200px', width: '100%', margin: '0 auto', minHeight: '80vh' }}>
         <BreadcrumbSchema
           light
           items={[
