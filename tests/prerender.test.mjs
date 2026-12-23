@@ -115,11 +115,11 @@ test('relatedBlogs returns other published posts, rotating after the current one
 test('visible copy strips keyword lists without changing metadata helpers', () => {
   assert.equal(
     stripKeywordStuffing('Natural sentence. Contact: 7070996655 Website: https://waterproofingoslservices.comFocus Keywords: Roof Waterproofing Contractor Terrace Waterproofing Contractor'),
-    'Natural sentence. Contact: 7070996655 Website: https://waterproofingoslservices.com',
+    'Natural sentence. Contact: 7070996655 Website: https://www.waterproofingoslservices.com',
   )
   assert.equal(
     stripKeywordStuffing('Natural sentence. Website: https://waterproofingoslservices.comBasement Waterproofing Contractor Basement Leakage Repair'),
-    'Natural sentence. Website: https://waterproofingoslservices.com',
+    'Natural sentence. Website: https://www.waterproofingoslservices.com',
   )
   assert.equal(stripKeywordStuffing('SEO Keywords\nExpansion Joint Waterproofing in Patna\nExpansion Joint Leakage Repair'), '')
   const [slide] = visibleHeroSlides([{
@@ -127,7 +127,7 @@ test('visible copy strips keyword lists without changing metadata helpers', () =
     subtitle: 'Natural sentence. Website: https://waterproofingoslservices.comFocus Keywords: Roof Waterproofing Contractor',
   }])
   assert.equal(slide.title, 'Roof, Terrace & Chhat Waterproofing Contractor in Bihar, Jh & UP')
-  assert.equal(slide.subtitle, 'Natural sentence. Website: https://waterproofingoslservices.com')
+  assert.equal(slide.subtitle, 'Natural sentence. Website: https://www.waterproofingoslservices.com')
 })
 
 test('stripKeywordListTail removes trailing keyword-only lines but keeps normal copy', () => {

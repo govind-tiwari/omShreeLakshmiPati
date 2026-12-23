@@ -8,7 +8,7 @@ export const revalidate = 300
 
 const HOME_TITLE = 'Waterproofing Contractor in Patna, Bihar | OSL Waterproofing'
 const HOME_DESC =
-  'OSL Waterproofing, Patna, Bihar: roof and chhat waterproofing, wall seepage, bathroom, basement and water tank work. Sika and Fosroc chemicals.'
+  'Chhat leakage or deewar me seelan in Patna? OSL waterproofing contractor for roof, bathroom, basement & tanks. Call/WhatsApp 7070996655, open 24×7.'
 
 export const metadata: Metadata = buildMetadata({
   title: HOME_TITLE,
@@ -31,6 +31,16 @@ const HOME_FAQS: FAQItem[] = [
     question: 'Which areas do you serve for waterproofing work?',
     answer:
       'Our team is based in Patna, Bihar and handles projects across Bihar, Jharkhand and nearby parts of Uttar Pradesh. Share your location and we will confirm availability.',
+  },
+  {
+    question: 'Chhat se paani tapak raha hai — what should I do first?',
+    answer:
+      'Note where the water appears, check for blocked terrace drains and visible cracks, and avoid painting over the damp patch. Share photos on WhatsApp at 7070996655; we will help identify the likely leakage path and arrange an inspection in Patna.',
+  },
+  {
+    question: 'Deewar me seelan ka ilaaj kya hai?',
+    answer:
+      'Wall seepage treatment starts by tracing the moisture source — terrace, bathroom, pipe joint or external cracks — then repairing it and applying a suitable waterproof coating. Painting alone usually hides seepage only temporarily.',
   },
   {
     question: 'How do I get a waterproofing quote?',

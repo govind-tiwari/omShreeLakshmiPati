@@ -14,7 +14,7 @@ export const revalidate = 300
 export const metadata: Metadata = buildMetadata({
   title: 'Waterproofing Services in Patna & Bihar | OSL',
   description:
-    'Bathroom, terrace, basement, wall and water tank waterproofing in Patna, Bihar, Jharkhand and UP. Compare OSL services and call 7070996655.',
+    'Terrace, bathroom, basement, wall seepage & tank waterproofing in Patna and Bihar. Compare OSL services, process & materials. Call 7070996655 (24×7).',
   path: '/services',
 })
 
