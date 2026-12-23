@@ -74,20 +74,31 @@ export function businessJsonLd(site: string, content: PublicContent) {
     description: company.tagline || undefined,
     telephone: company.phone1 || '+91-7070996655',
     email: company.email || 'oslwaterproofingsolutionchemic@gmail.com',
+    // Owner confirmed calls/WhatsApp are answered 24×7, matching the
+    // Google Business Profile (Open 24 hours every day).
     openingHoursSpecification: {
       '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-      opens: '09:00',
-      closes: '19:00',
+      dayOfWeek: [
+        'Monday',
+        'Tuesday',
+        'Wednesday',
+        'Thursday',
+        'Friday',
+        'Saturday',
+        'Sunday',
+      ],
+      opens: '00:00',
+      closes: '23:59',
     },
     foundingDate: company.founded || undefined,
     address: {
       '@type': 'PostalAddress',
       streetAddress:
-        company.address || 'Khemnichak, East Lakshmi Nagar, Ramkrishan Nagar, Patna, Bihar',
+        company.address ||
+        'Khemnichak, East Lakshmi Nagar, Ramkrishan Nagar, Patna, Bihar 800027',
       addressLocality: 'Patna',
       addressRegion: 'Bihar',
-      // 800027 is already used for this business in the admin print views.
+      // PIN confirmed by the owner on 2026-12-23.
       postalCode: '800027',
       addressCountry: 'IN',
     },

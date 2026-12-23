@@ -9,8 +9,8 @@ export const SECONDARY_PHONE_DISPLAY = '+91-8521703311'
 export const SECONDARY_PHONE_TEL = 'tel:+918521703311'
 export const BUSINESS_EMAIL = 'oslwaterproofingsolutionchemic@gmail.com'
 export const BUSINESS_ADDRESS =
-  'Khemnichak, East Lakshmi Nagar, Ramkrishan Nagar, Patna, Bihar'
-export const BUSINESS_HOURS = 'Mon–Sat: 9 AM – 7 PM'
+  'Khemnichak, East Lakshmi Nagar, Ramkrishan Nagar, Patna, Bihar 800027'
+export const BUSINESS_HOURS = 'Open 24 hours (24×7)'
 
 export function getSiteUrl() {
   return (process.env.NEXT_PUBLIC_SITE_URL || process.env.SITE_URL || DEFAULT_SITE_URL).replace(/\/+$/, '')

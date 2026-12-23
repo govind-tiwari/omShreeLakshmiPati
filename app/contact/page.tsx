@@ -24,7 +24,7 @@ export const revalidate = 300
 export const metadata: Metadata = buildMetadata({
   title: 'Contact OSL Waterproofing in Patna | Call 7070996655',
   description:
-    'Contact OSL Waterproofing Solution & Chemicals in Patna, Bihar for waterproofing inspection and quotes. Call +91-7070996655, Mon–Sat 9 AM–7 PM.',
+    'Contact OSL Waterproofing Solution & Chemicals in Patna, Bihar for waterproofing inspection and quotes. Call +91-7070996655, open 24 hours.',
   path: '/contact',
 })
 

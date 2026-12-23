@@ -8,7 +8,7 @@ export const SEED = {
     phone1: '+91-7070996655',
     phone2: '+91-8521703311',
     email: 'omshreelakshmipati@gmail.com',
-    address: 'Khemnichak, East Lakshmi Nagar, Ramkrishan Nagar, Patna, Bihar',
+    address: 'Khemnichak, East Lakshmi Nagar, Ramkrishan Nagar, Patna, Bihar 800027',
     founded: '2014',
     projects: '500+',
     clients: '300+',
