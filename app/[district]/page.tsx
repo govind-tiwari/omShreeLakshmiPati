@@ -6,7 +6,8 @@ import { Footer } from '@/components/public/ContactFooter'
 import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema'
 import FAQSchema, { FAQSection } from '@/components/seo/FAQSchema'
 import { COST_RATES } from '@/lib/cost-rates'
-import { DISTRICT_PAGES, STATE_HUBS, districtBySlug, stateHubBySlug } from '@/lib/districts'
+import { DISTRICT_PAGES, STATE_HUBS, districtBySlug, districtDisplayName, stateHubBySlug } from '@/lib/districts'
+import StickyContactCta from '@/components/public/StickyContactCta'
 import { buildMetadata } from '@/lib/metadata'
 import { PHONE_DISPLAY, PHONE_TEL, getSiteUrl, whatsappHref } from '@/lib/site'
 
@@ -29,8 +30,8 @@ export async function generateMetadata({
   const d = districtBySlug(slug)
   if (d) {
     return buildMetadata({
-      title: `Waterproofing Contractor in ${d.city}, ${d.state} | OSL — Rates ₹35/sq ft se`,
-      description: `${d.city} me waterproofing contractor: terrace ₹35, bathroom ₹45, basement ₹60 per sq ft se shuru. Material+labour included, GST extra. Call/WhatsApp 7070996655, open 24×7.`,
+      title: `Waterproofing Contractor in ${districtDisplayName(d)}, ${d.state} | OSL — Rates ₹35/sq ft se`,
+      description: `${districtDisplayName(d)} me waterproofing contractor: terrace ₹35, bathroom ₹45, basement ₹60 per sq ft se shuru. Material+labour included, GST extra. Call/WhatsApp 7070996655, open 24×7.`,
       path: `/${d.slug}`,
     })
   }
@@ -117,6 +118,7 @@ export default async function DistrictOrStatePage({
             <h1>Waterproofing Services in {s.state} — All {s.districts.length} Districts</h1>
             <p className="service-lead">{s.intro}</p>
             <Cta context={`waterproofing enquiry in ${s.state}`} />
+            <p>Direct call: <a href={PHONE_TEL}>{PHONE_DISPLAY}</a> (open 24×7) — apna district aur kaam batayein, minimum job value pehle clear kar di jayegi.</p>
           </header>
           <section className="service-section">
             <h2>{s.state} District Directory</h2>
@@ -175,6 +177,7 @@ export default async function DistrictOrStatePage({
           <FAQSection items={faqs} />
         </main>
         <Footer />
+        <StickyContactCta context={`waterproofing enquiry in ${s.state}`} />
       </div>
     )
   }
@@ -188,19 +191,19 @@ export default async function DistrictOrStatePage({
         <BreadcrumbSchema items={[
           { name: 'Home', url: `${site}/` },
           ...(stateHub ? [{ name: `Waterproofing in ${page.state}`, url: `${site}/${stateHub.slug}` }] : []),
-          { name: `Waterproofing in ${page.city}`, url: `${site}/${page.slug}` },
+          { name: `Waterproofing in ${districtDisplayName(page)}`, url: `${site}/${page.slug}` },
         ]} />
         <FAQSchema items={page.faqs} />
         <header className="service-header">
           <div className="section-lbl">{page.district} District, {page.state}</div>
-          <h1>Waterproofing Contractor in {page.city}, {page.state}</h1>
+          <h1>Waterproofing Contractor in {districtDisplayName(page)}, {page.state}</h1>
           <p className="service-lead">
             {page.context} OSL Waterproofing Solution &amp; Chemicals (Patna based, since 2014){' '}
             {page.city} me terrace/chhat, bathroom, basement, wall seepage, water tank, expansion
             joint aur injection grouting ka kaam suitable project size par karta hai. Call/WhatsApp{' '}
             {PHONE_DISPLAY} — open 24×7.
           </p>
-          <Cta context={`waterproofing enquiry in ${page.city}`} />
+          <Cta context={`waterproofing enquiry in ${districtDisplayName(page)}, ${page.state}`} />
         </header>
         <section className="service-section">
           <h2>{page.city} me aam waterproofing samasyayein</h2>
@@ -236,6 +239,7 @@ export default async function DistrictOrStatePage({
         <FAQSection items={page.faqs} />
       </main>
       <Footer />
+      <StickyContactCta context={`waterproofing enquiry in ${districtDisplayName(page)}, ${page.state}`} />
     </div>
   )
 }

@@ -809,3 +809,15 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .patna-rates-table caption { text-align: left; font-size: 0.85rem; color: var(--steel-l); padding-bottom: 0.75rem; line-height: 1.6; }
 .patna-rates-table th[scope="row"] { text-align: left; }
 .patna-rates-table th[scope="row"] a { color: inherit; }
+
+/* Phase 12: sticky call/WhatsApp CTA on inner templates */
+.sticky-cta-spacer { height: 4.5rem; }
+.sticky-cta { position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; display: flex; gap: 0.6rem; padding: 0.6rem 0.8rem calc(0.6rem + env(safe-area-inset-bottom)); background: rgba(10,22,40,0.96); backdrop-filter: blur(10px); border-top: 1px solid var(--border); }
+.sticky-cta a { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 2.9rem; border-radius: var(--r); font-weight: 700; font-size: 0.92rem; text-decoration: none; }
+.sticky-cta-call { background: var(--amber); color: var(--bg); }
+.sticky-cta-wa { background: rgba(37,211,102,0.16); color: #25d166; border: 1px solid rgba(37,211,102,0.4); }
+@media (min-width: 901px) {
+  .sticky-cta { left: auto; right: 1.2rem; bottom: 1.2rem; border: 1px solid var(--border); border-radius: var(--rl); box-shadow: 0 10px 30px rgba(0,0,0,0.45); }
+  .sticky-cta a { flex: none; padding: 0 1.2rem; }
+  .sticky-cta-spacer { height: 0; }
+}
