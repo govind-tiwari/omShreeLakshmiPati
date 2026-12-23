@@ -7,8 +7,8 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 
 const LINKS = [
-  ['home', 'Home'], ['about', 'About'], ['products', 'Products'],
-  ['services', 'Services'], ['projects', 'Projects'], ['contact', 'Contact'],
+  ['/', 'Home'], ['/about', 'About'], ['/products', 'Products'],
+  ['/services', 'Services'], ['/projects', 'Projects'], ['/contact', 'Contact'],
 ]
 
 export default function Navbar() {
@@ -33,14 +33,8 @@ export default function Navbar() {
     return () => window.removeEventListener('keydown', onKey)
   }, [menuOpen])
   
-  const go = (id) => {
-    setMenuOpen(false)
-    if (!isHome) {
-      window.location.href = `/#${id}`
-    } else {
-      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
-    }
-  }
+  const isActive = (href) =>
+    href === '/' ? pathname === '/' : pathname === href || pathname?.startsWith(`${href}/`)
 
   return (
     <>
@@ -66,17 +60,15 @@ export default function Navbar() {
         </a>
         
         <ul className="navbar-links">
-          {LINKS.map(([id, label]) => (
-            <li key={id}>
-              <a href={isHome ? `#${id}` : `/#${id}`} onClick={(e) => {
-                if (isHome) { e.preventDefault(); go(id) }
-              }} className="clickable">{label}</a>
+          {LINKS.map(([href, label]) => (
+            <li key={href}>
+              <a href={href} aria-current={isActive(href) ? 'page' : undefined} className="clickable" style={{ fontWeight: isActive(href) ? 700 : 500, color: isActive(href) ? 'var(--amber)' : '' }}>{label}</a>
             </li>
           ))}
           <li><a href="/blogs" aria-current={isBlog ? 'page' : undefined} className="clickable" style={{ fontWeight: isBlog ? 700 : 500, color: isBlog ? 'var(--amber)' : '' }}>Blog</a></li>
         </ul>
 
-        <button type="button" className="navbar-cta clickable" onClick={() => go('contact')}>Get Quote</button>
+        <a href="/contact" className="navbar-cta clickable">Get Quote</a>
         
         <button type="button" className="mobile-menu-btn" aria-label="Open menu" aria-expanded={menuOpen} aria-controls="mobile-menu" onClick={() => setMenuOpen(true)}>
           <Menu size={28} />
@@ -106,16 +98,14 @@ export default function Navbar() {
               <X size={32} />
             </button>
             <ul className="mobile-menu-links">
-              {LINKS.map(([id, label], index) => (
+              {LINKS.map(([href, label], index) => (
                 <motion.li 
-                  key={id}
+                  key={href}
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.1 + index * 0.05 }}
                 >
-                  <a href={isHome ? `#${id}` : `/#${id}`} onClick={(e) => {
-                    if (isHome) { e.preventDefault(); go(id) }
-                  }}>{label}</a>
+                  <a href={href} onClick={() => setMenuOpen(false)}>{label}</a>
                 </motion.li>
               ))}
               <motion.li

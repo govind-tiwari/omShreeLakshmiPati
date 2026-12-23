@@ -72,14 +72,23 @@ export function businessJsonLd(site: string, content: PublicContent) {
     logo: { '@type': 'ImageObject', url: site + LOGO.path, width: LOGO.width, height: LOGO.height },
     image: site + LOGO.path,
     description: company.tagline || undefined,
-    telephone: company.phone1 || undefined,
-    email: company.email || undefined,
+    telephone: company.phone1 || '+91-7070996655',
+    email: company.email || 'oslwaterproofingsolutionchemic@gmail.com',
+    openingHoursSpecification: {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+      opens: '09:00',
+      closes: '19:00',
+    },
     foundingDate: company.founded || undefined,
     address: {
       '@type': 'PostalAddress',
-      streetAddress: company.address || undefined,
+      streetAddress:
+        company.address || 'Khemnichak, East Lakshmi Nagar, Ramkrishan Nagar, Patna, Bihar',
       addressLocality: 'Patna',
       addressRegion: 'Bihar',
+      // 800027 is already used for this business in the admin print views.
+      postalCode: '800027',
       addressCountry: 'IN',
     },
   }

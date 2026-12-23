@@ -12,7 +12,7 @@ import { PHONE_DISPLAY, PHONE_TEL, WHATSAPP_NUMBER, getSiteUrl } from '@/lib/sit
 export const revalidate = 300
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Waterproofing Chemicals in Patna | Sika, Fosroc & Construction Products',
+  title: 'Waterproofing Chemicals in Patna | OSL Waterproofing',
   description:
     'Waterproofing chemicals and construction materials supplied in Patna by OSL Waterproofing, including Sika, Fosroc, CICO and UltraTech products. Call 7070996655.',
   path: '/products',

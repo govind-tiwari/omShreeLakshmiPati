@@ -5,6 +5,12 @@ export const BRAND = 'OSL Waterproofing'
 export const PHONE_DISPLAY = '7070996655'
 export const PHONE_TEL = 'tel:+917070996655'
 export const WHATSAPP_NUMBER = '917070996655'
+export const SECONDARY_PHONE_DISPLAY = '+91-8521703311'
+export const SECONDARY_PHONE_TEL = 'tel:+918521703311'
+export const BUSINESS_EMAIL = 'oslwaterproofingsolutionchemic@gmail.com'
+export const BUSINESS_ADDRESS =
+  'Khemnichak, East Lakshmi Nagar, Ramkrishan Nagar, Patna, Bihar'
+export const BUSINESS_HOURS = 'Mon–Sat: 9 AM – 7 PM'
 
 export function getSiteUrl() {
   return (process.env.NEXT_PUBLIC_SITE_URL || process.env.SITE_URL || DEFAULT_SITE_URL).replace(/\/+$/, '')

@@ -58,7 +58,16 @@ function simplifyTitle(value = '') {
 }
 
 // Many stored titles already end with "| OSL…"; add the brand only when it is missing.
+// This CMS post's stored title duplicates the homepage title; give it its own
+// until the title is corrected in the CMS.
+const BLOG_TITLE_OVERRIDES = {
+  'waterproofing-service-contractor-company-in-patna-bihar':
+    'Waterproofing Services in Patna — Guide, Cost & Process | OSL',
+}
+
 export const blogTitle = (blog = {}) => {
+  const override = BLOG_TITLE_OVERRIDES[toSlug(blog.slug || '')]
+  if (override) return override
   const raw = cleanSeoText(blog.meta_title || '') || cleanSeoText(blog.title || '')
   const title = normalizeBrand(simplifyTitle(raw)).replace(/\s*\|\s*$/, '')
   if (!title) return BRAND

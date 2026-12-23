@@ -12,7 +12,7 @@ import { plainExcerpt, visibleServices } from '@/utils/seo'
 export const revalidate = 300
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Waterproofing Projects in Patna, Bihar & Jharkhand | OSL Waterproofing',
+  title: 'Waterproofing Projects in Patna | OSL Waterproofing',
   description:
     'Explore selected OSL Waterproofing projects in Patna, Bihar and Jharkhand. See the leakage problem, repair approach, materials used and site photos.',
   path: '/projects',
