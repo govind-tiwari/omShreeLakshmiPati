@@ -496,6 +496,26 @@ select.form-input-modal option { background: var(--card); }
 .service-guides a { display: inline-block; padding: 0.45rem 0.9rem; border: 1px solid var(--border); border-radius: var(--r); color: var(--amber-l); text-decoration: none; font-size: 0.85rem; }
 .service-guides a:hover { border-color: var(--amber); }
 
+/* Homepage Patna hub section */
+.patna-rates-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.35rem; }
+.patna-rate-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--rl); padding: 1.5rem 1.4rem; }
+.patna-rate-card h3 { font-family: var(--fd); font-size: 1.05rem; font-weight: 700; color: var(--white); margin-bottom: 0.5rem; }
+.patna-rate-card h3 a { color: inherit; text-decoration: none; }
+.patna-rate-card h3 a:hover { color: var(--amber-l); }
+.patna-rate-card p { font-size: 0.85rem; color: var(--steel-l); line-height: 1.7; }
+.patna-rate-price { font-family: var(--fd); font-size: 1.25rem; font-weight: 700; color: var(--amber-l) !important; margin-bottom: 0.5rem; }
+.patna-rate-price span { font-size: 0.8rem; font-weight: 600; color: var(--steel-l); }
+.patna-terms { max-width: 860px; margin: 1.5rem auto 0; text-align: center; font-size: 0.9rem; color: var(--steel-l); line-height: 1.75; }
+.patna-terms a { color: var(--amber-l); font-weight: 600; }
+.patna-why-grid { margin-top: 2.5rem; }
+.patna-areas-title { font-family: var(--fd); color: var(--white); font-size: 1.4rem; text-align: center; margin-top: 3rem; }
+.patna-areas-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1.35rem; margin-top: 1.5rem; }
+.patna-area-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--rl); padding: 1.25rem 1.4rem; }
+.patna-area-card h4 { font-family: var(--fd); color: var(--amber-l); font-size: 0.95rem; margin-bottom: 0.6rem; }
+.patna-area-card ul { list-style: none; }
+.patna-area-card li { font-size: 0.85rem; color: var(--steel-l); line-height: 1.9; }
+.patna-cta-row { justify-content: center; margin-top: 2rem; }
+
 /* Blog post body (HTML from postHtml in src/utils/seo.js) and related links, on white. */
 .post-content { font-size: 1.1rem; line-height: 1.8; color: #333; overflow-wrap: anywhere; }
 .post-content p, .post-content ul { margin-bottom: 1.5rem; }

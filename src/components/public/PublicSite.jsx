@@ -1,6 +1,7 @@
 import Navbar from './Navbar'
 import Hero from './Hero'
 import { About, Products, Services, Features, Projects, Testimonials } from './Sections'
+import PatnaHub from './PatnaHub'
 import { Contact, Footer } from './ContactFooter'
 import Cursor from './Cursor'
 import { FAQSection } from '../seo/FAQSchema'
@@ -30,6 +31,7 @@ export default function PublicSite({ data = {}, faqs = [] }) {
         <About company={company} />
         <Products products={siteProducts} />
         <Services services={visible} blogs={serviceGuides} />
+        <PatnaHub />
         <Features />
         <Projects projects={siteProjects} />
         <Testimonials testimonials={testimonials} />
