@@ -10,14 +10,14 @@ export const SEED = {
     email: 'omshreelakshmipati@gmail.com',
     address: 'Khemnichak, East Lakshmi Nagar, Ramkrishan Nagar, Patna, Bihar 800027',
     founded: '2014',
-    projects: '500+',
-    clients: '300+',
-    experience: '10+',
+    projects: 'Since 2014',
+    clients: 'Patna & nearby',
+    experience: '2014',
   },
 
   heroSlides: [
     { id: 1, title: 'Roof Waterproofing Contractors', subtitle: 'Premium protection for your rooftop' },
-    { id: 2, title: 'Toilet Waterproofing Contractors', subtitle: 'Moisture-free bathrooms guaranteed' },
+    { id: 2, title: 'Toilet Waterproofing Contractors', subtitle: 'Moisture-free bathroom waterproofing' },
     { id: 3, title: 'Kitchen Waterproofing Solutions', subtitle: 'Keep your kitchen safe & dry' },
     { id: 4, title: 'Bathroom Waterproofing Contractors', subtitle: 'Seal every drop, every crack' },
     { id: 5, title: 'Brick Bat Coba Waterproofing', subtitle: 'Traditional strength, modern technology' },

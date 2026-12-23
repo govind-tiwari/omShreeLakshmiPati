@@ -63,16 +63,16 @@ export default function Hero({ slides = [], company = {} }) {
 
         <div className="hero-stats">
           <div>
-            <div className="hero-stat-num">{company.projects || '500+'}</div>
-            <div className="hero-stat-lbl">Projects Done</div>
+            <div className="hero-stat-num">{'Since 2014'}</div>
+            <div className="hero-stat-lbl">Waterproofing</div>
           </div>
           <div>
-            <div className="hero-stat-num">{company.clients || '300+'}</div>
-            <div className="hero-stat-lbl">Happy Clients</div>
+            <div className="hero-stat-num">{'3 States'}</div>
+            <div className="hero-stat-lbl">Bihar · Jharkhand · UP</div>
           </div>
           <div>
-            <div className="hero-stat-num">{company.experience || '10+'}yrs</div>
-            <div className="hero-stat-lbl">Experience</div>
+            <div className="hero-stat-num">{'24×7'}</div>
+            <div className="hero-stat-lbl">Call / WhatsApp</div>
           </div>
         </div>
       </div>

@@ -222,6 +222,20 @@ export default async function ServicePage({ params }: Props) {
             </nav>
           ) : null}
 
+          <nav className="service-section" aria-label="Cost, guides and service areas">
+            <h2>Rates, guides &amp; service areas</h2>
+            <ul className="service-links">
+              <li><Link href="/waterproofing-cost-in-patna">Waterproofing cost in Patna — rate per sq ft</Link></li>
+              <li><Link href="/blog/chhat-se-paani-tapak-raha-hai-pehle-kya-karein">Chhat se paani tapak raha hai — pehle kya karein?</Link></li>
+              <li><Link href="/blog/deewar-me-seelan-ka-ilaaj-kaaran-aur-treatment">Deewar me seelan ka ilaaj</Link></li>
+              <li><Link href="/blog/bathroom-leakage-band-kaise-kare-bina-tiles-tode">Bathroom leakage bina tiles tode</Link></li>
+              <li><Link href="/waterproofing-services-in-bihar">Waterproofing services in Bihar — all districts</Link></li>
+              <li><Link href="/waterproofing-services-in-jharkhand">Waterproofing services in Jharkhand</Link></li>
+              <li><Link href="/waterproofing-services-in-uttar-pradesh">Waterproofing services in Uttar Pradesh</Link></li>
+              <li><Link href="/products">Waterproofing chemicals in Patna</Link></li>
+            </ul>
+          </nav>
+
           <nav className="service-section" aria-label="Other waterproofing services">
             <h2>Other waterproofing services</h2>
             <ul className="service-links">

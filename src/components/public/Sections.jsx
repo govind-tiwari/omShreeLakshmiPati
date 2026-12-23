@@ -54,8 +54,8 @@ export function About({ company = {} }) {
             {[
               'Smart & Unique Waterproofing',
               'Best Quality Standards',
-              '500+ Successful Projects',
-              '10+ Years Expertise',
+              'Waterproofing since 2014',
+              'Patna-based team',
             ].map(f => <div className="about-feature" key={f}>{f}</div>)}
           </motion.div>
           <motion.div variants={fadeUpVariant} className="vm-grid">
