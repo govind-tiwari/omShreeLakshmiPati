@@ -49,6 +49,7 @@ const locationBlogAliases: [string, string][] = [
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  compress: true,
   // Keep the old Vite public env names working while projects move to NEXT_PUBLIC_*.
   env: {
     NEXT_PUBLIC_SUPABASE_URL: supabaseUrl || '',
@@ -56,6 +57,8 @@ const nextConfig: NextConfig = {
     NEXT_PUBLIC_GA_ID: gaId || '',
   },
   images: {
+    formats: ['image/avif', 'image/webp'],
+    minimumCacheTTL: 86400,
     remotePatterns: [
       { protocol: 'https', hostname: '**.supabase.co', pathname: '/**' },
       { protocol: 'https', hostname: 'img.youtube.com', pathname: '/**' },
@@ -109,7 +112,18 @@ const nextConfig: NextConfig = {
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
           { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
           { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+          { key: 'Strict-Transport-Security', value: 'max-age=31536000; includeSubDomains' },
+          { key: 'X-DNS-Prefetch-Control', value: 'on' },
         ],
+      },
+      {
+        // Self-hosted fonts and icons rarely change; cache them long-term.
+        source: '/fonts/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+      },
+      {
+        source: '/:file(icon-192.png|icon-512.png|apple-touch-icon.png|favicon-48.png|logo-80.webp)',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=604800' }],
       },
     ]
   },
