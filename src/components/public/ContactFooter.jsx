@@ -146,7 +146,7 @@ export function Contact({ company = {}, services = [] }) {
             </>],
             ['✉️', 'Email',   company.email],
             ['📍', 'Address', company.address],
-            ['🕐', 'Hours',   'Mon–Sat: 9 AM – 7 PM'],
+            ['🕐', 'Hours',   BUSINESS_HOURS],
           ].map(([icon, label, value]) => (
             <div className="contact-item" key={label}>
               <div className="contact-icon">{icon}</div>
