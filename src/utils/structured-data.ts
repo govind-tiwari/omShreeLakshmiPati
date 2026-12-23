@@ -157,7 +157,7 @@ export function blogPostJsonLd(site: string, blog: Blog) {
         dateModified: blog.updated_at || undefined,
         mainEntityOfPage: site + path,
         image: image ? image.url : site + LOGO.path,
-        inLanguage: 'en-IN',
+        inLanguage: blog.faqs?.length ? 'hi-IN' : 'en-IN',
         author: { '@type': 'Organization', name: SITE_NAME, url: `${site}/` },
         publisher: {
           '@type': 'Organization',
@@ -171,6 +171,21 @@ export function blogPostJsonLd(site: string, blog: Blog) {
           },
         },
       },
+      // Static guides carry visible FAQs; mirror them exactly into FAQPage.
+      ...(blog.faqs?.length
+        ? [
+            {
+              '@type': 'FAQPage',
+              '@id': `${site}${path}#faq`,
+              inLanguage: 'hi-IN',
+              mainEntity: blog.faqs.map((faq) => ({
+                '@type': 'Question',
+                name: faq.question,
+                acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+              })),
+            },
+          ]
+        : []),
     ],
   }
 }

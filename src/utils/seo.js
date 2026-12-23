@@ -226,7 +226,12 @@ export function visibleHeroSlides(slides = []) {
 // Indian mobile numbers (optional +91), as owners type them in post text.
 // Same formats validPhone accepts: 7070996655, 70709 96655, +91-7070996655, +917070996655, 07070996655.
 const PHONE = /(?:\+91[\s-]?|\b0|\b)[6-9]\d{4}[\s-]?\d{5}\b/g
-const inline = (line) => esc(line).replace(PHONE, (m) => `<a href="tel:+91${m.replace(/\D/g, '').slice(-10)}">${m}</a>`)
+// Own-site URLs typed in post text become real internal links (path-only href).
+const OWN_URL = /https:\/\/(?:www\.)?waterproofingoslservices\.com(\/[a-z0-9\-/]*)?/gi
+const inline = (line) =>
+  esc(line)
+    .replace(OWN_URL, (m, path) => `<a href="${path || '/'}">${m}</a>`)
+    .replace(PHONE, (m) => `<a href="tel:+91${m.replace(/\D/g, '').slice(-10)}">${m}</a>`)
 const BULLET = /^[-•*]\s+/
 const NUMBERED = /^\d+[.)]\s/
 // A lone short line without sentence punctuation is a heading the author typed on its own line.

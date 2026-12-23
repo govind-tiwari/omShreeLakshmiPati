@@ -14,7 +14,8 @@ import type {
   SiteProject,
   Testimonial,
 } from './types'
-import { isPublishableBlog, stripKeywordStuffing } from '../utils/seo'
+import { isPublishableBlog, stripKeywordStuffing, toSlug } from '../utils/seo'
+import { STATIC_GUIDES } from './hinglish-guides'
 
 const EMPTY: PublicContent = {
   company: {},
@@ -135,6 +136,15 @@ export async function getProjectBySlug(slug: string): Promise<Project | undefine
 }
 
 // Only published posts with real content appear on the public site.
+// Static guides (src/lib/hinglish-guides.ts) merge with CMS posts; a CMS post
+// with the same slug wins so a guide can move into the admin editor cleanly.
+// This single merge point feeds /blogs, /blog/[slug], related guides and the
+// sitemap, so static guides are listed, routable and in sitemap.xml.
 export function getPublishedBlogs(content: PublicContent) {
-  return content.blogs.filter(isPublishableBlog)
+  const cms = content.blogs.filter(isPublishableBlog)
+  const cmsSlugs = new Set(cms.map((blog) => toSlug(blog.slug)))
+  const statik = STATIC_GUIDES.filter(
+    (guide) => isPublishableBlog(guide) && !cmsSlugs.has(toSlug(guide.slug)),
+  )
+  return [...statik, ...cms]
 }

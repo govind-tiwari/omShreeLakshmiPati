@@ -76,6 +76,11 @@ test('postHtml: heading directly above a list, and escaping', () => {
   assert.equal(postHtml('Our Services\n- Wall\n- Floor'), '<h2>Our Services</h2><ul><li>Wall</li><li>Floor</li></ul>')
   assert.equal(postHtml('<b>x</b> & "y".'), '<p>&lt;b&gt;x&lt;/b&gt; &amp; &quot;y&quot;.</p>')
   assert.equal(postHtml('Website: https://example.com/a'), '<p>Website: https://example.com/a</p>')
+  assert.equal(
+    postHtml('- Terrace service: https://www.waterproofingoslservices.com/services/terrace-waterproofing-bihar'),
+    '<ul><li>Terrace service: <a href="/services/terrace-waterproofing-bihar">https://www.waterproofingoslservices.com/services/terrace-waterproofing-bihar</a></li></ul>',
+    'own-site URLs become internal links',
+  )
   assert.equal(postHtml('Location: Patna, Bihar'), '<p>Location: Patna, Bihar</p>', 'label lines are not headings')
   // Review findings: Hindi first block kept; sentences ending in "।", an emoji or a spaced number are not headings.
   assert.equal(postHtml('पटना में छत वाटरप्रूफिंग\n\nदूसरा पैराग्राफ।', 'छत वाटरप्रूफिंग पटना | OSL'), '<h2>पटना में छत वाटरप्रूफिंग</h2>\n<p>दूसरा पैराग्राफ।</p>')

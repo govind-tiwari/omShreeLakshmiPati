@@ -81,6 +81,8 @@ export type Blog = {
   published?: boolean
   created_at?: string
   updated_at?: string
+  // Static guides only: visible FAQ text, mirrored into FAQPage schema.
+  faqs?: { question: string; answer: string }[]
 }
 
 export type PublicContent = {
