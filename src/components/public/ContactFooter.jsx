@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { validPhone } from '../../utils/helpers'
 import { track } from '../../utils/analytics'
+import { getAttribution, leadSource } from '../../utils/attribution'
 import { ENQUIRY_TYPES, validateInquiry } from '../../utils/inquiry'
 import { BUSINESS_ADDRESS, BUSINESS_EMAIL, BUSINESS_HOURS, PHONE_DISPLAY, PHONE_TEL, WHATSAPP_NUMBER } from '../../lib/site'
 import { serviceLinkFor } from '../../lib/services'
@@ -53,12 +54,12 @@ export function Contact({ company = {}, services = [] }) {
   const phoneOk = validPhone(form.phone)
   const primaryPhone = company.phone1 || PHONE_DISPLAY
   const primaryPhoneHref = company.phone1 ? tel(company.phone1) : PHONE_TEL
-  const waHref = `https://wa.me/${waNumber(primaryPhone)}`
+  const waHref = `https://wa.me/${waNumber(primaryPhone)}?text=${encodeURIComponent('Hello OSL Waterproofing, I have a waterproofing enquiry. Please share details.')}`
 
   const updateField = (field) => (event) => {
     if (!started) {
       setStarted(true)
-      track('form_start', { page_path: window.location.pathname })
+      track('form_start', { page_path: window.location.pathname, form_location: window.location.pathname === '/contact' ? 'contact' : 'home' })
     }
     const value = event.target.value
     setForm((current) => ({ ...current, [field]: value }))
@@ -71,6 +72,7 @@ export function Contact({ company = {}, services = [] }) {
     const check = validateInquiry(form)
     if (!check.ok) {
       setErrors(check.errors)
+      track('form_error', { page_path: window.location.pathname, error_type: 'validation', error_fields: Object.keys(check.errors).join(',') })
       return
     }
 
@@ -82,7 +84,7 @@ export function Contact({ company = {}, services = [] }) {
       const response = await fetch('/api/inquiry', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, attribution: getAttribution() }),
       })
       const data = await response.json().catch(() => ({}))
       if (!response.ok || !data.ok) {
@@ -90,14 +92,19 @@ export function Contact({ company = {}, services = [] }) {
         throw new Error(data.error || 'Failed to send message. Please try again or call us.')
       }
       setSent(true)
-      track('form_submit', { service: form.service || 'not selected' })
-      if (form.enquiryType === 'Site inspection') {
-        track('inspection_request', { service: form.service || 'not selected' })
+      // No personal data to GA4: service/type/source labels only.
+      const eventParams = {
+        page_path: window.location.pathname,
+        form_location: window.location.pathname === '/contact' ? 'contact' : 'home',
+        service: form.service || 'not selected',
+        enquiry_type: form.enquiryType,
+        lead_source: leadSource(getAttribution()),
       }
-      if (form.enquiryType === 'Quotation') {
-        track('quotation_request', { service: form.service || 'not selected' })
-      }
+      track('form_submit', eventParams)
+      if (form.enquiryType === 'Site inspection') track('inspection_request', eventParams)
+      if (form.enquiryType === 'Quotation') track('quotation_request', eventParams)
     } catch (err) {
+      track('form_error', { page_path: window.location.pathname, error_type: 'server' })
       setError(err instanceof Error ? err.message : 'Failed to send message. Please try again or call us.')
     } finally {
       setLoading(false)
@@ -144,7 +151,7 @@ export function Contact({ company = {}, services = [] }) {
               <a href={primaryPhoneHref} className="clickable" style={{ color: 'inherit' }}>{primaryPhone}</a>
               {company.phone2 && <><br /><a href={tel(company.phone2)} className="clickable" style={{ color: 'inherit' }}>{company.phone2}</a></>}
             </>],
-            ['✉️', 'Email',   company.email],
+            ['✉️', 'Email',   <a href={`mailto:${company.email || BUSINESS_EMAIL}`} className="clickable" style={{ color: 'inherit' }}>{company.email || BUSINESS_EMAIL}</a>],
             ['📍', 'Address', company.address],
             ['🕐', 'Hours',   BUSINESS_HOURS],
           ].map(([icon, label, value]) => (

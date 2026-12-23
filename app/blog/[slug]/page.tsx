@@ -13,6 +13,7 @@ import {
   PHONE_TEL,
   SITE_NAME,
   WHATSAPP_NUMBER,
+  whatsappHref,
   getSiteUrl,
 } from '@/lib/site'
 import {
@@ -145,7 +146,7 @@ export default async function BlogPostPage({ params }: Props) {
               </a>
               <a
                 className="btn btn-wa clickable"
-                href={`https://wa.me/${WHATSAPP_NUMBER}`}
+                href={whatsappHref('waterproofing enquiry (from your guide)')}
                 target="_blank"
                 rel="noreferrer"
               >

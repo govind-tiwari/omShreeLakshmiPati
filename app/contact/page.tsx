@@ -15,6 +15,7 @@ import {
   SECONDARY_PHONE_TEL,
   SITE_NAME,
   WHATSAPP_NUMBER,
+  whatsappHref,
   getSiteUrl,
 } from '@/lib/site'
 import { visibleServices } from '@/utils/seo'
@@ -72,7 +73,7 @@ export default async function ContactPage() {
             </a>
             <a
               className="btn btn-wa clickable"
-              href={`https://wa.me/${WHATSAPP_NUMBER}`}
+              href={whatsappHref('waterproofing enquiry')}
               target="_blank"
               rel="noreferrer"
             >

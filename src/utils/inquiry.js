@@ -1,4 +1,5 @@
 import { validPhone } from './helpers.js'
+import { attributionLines, leadSource, sanitizeAttribution } from './attribution.js'
 
 export const ENQUIRY_TYPES = ['Quotation', 'Site inspection', 'General enquiry']
 
@@ -6,8 +7,8 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 /**
  * @typedef {{ name?: string, phone?: string, email?: string, service?: string, location?: string, message?: string }} InquiryFieldErrors
- * @typedef {{ name?: string, phone?: string, email?: string, service?: string, location?: string, enquiryType?: string, message?: string, website?: string }} InquiryInput
- * @typedef {{ name: string, phone: string, email: string, service: string, message: string, enquiryType: string }} InquiryValue
+ * @typedef {{ name?: string, phone?: string, email?: string, service?: string, location?: string, enquiryType?: string, message?: string, website?: string, attribution?: Record<string, unknown> }} InquiryInput
+ * @typedef {{ name: string, phone: string, email: string, service: string, message: string, enquiryType: string, location: string, attribution: Record<string, unknown>, leadSource: string }} InquiryValue
  * @typedef {{ ok: true, errors: InquiryFieldErrors, value: InquiryValue } | { ok: false, errors: InquiryFieldErrors, value: null }} InquiryValidation
  */
 
@@ -52,8 +53,11 @@ export function validateInquiry(input = {}) {
     return { ok: false, errors, value: null }
   }
 
-  // Store enquiry type and location inside the existing message column. No schema change needed.
-  const lines = [`Enquiry: ${enquiryType}`, `Location: ${location}`]
+  // Store enquiry type, location and attribution inside the existing
+  // message column. Backward-compatible: no DB schema migration needed,
+  // and older payloads without attribution keep working unchanged.
+  const attribution = sanitizeAttribution(input?.attribution || {})
+  const lines = [`Enquiry: ${enquiryType}`, `Location: ${location}`, ...attributionLines(attribution)]
   if (message) lines.push('', message)
 
   return {
@@ -66,6 +70,9 @@ export function validateInquiry(input = {}) {
       service,
       message: lines.join('\n'),
       enquiryType,
+      location,
+      attribution,
+      leadSource: leadSource(attribution),
     },
   }
 }

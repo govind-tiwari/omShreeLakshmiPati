@@ -7,7 +7,7 @@ import { Footer } from '@/components/public/ContactFooter'
 import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema'
 import { getPublicContent } from '@/lib/content'
 import { buildMetadata } from '@/lib/metadata'
-import { PHONE_DISPLAY, PHONE_TEL, WHATSAPP_NUMBER, getSiteUrl } from '@/lib/site'
+import { PHONE_DISPLAY, PHONE_TEL, WHATSAPP_NUMBER, getSiteUrl, whatsappHref } from '@/lib/site'
 
 export const revalidate = 300
 
@@ -75,7 +75,7 @@ export default async function ProductsPage() {
             </a>
             <a
               className="btn btn-wa clickable"
-              href={`https://wa.me/${WHATSAPP_NUMBER}`}
+              href={whatsappHref('waterproofing chemical enquiry')}
               target="_blank"
               rel="noreferrer"
             >
@@ -165,7 +165,7 @@ export default async function ProductsPage() {
             </a>
             <a
               className="btn btn-wa clickable"
-              href={`https://wa.me/${WHATSAPP_NUMBER}`}
+              href={whatsappHref('waterproofing chemical enquiry')}
               target="_blank"
               rel="noreferrer"
             >
