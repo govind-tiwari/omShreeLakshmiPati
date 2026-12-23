@@ -320,9 +320,9 @@ export const SERVICE_PAGES: ServiceLanding[] = [
     breadcrumbName: 'Wall Seepage Treatment',
     serviceType: 'Wall seepage and damp wall treatment',
     location: 'Patna, Bihar & Jharkhand',
-    metaTitle: 'Wall Seepage Treatment in Patna, Bihar & Jharkhand | OSL Waterproofing',
+    metaTitle: 'Wall Seepage Treatment in Patna | OSL Waterproofing',
     metaDescription:
-      'Wall seepage and damp wall treatment in Patna, Bihar and Jharkhand. We trace the water source, repair cracks and apply suitable waterproof coatings. Call 7070996655.',
+      'Wall seepage treatment in Patna, Bihar and Jharkhand. We trace the source, repair cracks and apply waterproof coatings. Call 7070996655.',
     h1: 'Wall Seepage Treatment in Patna, Bihar & Jharkhand',
     anchorText: 'Need wall seepage treatment in Patna, Bihar or Jharkhand? Contact our experts',
     summary:
@@ -376,9 +376,9 @@ export const SERVICE_PAGES: ServiceLanding[] = [
     breadcrumbName: 'Water Tank Waterproofing',
     serviceType: 'Water tank waterproofing and leakage repair',
     location: 'Patna, Bihar & Jharkhand',
-    metaTitle: 'Water Tank Waterproofing in Patna, Bihar & Jharkhand | OSL Waterproofing',
+    metaTitle: 'Water Tank Waterproofing in Patna | OSL Waterproofing',
     metaDescription:
-      'Water tank waterproofing and leakage repair for overhead and underground tanks in Patna, Bihar and Jharkhand. Surface preparation, joint sealing and suitable coatings. Call 7070996655.',
+      'Water tank waterproofing and leakage repair for overhead and underground tanks in Patna and Bihar. Joint sealing and suitable coatings. Call 7070996655.',
     h1: 'Water Tank Waterproofing in Patna, Bihar & Jharkhand',
     anchorText: 'Need water tank waterproofing in Patna, Bihar or Jharkhand? Contact our experts',
     summary:
@@ -432,7 +432,7 @@ export const SERVICE_PAGES: ServiceLanding[] = [
     breadcrumbName: 'Injection Grouting',
     serviceType: 'Injection grouting and crack repair',
     location: 'Patna, Bihar & Jharkhand',
-    metaTitle: 'Injection Grouting for Leakage Repair in Patna, Bihar & Jharkhand | OSL Waterproofing',
+    metaTitle: 'PU Injection Grouting in Patna | OSL Waterproofing',
     metaDescription:
       'Injection grouting for active leaks, cracks and joints in basements, walls, roofs and water tanks across Patna, Bihar and Jharkhand. Call 7070996655.',
     h1: 'Injection Grouting for Leakage Repair in Patna, Bihar & Jharkhand',
@@ -490,7 +490,7 @@ export const SERVICE_PAGES: ServiceLanding[] = [
     location: 'Bihar',
     metaTitle: 'Waterproofing Contractor in Bihar | OSL Waterproofing',
     metaDescription:
-      'Waterproofing contractor in Bihar for roofs, terraces, bathrooms, basements, walls and water tanks. Site inspection, clear scope and Sika/Fosroc systems. Call 7070996655.',
+      'Waterproofing contractor in Bihar for roofs, bathrooms, basements and water tanks. Site inspection and clear scope. Call 7070996655.',
     h1: 'Waterproofing Contractor in Bihar',
     anchorText: 'Need a waterproofing contractor in Bihar? Contact our experts',
     summary:

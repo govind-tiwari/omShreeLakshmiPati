@@ -38,7 +38,7 @@ export function buildMetadata({
     metadataBase: new URL(site),
     title: { absolute: title },
     description,
-    ...(path ? { alternates: { canonical: path } } : {}),
+    ...(path ? { alternates: { canonical: absoluteUrl(site, path) } } : {}),
     openGraph: {
       title,
       description,

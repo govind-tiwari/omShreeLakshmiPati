@@ -25,6 +25,16 @@ test('blogTitle does not repeat the brand when meta_title is set', () => {
   assert.equal(blogTitle({ title: 'Roof Waterproofing | OSL Waterproofing' }), 'Roof Waterproofing | OSL Waterproofing')
 })
 
+test('blogTitle overrides the CMS title that duplicates the homepage title', () => {
+  assert.equal(
+    blogTitle({
+      slug: 'waterproofing-service-contractor-company-in-patna-bihar',
+      title: 'Waterproofing Contractor in Patna, Bihar | OSL Waterproofing',
+    }),
+    'Waterproofing Services in Patna — Guide, Cost & Process | OSL',
+  )
+})
+
 test('blogDescription caps long meta descriptions', () => {
   assert.equal(blogDescription({ meta_desc: 'Short description.' }), 'Short description.')
   const long = blogDescription({ meta_desc: 'Waterproofing '.repeat(30) })

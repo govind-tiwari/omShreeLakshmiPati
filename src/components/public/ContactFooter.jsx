@@ -1,12 +1,12 @@
 'use client'
 
 import { useState } from 'react'
-import { usePathname } from 'next/navigation'
 import { motion } from 'framer-motion'
 import { validPhone } from '../../utils/helpers'
 import { track } from '../../utils/analytics'
 import { ENQUIRY_TYPES, validateInquiry } from '../../utils/inquiry'
-import { PHONE_DISPLAY, PHONE_TEL, WHATSAPP_NUMBER } from '../../lib/site'
+import { BUSINESS_ADDRESS, BUSINESS_EMAIL, BUSINESS_HOURS, PHONE_DISPLAY, PHONE_TEL, WHATSAPP_NUMBER } from '../../lib/site'
+import { serviceLinkFor } from '../../lib/services'
 import { visibleServices } from '../../utils/seo'
 
 const tel = (phone) => `tel:${String(phone).replace(/[^\d+]/g, '')}`
@@ -31,6 +31,7 @@ const staggerContainer = {
   }
 }
 
+/** @param {{ company?: import('../../lib/types').Company, services?: import('../../lib/types').Service[] }} props */
 export function Contact({ company = {}, services = [] }) {
   const visible = visibleServices(services)
   const [sent, setSent] = useState(false)
@@ -330,12 +331,8 @@ export function Contact({ company = {}, services = [] }) {
 /** @param {{ company?: import('../../lib/types').Company, services?: import('../../lib/types').Service[] }} props */
 export function Footer({ company = {}, services = [] }) {
   const visible = visibleServices(services)
-  const pathname = usePathname()
-  const onHome = pathname === '/'
-  const go = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
   const primaryPhone = company.phone1 || PHONE_DISPLAY
   const primaryPhoneHref = company.phone1 ? tel(company.phone1) : PHONE_TEL
-  const serviceHref = onHome ? '#services' : '/#services'
   return (
     <footer className="footer">
       <motion.div 
@@ -356,15 +353,21 @@ export function Footer({ company = {}, services = [] }) {
           <ul>
             {[...visible].sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0)).slice(0, 6).map(s => (
               <li key={s.id}>
-                <a
-                  href={serviceHref}
-                  className="clickable"
-                  onClick={onHome ? (e) => { e.preventDefault(); go('services') } : undefined}
-                >
-                  {s.name}
-                </a>
+                <a href={serviceLinkFor(s)} className="clickable">{s.name}</a>
               </li>
             ))}
+            <li><a href="/services" className="clickable">All waterproofing services</a></li>
+          </ul>
+        </motion.div>
+        <motion.div variants={fadeUpVariant} className="footer-col">
+          <h2>Explore</h2>
+          <ul>
+            <li><a href="/about" className="clickable">About OSL Waterproofing</a></li>
+            <li><a href="/services" className="clickable">Waterproofing services</a></li>
+            <li><a href="/products" className="clickable">Waterproofing products</a></li>
+            <li><a href="/projects" className="clickable">Our projects</a></li>
+            <li><a href="/blogs" className="clickable">Waterproofing guides</a></li>
+            <li><a href="/contact" className="clickable">Contact us</a></li>
           </ul>
         </motion.div>
         <motion.div variants={fadeUpVariant} className="footer-col">
@@ -372,16 +375,14 @@ export function Footer({ company = {}, services = [] }) {
           <ul>
             <li><a href={primaryPhoneHref} className="clickable">{primaryPhone}</a></li>
             {company.phone2 ? <li><a href={tel(company.phone2)} className="clickable">{company.phone2}</a></li> : null}
-            {company.email ? <li><a href={`mailto:${company.email}`} className="clickable">{company.email}</a></li> : null}
-            {company.address ? <li style={{ color: 'var(--steel)', fontSize: '.82rem', lineHeight: 1.6 }}>{company.address}</li> : null}
+            <li><a href={`mailto:${company.email || BUSINESS_EMAIL}`} className="clickable">{company.email || BUSINESS_EMAIL}</a></li>
+            <li style={{ color: 'var(--steel)', fontSize: '.82rem', lineHeight: 1.6 }}>{company.address || BUSINESS_ADDRESS}</li>
+            <li style={{ color: 'var(--steel)', fontSize: '.82rem', lineHeight: 1.6 }}>{BUSINESS_HOURS}</li>
           </ul>
         </motion.div>
       </motion.div>
       <div className="footer-bottom">
         <p>© {new Date().getFullYear()} OSL Waterproofing Solution & Chemicals. All rights reserved.</p>
-        <a className="btn btn-ghost btn-xs clickable" style={{ color: 'var(--steel)' }} href="/admin">
-          Admin Login
-        </a>
       </div>
     </footer>
   )

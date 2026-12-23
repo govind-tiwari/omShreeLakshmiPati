@@ -160,7 +160,7 @@ export function Services({ services = [], blogs = [] }) {
                 className="service-card-link clickable"
                 aria-label={href === '/services' ? `View all waterproofing services for ${s.name}` : `Learn more about ${s.name}`}
               >
-                {href === '/services' ? 'View all services →' : 'Learn More →'}
+                {href === '/services' ? 'View all waterproofing services →' : `${s.name} in detail →`}
               </Link>
             </motion.div>
           )
@@ -173,7 +173,8 @@ export function Services({ services = [], blogs = [] }) {
         <nav className="service-guides" aria-label="Service guides">
           <h3>Read more about each service</h3>
           <ul>
-            {guides.map(b => <li key={b.id}><a href={blogPath(b.slug)}>{blogHeading(b)}</a></li>)}
+            {guides.slice(0, 6).map(b => <li key={b.id}><a href={blogPath(b.slug)}>{blogHeading(b)}</a></li>)}
+            <li><a href="/blogs">All waterproofing guides and service areas →</a></li>
           </ul>
         </nav>
       )}

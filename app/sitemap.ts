@@ -97,6 +97,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ...(companyUpdated ? { lastModified: companyUpdated } : {}),
     },
     {
+      url: `${site}/about`,
+      ...(companyUpdated ? { lastModified: companyUpdated } : {}),
+    },
+    {
+      url: `${site}/contact`,
+      ...(companyUpdated ? { lastModified: companyUpdated } : {}),
+    },
+    {
       url: `${site}/blogs`,
       ...(latestPost ? { lastModified: latestPost } : {}),
     },
