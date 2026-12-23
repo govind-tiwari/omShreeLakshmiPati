@@ -15,6 +15,7 @@ import {
   relatedBlogsForService,
   type ServiceLanding,
 } from '@/lib/services'
+import { COST_RATES } from '@/lib/cost-rates'
 import { PHONE_DISPLAY, PHONE_TEL, SITE_NAME, WHATSAPP_NUMBER, getSiteUrl } from '@/lib/site'
 import type { Testimonial } from '@/lib/types'
 import { blogHeading, blogPath, visibleServices } from '@/utils/seo'
@@ -74,6 +75,7 @@ export default async function ServicePage({ params }: Props) {
   const relatedGuides = relatedBlogsForService(service, getPublishedBlogs(content))
   const otherServices = SERVICE_PAGES.filter((item) => item.slug !== service.slug)
   const faqs = SERVICE_FAQS[service.slug] ?? []
+  const rate = COST_RATES.find((r) => r.serviceHref === `/services/${service.slug}`)
   const breadcrumbs = [
     { name: 'Home', url: `${site}/` },
     { name: 'Services', url: `${site}/services` },
@@ -124,6 +126,14 @@ export default async function ServicePage({ params }: Props) {
               <p key={paragraph}>{paragraph}</p>
             ))}
           </section>
+
+          {rate ? (
+            <section className="service-section" aria-labelledby="service-rate-heading">
+              <h2 id="service-rate-heading">{service.name} cost — starting rate</h2>
+              <p><strong>{rate.unitLabel}</strong> ({rate.hindi}). {rate.note}</p>
+              <p>Starting rate only; material and labour generally included, GST extra. Final quote after free site inspection in Patna &amp; nearby, valid 15 days. <Link href="/waterproofing-cost-in-patna">See full rate list and estimator</Link> or call/WhatsApp {PHONE_DISPLAY} (open 24×7).</p>
+            </section>
+          ) : null}
 
           <section className="service-section" aria-labelledby="service-causes-heading">
             <h2 id="service-causes-heading">Common causes we find on site</h2>
