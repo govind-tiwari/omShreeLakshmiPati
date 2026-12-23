@@ -5,6 +5,7 @@ import { Package } from 'lucide-react'
 import Navbar from '@/components/public/Navbar'
 import { Footer } from '@/components/public/ContactFooter'
 import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema'
+import FAQSchema from '@/components/seo/FAQSchema'
 import { getPublicContent } from '@/lib/content'
 import { buildMetadata } from '@/lib/metadata'
 import { PHONE_DISPLAY, PHONE_TEL, WHATSAPP_NUMBER, getSiteUrl, whatsappHref } from '@/lib/site'
@@ -12,9 +13,9 @@ import { PHONE_DISPLAY, PHONE_TEL, WHATSAPP_NUMBER, getSiteUrl, whatsappHref } f
 export const revalidate = 300
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Waterproofing Chemicals in Patna | OSL Waterproofing',
+  title: 'Waterproofing Chemicals in Patna, Bihar | OSL',
   description:
-    'Waterproofing chemicals and construction materials supplied in Patna by OSL Waterproofing, including Sika, Fosroc, CICO and UltraTech products. Call 7070996655.',
+    'Waterproofing chemicals in Patna & Bihar: cementitious, acrylic, PU, epoxy, injection grouting, membranes and admixtures. Enquiry: call/WhatsApp 7070996655, open 24x7.',
   path: '/products',
 })
 
@@ -41,6 +42,16 @@ const PRODUCT_FAQS = [
   },
 ]
 
+const CHEMICAL_CATEGORIES = [
+  { name: 'Cementitious waterproofing', use: 'Two-component cement-polymer coatings for bathrooms, water tanks, basements and wet areas where a rigid-to-semi-flexible barrier is needed.' },
+  { name: 'Acrylic waterproofing', use: 'Acrylic polymer coatings and latex modifiers for terraces, roofs and external walls; used with fibre mesh at cracks and corners.' },
+  { name: 'PU (polyurethane) waterproofing', use: 'Polyurethane coatings and sealants for terraces, expansion joints and areas with movement, where elasticity matters.' },
+  { name: 'Epoxy systems', use: 'Epoxy grouts, bonding agents and coatings for structural repair, tile fixing in wet areas and chemical-resistant floors.' },
+  { name: 'Injection grouting materials', use: 'PU and cementitious grouts injected into cracks, honeycombs and construction joints to stop active leakage in basements and slabs.' },
+  { name: 'Membranes & reinforcement', use: 'Waterproofing membranes, fibreglass mesh and joint tapes used under tiles, on terraces and at wall-floor junctions.' },
+  { name: 'Admixtures & bonding agents', use: 'SBR latex, bonding agents, plasticisers and integral waterproofing admixtures for mortar, plaster and concrete.' },
+]
+
 export default async function ProductsPage() {
   const content = await getPublicContent()
   const site = getSiteUrl()
@@ -60,6 +71,7 @@ export default async function ProductsPage() {
       <Navbar />
       <main className="service-page">
         <BreadcrumbSchema items={breadcrumbs} />
+        <FAQSchema items={PRODUCT_FAQS} />
         <header className="service-header">
           <div className="section-lbl">Our Products</div>
           <h1>Waterproofing Chemicals &amp; Construction Materials in Patna</h1>
@@ -95,6 +107,30 @@ export default async function ProductsPage() {
             Stock and pack sizes can change. Call or WhatsApp before you visit so we can confirm
             availability for your requirement.
             {brands.length > 0 ? ` Brands in our current list include ${brands.join(', ')}.` : ''}
+          </p>
+        </section>
+
+        <section className="service-section" aria-labelledby="chemical-categories-heading">
+          <h2 id="chemical-categories-heading">Waterproofing chemical categories we supply in Patna &amp; Bihar</h2>
+          <p>
+            We supply and apply waterproofing chemicals across Patna and Bihar, and take up
+            suitable projects in Jharkhand and Uttar Pradesh. Product selection depends on the
+            surface, water load and leak source — share your requirement on call or WhatsApp
+            (7070996655, open 24×7) and we will confirm availability. Prices are shared on
+            enquiry as pack sizes and stock change; we do not publish unverified rates.
+          </p>
+          <ul className="service-materials">
+            {CHEMICAL_CATEGORIES.map((cat) => (
+              <li key={cat.name}>
+                <strong>{cat.name}</strong> — {cat.use}
+              </li>
+            ))}
+          </ul>
+          <p>
+            Planning the full job? See our{' '}
+            <Link href="/waterproofing-cost-in-patna">waterproofing cost in Patna</Link> rate list,
+            or read the <Link href="/blog/chhat-se-paani-tapak-raha-hai-pehle-kya-karein">chhat leakage guide</Link>{' '}
+            before buying material.
           </p>
         </section>
 

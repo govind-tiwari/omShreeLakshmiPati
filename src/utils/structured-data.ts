@@ -90,7 +90,16 @@ export function businessJsonLd(site: string, content: PublicContent) {
       opens: '00:00',
       closes: '23:59',
     },
-    foundingDate: company.founded || undefined,
+    foundingDate: '2014',
+    priceRange: '₹30-₹100 starting rates',
+    // Approximate Khemnichak locality coordinates (public geocoding of the
+    // address area); hasMap uses a name+address query so it resolves to the
+    // verified Google Business Profile rather than a guessed pin.
+    geo: { '@type': 'GeoCoordinates', latitude: 25.578, longitude: 85.162 },
+    hasMap:
+      'https://www.google.com/maps/search/?api=1&query=' +
+      encodeURIComponent('OSL Waterproofing Solution & Chemicals Khemnichak Patna 800027'),
+    sameAs: ['https://www.indiamart.com/om-shree-lakshmipati-enterprises/'],
     address: {
       '@type': 'PostalAddress',
       streetAddress:

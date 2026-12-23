@@ -155,6 +155,17 @@ export default async function BlogPostPage({ params }: Props) {
             </div>
           </section>
 
+          <nav className="related-posts" aria-label="Waterproofing services by state">
+            <h2>Waterproofing contractor by state &amp; district</h2>
+            <ul>
+              <li><Link href="/waterproofing-services-in-bihar">Waterproofing services in Bihar — all 38 districts</Link></li>
+              <li><Link href="/waterproofing-services-in-jharkhand">Waterproofing services in Jharkhand — all 24 districts</Link></li>
+              <li><Link href="/waterproofing-services-in-uttar-pradesh">Waterproofing services in Uttar Pradesh — all 75 districts</Link></li>
+              <li><Link href="/waterproofing-cost-in-patna">Waterproofing cost in Patna — rate per sq ft</Link></li>
+              <li><Link href="/products">Waterproofing chemicals in Patna</Link></li>
+            </ul>
+          </nav>
+
           <RelatedServices
             serviceCategory={blog.title}
             tags={[blog.slug, blog.meta_desc ?? '', blog.content ?? '']}
