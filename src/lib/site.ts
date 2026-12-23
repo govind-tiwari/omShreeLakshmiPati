@@ -12,6 +12,15 @@ export const BUSINESS_ADDRESS =
   'Khemnichak, East Lakshmi Nagar, Ramkrishan Nagar, Patna, Bihar 800027'
 export const BUSINESS_HOURS = 'Open 24 hours (24×7)'
 
+/**
+ * WhatsApp deep link with prefilled context, so the owner sees which page
+ * or service the chat came from instead of a context-free "Hi".
+ */
+export function whatsappHref(context = 'waterproofing enquiry') {
+  const text = `Hello OSL Waterproofing, I have a ${context}. Please share details.`
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`
+}
+
 export function getSiteUrl() {
   return (process.env.NEXT_PUBLIC_SITE_URL || process.env.SITE_URL || DEFAULT_SITE_URL).replace(/\/+$/, '')
 }

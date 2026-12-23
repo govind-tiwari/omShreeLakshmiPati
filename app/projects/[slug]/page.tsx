@@ -7,7 +7,7 @@ import { Footer } from '@/components/public/ContactFooter'
 import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema'
 import { getProjectBySlug, getPublicContent, getPublicProjects } from '@/lib/content'
 import { buildMetadata } from '@/lib/metadata'
-import { PHONE_DISPLAY, PHONE_TEL, WHATSAPP_NUMBER, getSiteUrl } from '@/lib/site'
+import { PHONE_DISPLAY, PHONE_TEL, WHATSAPP_NUMBER, getSiteUrl, whatsappHref } from '@/lib/site'
 import { plainExcerpt, visibleServices } from '@/utils/seo'
 
 export const revalidate = 300
@@ -103,7 +103,7 @@ export default async function ProjectDetailPage({ params }: Props) {
               </a>
               <a
                 className="btn btn-wa clickable"
-                href={`https://wa.me/${WHATSAPP_NUMBER}`}
+                href={whatsappHref('waterproofing enquiry (from your projects)')}
                 target="_blank"
                 rel="noreferrer"
               >

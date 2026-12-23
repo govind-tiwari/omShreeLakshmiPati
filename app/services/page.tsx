@@ -6,7 +6,7 @@ import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema'
 import { getPublicContent } from '@/lib/content'
 import { buildMetadata } from '@/lib/metadata'
 import { SERVICE_PAGES } from '@/lib/services'
-import { PHONE_DISPLAY, PHONE_TEL, WHATSAPP_NUMBER, getSiteUrl } from '@/lib/site'
+import { PHONE_DISPLAY, PHONE_TEL, WHATSAPP_NUMBER, getSiteUrl, whatsappHref } from '@/lib/site'
 import { visibleServices } from '@/utils/seo'
 
 export const revalidate = 300
@@ -73,7 +73,7 @@ export default async function ServicesPage() {
             <a className="btn btn-primary clickable" href={PHONE_TEL}>Call Now: {PHONE_DISPLAY}</a>
             <a
               className="btn btn-wa clickable"
-              href={`https://wa.me/${WHATSAPP_NUMBER}`}
+              href={whatsappHref('waterproofing service enquiry')}
               target="_blank"
               rel="noreferrer"
             >

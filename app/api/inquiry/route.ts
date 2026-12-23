@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { getPublicWriteSupabase, hasServerSupabaseEnv } from '@/lib/supabase/server'
 import { hasHoneypot, validateInquiry } from '@/utils/inquiry'
+import { notifyOwnerOfInquiry } from '@/lib/inquiry-notify'
 
 // Public form endpoint. Validation runs on the server too; the browser check is only a convenience.
 export async function POST(request: Request) {
@@ -60,6 +61,20 @@ export async function POST(request: Request) {
       { status: 500 },
     )
   }
+
+  // Owner notification (WhatsApp webhook / optional email). Env-gated and
+  // fail-safe: never blocks or fails the customer's enquiry.
+  await notifyOwnerOfInquiry({
+    name: result.value.name,
+    phone: result.value.phone,
+    email: result.value.email,
+    service: result.value.service,
+    location: result.value.location,
+    enquiryType: result.value.enquiryType,
+    message: result.value.message,
+    leadSource: result.value.leadSource,
+    attribution: result.value.attribution,
+  })
 
   return NextResponse.json({ ok: true })
 }
