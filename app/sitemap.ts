@@ -97,6 +97,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ...(companyUpdated ? { lastModified: companyUpdated } : {}),
     },
     {
+      url: `${site}/waterproofing-cost-in-patna`,
+      ...(companyUpdated ? { lastModified: companyUpdated } : {}),
+    },
+    {
       url: `${site}/about`,
       ...(companyUpdated ? { lastModified: companyUpdated } : {}),
     },
