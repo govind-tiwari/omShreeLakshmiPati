@@ -1941,5 +1941,12 @@ export const STATE_HUBS: StateHub[] = [
   },
 ]
 
+/** Same-name cities (e.g. Akbarpur in Ambedkar Nagar and Kanpur Dehat) need
+ * the district qualifier in title/meta/H1 so pages are not duplicates. */
+export const districtDisplayName = (d: DistrictPage) =>
+  DISTRICT_PAGES.filter((x) => x.city === d.city && x.state === d.state).length > 1
+    ? `${d.city} (${d.district})`
+    : d.city
+
 export const districtBySlug = (slug: string) => DISTRICT_PAGES.find((d) => d.slug === slug)
 export const stateHubBySlug = (slug: string) => STATE_HUBS.find((s) => s.slug === slug)

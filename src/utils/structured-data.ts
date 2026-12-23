@@ -23,6 +23,8 @@ export interface ServiceSchemaInput {
   areaServed: string[]
   providerName?: string
   providerTelephone?: string
+  /** Owner-confirmed starting rate; omitted where no rate is published. */
+  startingRate?: { price: number; unit: string }
 }
 
 export function generateServiceSchema({
@@ -34,6 +36,7 @@ export function generateServiceSchema({
   areaServed,
   providerName,
   providerTelephone,
+  startingRate,
 }: ServiceSchemaInput) {
   return {
     '@context': 'https://schema.org',
@@ -50,6 +53,22 @@ export function generateServiceSchema({
       url: `${siteUrl}/`,
       ...(providerTelephone ? { telephone: providerTelephone } : {}),
     },
+    ...(startingRate
+      ? {
+          offers: {
+            '@type': 'Offer',
+            priceCurrency: 'INR',
+            price: startingRate.price,
+            description: `Starting rate ₹${startingRate.price} per ${startingRate.unit}; material and labour generally included, GST extra. Final quote after site inspection.`,
+            priceSpecification: {
+              '@type': 'UnitPriceSpecification',
+              price: startingRate.price,
+              priceCurrency: 'INR',
+              unitText: `per ${startingRate.unit}`,
+            },
+          },
+        }
+      : {}),
   }
 }
 

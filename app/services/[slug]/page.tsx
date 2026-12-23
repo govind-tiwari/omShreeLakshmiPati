@@ -17,6 +17,7 @@ import {
 } from '@/lib/services'
 import { COST_RATES } from '@/lib/cost-rates'
 import { PHONE_DISPLAY, PHONE_TEL, SITE_NAME, WHATSAPP_NUMBER, getSiteUrl } from '@/lib/site'
+import StickyContactCta from '@/components/public/StickyContactCta'
 import type { Testimonial } from '@/lib/types'
 import { blogHeading, blogPath, visibleServices } from '@/utils/seo'
 import { SERVICE_AREA_SERVED } from '@/utils/structured-data'
@@ -99,6 +100,7 @@ export default async function ServicePage({ params }: Props) {
           areaServed={SERVICE_AREA_SERVED}
           providerName={content.company.name}
           providerTelephone={content.company.phone1 || PHONE_DISPLAY}
+          startingRate={rate ? { price: rate.rate, unit: rate.unit } : undefined}
         />
         <article className="service-article">
           <header className="service-header">
@@ -280,6 +282,7 @@ export default async function ServicePage({ params }: Props) {
         </article>
       </main>
       <Footer company={content.company} services={visibleServices(content.services)} />
+      <StickyContactCta context={`${service.name.toLowerCase()} enquiry in ${service.location}`} />
     </div>
   )
 }

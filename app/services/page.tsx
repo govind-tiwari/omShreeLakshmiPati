@@ -8,6 +8,7 @@ import { buildMetadata } from '@/lib/metadata'
 import { SERVICE_PAGES } from '@/lib/services'
 import { PHONE_DISPLAY, PHONE_TEL, WHATSAPP_NUMBER, getSiteUrl, whatsappHref } from '@/lib/site'
 import { visibleServices } from '@/utils/seo'
+import StickyContactCta from '@/components/public/StickyContactCta'
 
 export const revalidate = 300
 
@@ -42,6 +43,7 @@ export default async function ServicesPage() {
           </p>
           <div className="service-cta-row">
             <a className="btn btn-primary clickable" href={PHONE_TEL}>Call Now: {PHONE_DISPLAY}</a>
+            <a className="btn btn-wa clickable" href={whatsappHref('waterproofing service enquiry')} target="_blank" rel="noreferrer">Chat on WhatsApp</a>
             <a className="btn btn-outline clickable" href="#service-list">Browse Services</a>
             <Link href="/products" className="btn btn-outline clickable">View Products</Link>
             <Link href="/waterproofing-cost-in-patna" className="btn btn-outline clickable">Waterproofing Cost / Rates</Link>
@@ -84,6 +86,7 @@ export default async function ServicesPage() {
         </section>
       </main>
       <Footer company={content.company} services={services} />
+      <StickyContactCta context="waterproofing service enquiry" />
     </div>
   )
 }
