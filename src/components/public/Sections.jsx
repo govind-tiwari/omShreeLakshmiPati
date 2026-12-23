@@ -35,8 +35,8 @@ export function About({ company = {} }) {
         >
           <div className="about-img-box">💧</div>
           <div className="about-badge">
-            <div className="about-badge-num">{String(company.experience || '10').replace(/\+*$/, '')}+</div>
-            <div className="about-badge-lbl">Years</div>
+            <div className="about-badge-num">2014</div>
+            <div className="about-badge-lbl">Since</div>
           </div>
         </motion.div>
         <motion.div

@@ -1,9 +1,9 @@
 export const SEED = {
   company: {
     name: 'OSL Waterproofing Solution & Chemicals',
-    tagline: 'Leading Waterproofing Solutions in Patna',
-    about: 'Founded in 2014, OSL Waterproofing Solution & Chemicals has rapidly grown into a trusted name in the waterproofing industry. We specialize in innovative and reliable waterproofing solutions tailored to meet the unique needs of each client.',
-    vision: 'To be the premier provider of innovative waterproofing solutions, setting industry standards through quality, innovation, and customer satisfaction.',
+    tagline: 'Waterproofing Solutions in Patna — Since 2014',
+    about: 'Since 2014, OSL Waterproofing Solution & Chemicals has served Bihar, Jharkhand and Uttar Pradesh for suitable project sizes. We are open 24x7 and provide a written warranty on eligible projects, with waterproofing solutions tailored to the needs of each site.',
+    vision: 'To provide reliable, innovative waterproofing solutions through quality, innovation, and customer satisfaction.',
     mission: 'Deliver exceptional waterproofing services that exceed client expectations through top-tier solutions, ensuring long-term protection and durability.',
     phone1: '+91-7070996655',
     phone2: '+91-8521703311',
@@ -11,8 +11,8 @@ export const SEED = {
     address: 'Khemnichak, East Lakshmi Nagar, Ramkrishan Nagar, Patna, Bihar 800027',
     founded: '2014',
     projects: 'Since 2014',
-    clients: 'Patna & nearby',
-    experience: '2014',
+    clients: 'Bihar/Jharkhand/UP',
+    experience: 'Since 2014',
   },
 
   heroSlides: [
