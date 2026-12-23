@@ -373,6 +373,9 @@ export function Footer({ company = {}, services = [] }) {
             <li><a href="/services" className="clickable">Waterproofing services</a></li>
             <li><a href="/#patna-waterproofing" className="clickable">Waterproofing contractor in Patna</a></li>
             <li><a href="/waterproofing-cost-in-patna" className="clickable">Waterproofing cost in Patna</a></li>
+            <li><a href="/waterproofing-services-in-bihar" className="clickable">Waterproofing in Bihar districts</a></li>
+            <li><a href="/waterproofing-services-in-jharkhand" className="clickable">Waterproofing in Jharkhand</a></li>
+            <li><a href="/waterproofing-services-in-uttar-pradesh" className="clickable">Waterproofing in Uttar Pradesh</a></li>
             <li><a href="/products" className="clickable">Waterproofing products</a></li>
             <li><a href="/projects" className="clickable">Our projects</a></li>
             <li><a href="/blogs" className="clickable">Waterproofing guides</a></li>

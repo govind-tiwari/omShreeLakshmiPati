@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { getPublicContent, getPublicProjects, getPublishedBlogs } from '@/lib/content'
+import { DISTRICT_PAGES, STATE_HUBS } from '@/lib/districts'
 import { SERVICE_PAGES } from '@/lib/services'
 import { getSiteUrl } from '@/lib/site'
 import type { Project, PublicContent } from '@/lib/types'
@@ -100,6 +101,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${site}/waterproofing-cost-in-patna`,
       ...(companyUpdated ? { lastModified: companyUpdated } : {}),
     },
+    ...STATE_HUBS.map((hub) => ({
+      url: `${site}/${hub.slug}`,
+      ...(companyUpdated ? { lastModified: companyUpdated } : {}),
+    })),
+    ...DISTRICT_PAGES.map((district) => ({
+      url: `${site}/${district.slug}`,
+      ...(companyUpdated ? { lastModified: companyUpdated } : {}),
+    })),
     {
       url: `${site}/about`,
       ...(companyUpdated ? { lastModified: companyUpdated } : {}),
