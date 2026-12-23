@@ -5,6 +5,7 @@ import Navbar from '@/components/public/Navbar'
 import { Footer } from '@/components/public/ContactFooter'
 import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema'
 import { getPublicContent, getPublishedBlogs } from '@/lib/content'
+import { STATIC_GUIDES } from '@/lib/hinglish-guides'
 import { buildMetadata } from '@/lib/metadata'
 import { getSiteUrl } from '@/lib/site'
 import {
@@ -63,6 +64,24 @@ export default async function BlogsPage() {
         <p style={{ textAlign: 'center', color: 'var(--steel-ink)', maxWidth: '600px', margin: '0 auto 4rem' }}>
           {BLOG_LIST_DESC}
         </p>
+
+        <section aria-label="Hinglish waterproofing guides" style={{ background: '#f8fafc', borderRadius: '12px', padding: '2rem', marginBottom: '3rem' }}>
+          <h2 style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--navy)', marginBottom: '0.5rem', textAlign: 'center' }}>
+            Hinglish Guides — Leakage Aur Seelan Ke Jawaab
+          </h2>
+          <p style={{ textAlign: 'center', color: 'var(--steel-ink)', marginBottom: '1.5rem' }}>
+            Chhat, deewar, bathroom, basement aur tanki leakage par aasan Hinglish me step-by-step guides, rates ke saath.
+          </p>
+          <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '0.75rem 2rem' }}>
+            {STATIC_GUIDES.map((guide) => (
+              <li key={guide.slug}>
+                <Link href={blogPath(guide.slug)} style={{ color: 'var(--amber-ink)', fontWeight: 600, textDecoration: 'none', lineHeight: 1.5 }}>
+                  {guide.title} →
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
 
         {blogs.length === 0 ? (
           <div style={{ textAlign: 'center', padding: '4rem', background: '#f8fafc', borderRadius: '12px' }}>
