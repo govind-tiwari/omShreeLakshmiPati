@@ -39,6 +39,7 @@ const TITLE_STUFFING = [
 
 export function cleanSeoText(value = '') {
   return String(value ?? '')
+    .replace(/https?:\/\/waterproofingoslservices\.com/gi, 'https://www.waterproofingoslservices.com')
     .replace(/\r\n?/g, '\n')
     .replace(/^\s*(?:SEO\s+)?Meta\s+Title\s*:?\s*/i, '')
     .replace(/^\s*(?:SEO\s+)?Meta\s+Description\s*:?\s*/i, '')
@@ -110,6 +111,7 @@ const INTERNAL_SEO_REPLACEMENTS = [
 // Visible copy only. Metadata and JSON-LD helpers keep using the raw stored values.
 export function stripKeywordStuffing(value = '') {
   let cleaned = String(value ?? '')
+    .replace(/https?:\/\/waterproofingoslservices\.com/gi, 'https://www.waterproofingoslservices.com')
     .replace(/\r\n?/g, '\n')
     .replace(KEYWORD_LABEL, '')
     .replace(URL_WITH_KEYWORD_TAIL, '$1')

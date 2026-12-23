@@ -42,7 +42,7 @@ export const SERVICE_PAGES: ServiceLanding[] = [
     location: 'Patna, Bihar',
     metaTitle: 'Bathroom & Toilet Waterproofing in Patna | OSL Waterproofing',
     metaDescription:
-      'Bathroom and toilet waterproofing in Patna, Bihar. We stop seepage, pipe-joint leaks and damp walls with trusted Sika and Fosroc systems. Call 7070996655.',
+      'Bathroom leakage or damp walls below? Toilet & bathroom waterproofing in Patna with Sika/Fosroc systems. Call/WhatsApp 7070996655, open 24×7.',
     h1: 'Bathroom & Toilet Waterproofing in Patna, Bihar',
     anchorText: 'Need professional bathroom waterproofing in Patna? Contact our experts',
     summary:
@@ -112,7 +112,7 @@ export const SERVICE_PAGES: ServiceLanding[] = [
     location: 'Bihar',
     metaTitle: 'Terrace & Roof Waterproofing in Bihar | OSL Waterproofing',
     metaDescription:
-      'Terrace and roof waterproofing in Bihar. OSL Waterproofing treats roof leaks, cracks and ponding with trusted Sika and Fosroc systems. Call 7070996655.',
+      'Chhat se paani tapak raha hai? Terrace & roof waterproofing in Patna/Bihar for leaks, cracks and ponding. Call/WhatsApp 7070996655, open 24×7.',
     h1: 'Terrace & Roof Waterproofing in Bihar',
     anchorText: 'Need terrace waterproofing in Bihar? Contact our experts',
     summary:
@@ -322,7 +322,7 @@ export const SERVICE_PAGES: ServiceLanding[] = [
     location: 'Patna, Bihar & Jharkhand',
     metaTitle: 'Wall Seepage Treatment in Patna | OSL Waterproofing',
     metaDescription:
-      'Wall seepage treatment in Patna, Bihar and Jharkhand. We trace the source, repair cracks and apply waterproof coatings. Call 7070996655.',
+      'Deewar me seelan? Wall seepage treatment in Patna — we trace the moisture source, repair cracks and coat. Call/WhatsApp 7070996655, open 24×7.',
     h1: 'Wall Seepage Treatment in Patna, Bihar & Jharkhand',
     anchorText: 'Need wall seepage treatment in Patna, Bihar or Jharkhand? Contact our experts',
     summary:
@@ -490,7 +490,7 @@ export const SERVICE_PAGES: ServiceLanding[] = [
     location: 'Bihar',
     metaTitle: 'Waterproofing Contractor in Bihar | OSL Waterproofing',
     metaDescription:
-      'Waterproofing contractor in Bihar for roofs, bathrooms, basements and water tanks. Site inspection and clear scope. Call 7070996655.',
+      'Waterproofing contractor in Patna, Bihar for chhat, bathroom, basement & tanks. Site inspection, clear scope & quote. Call 7070996655 (24×7).',
     h1: 'Waterproofing Contractor in Bihar',
     anchorText: 'Need a waterproofing contractor in Bihar? Contact our experts',
     summary:
