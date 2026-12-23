@@ -8,6 +8,7 @@ import FAQSchema, { FAQSection } from '@/components/seo/FAQSchema'
 import { COST_RATES } from '@/lib/cost-rates'
 import { DISTRICT_PAGES, STATE_HUBS, districtBySlug, districtDisplayName, stateHubBySlug } from '@/lib/districts'
 import StickyContactCta from '@/components/public/StickyContactCta'
+import { STATIC_GUIDES } from '@/lib/hinglish-guides'
 import { buildMetadata } from '@/lib/metadata'
 import { PHONE_DISPLAY, PHONE_TEL, getSiteUrl, whatsappHref } from '@/lib/site'
 
@@ -97,6 +98,12 @@ export default async function DistrictOrStatePage({
   if (!d && !s) notFound()
 
   if (s) {
+    const districtHref = (name: string) =>
+      s.links[name] ??
+      (() => {
+        const page = DISTRICT_PAGES.find((d) => d.state === s.state && d.district === name)
+        return page ? `/${page.slug}` : undefined
+      })()
     const faqs = [
       {
         question: `${s.state} ke kin districts me OSL waterproofing kaam karta hai?`,
@@ -122,13 +129,16 @@ export default async function DistrictOrStatePage({
           </header>
           <section className="service-section">
             <h2>{s.state} District Directory</h2>
-            <p>Linked districts ke detailed page taiyaar hain. Baaki districts ke liye bhi enquiry karein — suitable project size par team aati hai.</p>
+            <p>Har district ke page par rates, service process aur enquiry details diye gaye hain. Door ke districts me suitable project size aur minimum job value pehle phone par confirm hoti hai.</p>
             <ul>
-              {s.districts.map((name) => (
-                <li key={name}>
-                  {s.links[name] ? <Link href={s.links[name]}>Waterproofing in {name}</Link> : `Waterproofing in ${name}`}
-                </li>
-              ))}
+              {s.districts.map((name) => {
+                const href = districtHref(name)
+                return (
+                  <li key={name}>
+                    {href ? <Link href={href}>Waterproofing in {name}</Link> : `Waterproofing in ${name}`}
+                  </li>
+                )
+              })}
             </ul>
           </section>
           <section className="service-section">
@@ -167,11 +177,11 @@ export default async function DistrictOrStatePage({
             <RatesTable />
           </section>
           <section className="service-section">
-            <h2>Guides</h2>
+            <h2>Hinglish Waterproofing Guides</h2>
             <ul>
-              <li><Link href="/blog/chhat-se-paani-tapak-raha-hai-pehle-kya-karein">Chhat se paani tapak raha hai — pehle kya karein?</Link></li>
-              <li><Link href="/blog/deewar-me-seelan-ka-ilaaj-kaaran-aur-treatment">Deewar me seelan ka ilaaj</Link></li>
-              <li><Link href="/blog/bathroom-leakage-band-kaise-kare-bina-tiles-tode">Bathroom leakage bina tiles tode</Link></li>
+              {STATIC_GUIDES.map((guide) => (
+                <li key={guide.slug}><Link href={`/blog/${guide.slug}`}>{guide.title}</Link></li>
+              ))}
             </ul>
           </section>
           <FAQSection items={faqs} />

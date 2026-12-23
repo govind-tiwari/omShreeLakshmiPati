@@ -67,22 +67,39 @@ export default async function AboutPage() {
           </div>
         </header>
 
-        {(company.vision || company.mission) && (
-          <section aria-label="Our vision and mission">
-            {company.vision && (
-              <>
-                <h2>Our Vision</h2>
-                <p className="service-lead">{company.vision}</p>
-              </>
-            )}
-            {company.mission && (
-              <>
-                <h2>Our Mission</h2>
-                <p className="service-lead">{company.mission}</p>
-              </>
-            )}
-          </section>
-        )}
+        <section aria-label="How OSL works">
+          <h2>How We Work</h2>
+          <p className="service-lead">
+            OSL Waterproofing Solution &amp; Chemicals Patna based hai aur 2014 se waterproofing
+            kaam kar raha hai. Pehle site inspection me leakage ya seepage ka kaaran, area aur
+            surface condition check hoti hai. Phir treatment scope, material, extra kaam aur
+            exclusions clear karke written quotation diya jata hai. Quotation 15 din valid rehta
+            hai. Eligible projects par agreed work ke liye written warranty di jati hai; warranty
+            service, treatment aur written terms par depend karti hai.
+          </p>
+          <p className="service-lead">
+            Starting rates wall seepage ₹30, terrace/chhat ₹35, water tank ₹40, bathroom ₹45,
+            basement ₹60 aur brick-bat coba ₹85 per sq ft hain. Expansion joint aur injection
+            grouting ₹100 per running ft se shuru hote hain. Material aur labour aam taur par
+            shamil hote hain, GST extra lagta hai, aur final price inspection ke baad tay hoti hai.
+            Poori jankari ke liye <Link href="/waterproofing-cost-in-patna">rate list</Link> dekhein.
+          </p>
+        </section>
+
+        <section aria-label="Service area">
+          <h2>Where We Work</h2>
+          <p className="service-lead">
+            Patna aur aas-paas hamara primary service area hai, jahan site inspection free hai.
+            Bihar, Jharkhand aur Uttar Pradesh ke sabhi districts me suitable project size par
+            kaam liya jata hai; door ke locations par minimum job value aur schedule pehle phone
+            par confirm hota hai. Calls aur WhatsApp 24×7 available hain.
+          </p>
+          <ul>
+            <li><Link href="/waterproofing-services-in-bihar">Waterproofing services in Bihar — all 38 districts</Link></li>
+            <li><Link href="/waterproofing-services-in-jharkhand">Waterproofing services in Jharkhand — all 24 districts</Link></li>
+            <li><Link href="/waterproofing-services-in-uttar-pradesh">Waterproofing services in Uttar Pradesh — all 75 districts</Link></li>
+          </ul>
+        </section>
 
         <section aria-label="Waterproofing services">
           <h2>What We Do</h2>

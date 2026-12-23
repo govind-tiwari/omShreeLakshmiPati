@@ -228,8 +228,13 @@ export function visibleHeroSlides(slides = []) {
 const PHONE = /(?:\+91[\s-]?|\b0|\b)[6-9]\d{4}[\s-]?\d{5}\b/g
 // Own-site URLs typed in post text become real internal links (path-only href).
 const OWN_URL = /https:\/\/(?:www\.)?waterproofingoslservices\.com(\/[a-z0-9\-/]*)?/gi
+const MARKDOWN_LINK = /\[([^\]]+)\]\((\/[a-z0-9\-/]*|https:\/\/(?:www\.)?waterproofingoslservices\.com(?:\/[a-z0-9\-/]*)?)\)/gi
 const inline = (line) =>
   esc(line)
+    .replace(MARKDOWN_LINK, (m, label, href) => {
+      const path = href.replace(/^https:\/\/(?:www\.)?waterproofingoslservices\.com/i, '') || '/'
+      return `<a href="${path}">${label}</a>`
+    })
     .replace(OWN_URL, (m, path) => `<a href="${path || '/'}">${m}</a>`)
     .replace(PHONE, (m) => `<a href="tel:+91${m.replace(/\D/g, '').slice(-10)}">${m}</a>`)
 const BULLET = /^[-•*]\s+/
