@@ -7,6 +7,7 @@ import { Footer } from '@/components/public/ContactFooter'
 import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema'
 import RelatedServices from '@/components/seo/RelatedServices'
 import { getPublicContent, getPublishedBlogs } from '@/lib/content'
+import { STATIC_GUIDES } from '@/lib/hinglish-guides'
 import { buildMetadata } from '@/lib/metadata'
 import {
   PHONE_DISPLAY,
@@ -66,11 +67,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   const image = blogImage(blog)
+  const isHinglishGuide = STATIC_GUIDES.some((guide) => guide.slug === toSlug(blog.slug))
   return buildMetadata({
     title: blogTitle(blog),
     description: blogDescription(blog),
     path: blogPath(blog.slug),
     type: 'article',
+    ...(isHinglishGuide ? { locale: 'hi_IN' } : {}),
     ...(image ? { image: { ...image, alt: blog.title } } : {}),
   })
 }
@@ -86,6 +89,7 @@ export default async function BlogPostPage({ params }: Props) {
   const site = getSiteUrl()
   const ytID = youTubeId(blog.youtube_url)
   const related = relatedBlogs(blogs, blog)
+  const isHinglishGuide = STATIC_GUIDES.some((guide) => guide.slug === toSlug(blog.slug))
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', background: '#fff' }}>
@@ -103,7 +107,7 @@ export default async function BlogPostPage({ params }: Props) {
             { name: blogHeading(blog), url: `${site}${blogPath(blog.slug)}` },
           ]}
         />
-        <article>
+        <article {...(isHinglishGuide ? { lang: 'hi-IN' } : {})}>
           <header style={{ marginBottom: '3rem' }}>
             <div style={{ fontSize: '0.9rem', color: 'var(--steel-ink)', marginBottom: '1rem', textTransform: 'uppercase', letterSpacing: '1px', fontWeight: 600 }}>
               {blog.created_at ? (

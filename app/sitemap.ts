@@ -38,7 +38,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     console.error('Sitemap: failed to load projects', error)
   }
 
-  const companyUpdated = asDate(content?.company.updated_at)
   const posts = content ? getPublishedBlogs(content) : []
   const seen = new Set<string>()
   const postUrls: MetadataRoute.Sitemap = []
@@ -75,18 +74,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const latestProject = latest(projectDates)
 
+  // Static templates omit lastModified: there is no verified page-specific
+  // modified date for them, and a shared CMS/build timestamp would be misleading.
+  // Blog and project URLs keep their real stored dates above.
   return [
     {
       url: `${site}/`,
-      ...(companyUpdated ? { lastModified: companyUpdated } : {}),
     },
     {
       url: `${site}/services`,
-      ...(companyUpdated ? { lastModified: companyUpdated } : {}),
     },
     ...SERVICE_PAGES.map((service) => ({
       url: `${site}/services/${service.slug}`,
-      ...(companyUpdated ? { lastModified: companyUpdated } : {}),
     })),
     {
       url: `${site}/projects`,
@@ -95,27 +94,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...projectUrls,
     {
       url: `${site}/products`,
-      ...(companyUpdated ? { lastModified: companyUpdated } : {}),
     },
     {
       url: `${site}/waterproofing-cost-in-patna`,
-      ...(companyUpdated ? { lastModified: companyUpdated } : {}),
     },
     ...STATE_HUBS.map((hub) => ({
       url: `${site}/${hub.slug}`,
-      ...(companyUpdated ? { lastModified: companyUpdated } : {}),
     })),
     ...DISTRICT_PAGES.map((district) => ({
       url: `${site}/${district.slug}`,
-      ...(companyUpdated ? { lastModified: companyUpdated } : {}),
     })),
     {
       url: `${site}/about`,
-      ...(companyUpdated ? { lastModified: companyUpdated } : {}),
     },
     {
       url: `${site}/contact`,
-      ...(companyUpdated ? { lastModified: companyUpdated } : {}),
     },
     { url: `${site}/privacy-policy` },
     { url: `${site}/terms` },

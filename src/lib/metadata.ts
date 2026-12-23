@@ -7,6 +7,7 @@ type MetadataInput = {
   /** Canonical path. Omit on pages that must not declare a canonical URL. */
   path?: string
   type?: 'website' | 'article'
+  locale?: string
   image?: { url: string; width?: number; height?: number; alt: string }
   robots?: Metadata['robots']
 }
@@ -28,6 +29,7 @@ export function buildMetadata({
   description,
   path,
   type = 'website',
+  locale = 'en_IN',
   image,
   robots,
 }: MetadataInput): Metadata {
@@ -44,7 +46,7 @@ export function buildMetadata({
       description,
       ...(path ? { url: absoluteUrl(site, path) } : {}),
       siteName: SITE_NAME,
-      locale: 'en_IN',
+      locale,
       type,
       images: [absoluteImage],
     },

@@ -56,7 +56,7 @@ export default function Navbar() {
             }
           }}
         >
-          <Image src="/logo-80.webp" width={40} height={40} alt="OSL Waterproofing Solution & Chemicals logo" style={{ height: '40px', width: 'auto', display: 'block' }} priority />
+          <Image src="/logo-80.webp" width={40} height={40} alt="OSL Waterproofing Solution & Chemicals logo" style={{ height: '40px', width: 'auto', display: 'block' }} />
         </a>
         
         <ul className="navbar-links">

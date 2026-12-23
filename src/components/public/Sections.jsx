@@ -52,8 +52,8 @@ export function About({ company = {} }) {
           </motion.div>
           <motion.div variants={fadeUpVariant} className="about-features">
             {[
-              'Smart & Unique Waterproofing',
-              'Best Quality Standards',
+              'Inspection-first waterproofing',
+              'Written quotation and terms',
               'Waterproofing since 2014',
               'Patna-based team',
             ].map(f => <div className="about-feature" key={f}>{f}</div>)}
@@ -82,7 +82,7 @@ export function Products({ products = [] }) {
       >
         <div className="section-lbl">Our Products</div>
         <h2 className="section-title" id="products-title">Waterproofing Chemicals <em>in Patna</em></h2>
-        <p className="section-sub">Premium waterproofing chemicals and construction materials from top global brands.</p>
+        <p className="section-sub">Waterproofing chemicals and construction materials — prices and availability on enquiry.</p>
       </motion.div>
       <motion.div 
         className="products-grid"
@@ -139,7 +139,7 @@ export function Services({ services = [], blogs = [] }) {
       >
         <div className="section-lbl">Our Services</div>
         <h2 className="section-title" id="services-title">Waterproofing Services in <em>Patna, Bihar</em></h2>
-        <p className="section-sub">Complete waterproofing solutions for every structure — from homes to hospitals.</p>
+        <p className="section-sub">Terrace, bathroom, basement, wall seepage, water tank and joint waterproofing services.</p>
       </motion.div>
       <motion.div 
         className="services-grid"
@@ -184,10 +184,10 @@ export function Services({ services = [], blogs = [] }) {
 
 /* ── FEATURES (static) ───────────────────────────────────────── */
 const FEATURES = [
-  ['🏆', 'Expertise',           'Skilled professionals with years of in-depth waterproofing knowledge on every project.'],
-  ['🎯', 'Custom Solutions',    "Tailored waterproofing designed to meet each client's unique requirements."],
-  ['💎', 'Quality Materials',   'Only the highest quality materials — Sika, Fosroc, UltraTech — for lasting protection.'],
-  ['💰', 'Competitive Pricing', 'Best value without compromising quality. Transparent quotes with no hidden costs.'],
+  ['🏆', 'Since 2014',          'Patna-based waterproofing contractor, established in 2014.'],
+  ['🎯', 'Inspection First',    'Leakage ka kaaran aur surface condition check karke treatment scope clear kiya jata hai.'],
+  ['💎', 'Written Terms',       'Quotation 15 din valid; eligible projects par written warranty terms diye jate hain.'],
+  ['💰', 'Clear Starting Rates','Starting rates ₹30 per sq ft se; material+labour aam taur par shamil, GST extra.'],
 ]
 export function Features() {
   return (

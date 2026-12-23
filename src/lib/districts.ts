@@ -1796,7 +1796,7 @@ export const DISTRICT_PAGES: DistrictPage[] = [
 export const STATE_HUBS: StateHub[] = [
   {
     state: 'Bihar', slug: 'waterproofing-services-in-bihar',
-    intro: 'OSL Waterproofing Solution & Chemicals Patna based hai (since 2014) aur Bihar ke sabhi 38 districts me suitable project size par waterproofing kaam karta hai — terrace/chhat, bathroom, basement, wall seepage, water tank, expansion joint aur injection grouting. Neeche district directory hai; jin districts ke page taiyaar hain ve linked hain, baaki ke liye call/WhatsApp 7070996655 par enquiry karein.',
+    intro: 'OSL Waterproofing Solution & Chemicals Patna based hai (since 2014) aur Bihar ke sabhi 38 districts me suitable project size par waterproofing kaam karta hai — terrace/chhat, bathroom, basement, wall seepage, water tank, expansion joint aur injection grouting. Neeche har district ke page ka link diya gaya hai. Enquiry ke liye call/WhatsApp 7070996655 karein.',
     districts: ['Araria','Arwal','Aurangabad','Banka','Begusarai','Bhagalpur','Bhojpur','Buxar','Darbhanga','East Champaran','Gaya','Gopalganj','Jamui','Jehanabad','Kaimur','Katihar','Khagaria','Kishanganj','Lakhisarai','Madhepura','Madhubani','Munger','Muzaffarpur','Nalanda','Nawada','Patna','Purnia','Rohtas','Saharsa','Samastipur','Saran','Sheikhpura','Sheohar','Sitamarhi','Siwan','Supaul','Vaishali','West Champaran'],
     links: {
       Patna: '/#patna-waterproofing', Muzaffarpur: '/waterproofing-contractor-in-muzaffarpur',
@@ -1925,6 +1925,7 @@ export const STATE_HUBS: StateHub[] = [
       'East Singhbhum': '/waterproofing-contractor-in-jamshedpur',
       Dhanbad: '/waterproofing-contractor-in-dhanbad', Bokaro: '/waterproofing-contractor-in-bokaro',
       Deoghar: '/waterproofing-contractor-in-deoghar', Hazaribag: '/waterproofing-contractor-in-hazaribagh',
+      'Seraikela-Kharsawan': '/waterproofing-contractor-in-saraikela',
     },
   },
   {
@@ -1937,6 +1938,7 @@ export const STATE_HUBS: StateHub[] = [
       'Kanpur Nagar': '/waterproofing-contractor-in-kanpur',
       Prayagraj: '/waterproofing-contractor-in-prayagraj',
       Gorakhpur: '/waterproofing-contractor-in-gorakhpur', Agra: '/waterproofing-contractor-in-agra',
+      Bagpat: '/waterproofing-contractor-in-baghpat',
     },
   },
 ]
