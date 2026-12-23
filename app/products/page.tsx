@@ -69,7 +69,7 @@ export default async function ProductsPage() {
   return (
     <div className="service-page-wrap">
       <Navbar />
-      <main className="service-page">
+      <main className="service-page" id="main-content">
         <BreadcrumbSchema items={breadcrumbs} />
         <FAQSchema items={PRODUCT_FAQS} />
         <header className="service-header">

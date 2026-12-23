@@ -94,7 +94,7 @@ export default async function BlogPostPage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: scriptJson(blogPostJsonLd(site, blog)) }}
       />
       <Navbar />
-      <main style={{ flex: 1, padding: '6rem 2rem 4rem', maxWidth: '800px', width: '100%', margin: '0 auto', minHeight: '80vh' }}>
+      <main id="main-content" style={{ flex: 1, padding: '6rem 2rem 4rem', maxWidth: '800px', width: '100%', margin: '0 auto', minHeight: '80vh' }}>
         <BreadcrumbSchema
           light
           items={[
@@ -106,7 +106,13 @@ export default async function BlogPostPage({ params }: Props) {
         <article>
           <header style={{ marginBottom: '3rem' }}>
             <div style={{ fontSize: '0.9rem', color: 'var(--steel-ink)', marginBottom: '1rem', textTransform: 'uppercase', letterSpacing: '1px', fontWeight: 600 }}>
-              {fmtDate(blog.created_at)}
+              {blog.created_at ? (
+                <>Published <time dateTime={blog.created_at}>{fmtDate(blog.created_at)}</time></>
+              ) : null}
+              {blog.updated_at && blog.updated_at !== blog.created_at ? (
+                <> · Updated <time dateTime={blog.updated_at}>{fmtDate(blog.updated_at)}</time></>
+              ) : null}
+              {' · Reviewed by the OSL Waterproofing team, Patna'}
             </div>
             <h1 style={{ fontSize: 'clamp(2rem, 5vw, 3rem)', fontWeight: 800, color: 'var(--navy)', lineHeight: 1.2, marginBottom: '1.5rem' }}>
               {blogHeading(blog)}

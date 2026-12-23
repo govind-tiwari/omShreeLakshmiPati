@@ -103,18 +103,72 @@ export default function PatnaHub() {
         </p>
       </div>
 
-      <div className="patna-rates-grid">
-        {COST_RATES.map((rate) => (
-          <article className="patna-rate-card" key={rate.slug}>
-            <h3>
-              {rate.serviceHref ? <Link href={rate.serviceHref}>{rate.service} in Patna</Link> : `${rate.service} in Patna`}
-            </h3>
-            <p className="patna-rate-price">
-              {rate.unitLabel} <span>se shuru</span>
-            </p>
-            <p>{rate.note}</p>
-          </article>
-        ))}
+      <div className="patna-qa">
+        <article>
+          <h3 id="patna-waterproofing-rate">Patna me waterproofing ka rate kya hai?</h3>
+          <p>
+            Patna me OSL ke starting rates hain: terrace/chhat ₹35, bathroom ₹45, basement ₹60,
+            wall seepage ₹30, water tank ₹40 aur brick-bat coba ₹85 per sq ft; expansion joint
+            aur injection grouting ₹100 per running ft. Material aur labour aam taur par shamil
+            hote hain, GST extra lagta hai, aur final quote free site inspection ke baad milta hai.
+          </p>
+        </article>
+        <article>
+          <h3 id="chhat-leakage-ilaaj">Chhat leakage ka ilaaj kya hai?</h3>
+          <p>
+            Chhat leakage me pehle paani aane ka raasta pehchana jata hai — cracks, drain points,
+            parapet joint ya purani coating ki halat dekh kar. Phir surface taiyaar karke suitable
+            waterproofing system lagaya jata hai. Sirf paint ya cement ki parat se leakage aam taur
+            par kuch samay ke liye chhupta hai, band nahi hota.
+          </p>
+        </article>
+        <article>
+          <h3 id="waterproofing-warranty">Waterproofing par warranty milti hai kya?</h3>
+          <p>
+            Haan, eligible projects par written warranty di jati hai. Warranty service aur
+            treatment ke hisaab se hoti hai, aur uski terms — kya cover hai aur kya nahi — kaam
+            shuru hone se pehle quotation ke saath saaf batayi jati hain, taaki baad me koi
+            confusion na rahe.
+          </p>
+        </article>
+      </div>
+
+      <h3 className="patna-areas-title" id="patna-rates-table">
+        Waterproofing Starting Rates in Patna
+      </h3>
+      <div className="table-responsive patna-rates-table">
+        <table className="table">
+          <caption>
+            OSL Waterproofing starting rates in Patna — material aur labour aam taur par shamil,
+            GST extra, final quote free site inspection ke baad
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Service</th>
+              <th scope="col">Starting rate</th>
+              <th scope="col">Unit</th>
+              <th scope="col">Note</th>
+            </tr>
+          </thead>
+          <tbody>
+            {COST_RATES.map((rate) => (
+              <tr key={rate.slug}>
+                <th scope="row">
+                  {rate.serviceHref ? (
+                    <Link href={rate.serviceHref}>{rate.service} in Patna</Link>
+                  ) : (
+                    `${rate.service} in Patna`
+                  )}
+                  <br />
+                  {rate.hindi}
+                </th>
+                <td>₹{rate.rate} se shuru</td>
+                <td>per {rate.unit}</td>
+                <td>{rate.note}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
       <p className="patna-terms">
         Ye starting rates hain — final price site condition, area, material aur treatment method
@@ -133,7 +187,7 @@ export default function PatnaHub() {
         ))}
       </div>
 
-      <h3 className="patna-areas-title">Areas We Serve in Patna</h3>
+      <h3 className="patna-areas-title" id="patna-areas">Areas We Serve in Patna</h3>
       <p className="patna-terms">
         Kankarbagh ho ya Boring Road, Danapur ho ya Patna City — Patna ke in ilaakon me
         waterproofing contractor, roof leakage repair, terrace aur bathroom waterproofing ke liye
@@ -154,7 +208,7 @@ export default function PatnaHub() {
       </div>
 
       <nav className="service-guides" aria-label="Patna waterproofing guides">
-        <h3>Patna ke liye waterproofing guides</h3>
+        <h3 id="patna-guides">Patna ke liye waterproofing guides</h3>
         <ul>
           {GUIDES.map((guide) => (
             <li key={guide.href}>

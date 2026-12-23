@@ -31,7 +31,7 @@ export default async function WaterproofingCostPage() {
   return (
     <div className="service-page-wrap">
       <Navbar />
-      <main className="service-page">
+      <main className="service-page" id="main-content">
         <BreadcrumbSchema items={breadcrumbs} />
         <FAQSchema items={COST_FAQS} />
         <header className="service-header">

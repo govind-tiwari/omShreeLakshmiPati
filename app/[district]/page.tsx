@@ -109,7 +109,7 @@ export default async function DistrictOrStatePage({
     return (
       <div className="service-page-wrap">
         <Navbar />
-        <main className="service-page">
+        <main className="service-page" id="main-content">
           <BreadcrumbSchema items={[{ name: 'Home', url: `${site}/` }, { name: `Waterproofing in ${s.state}`, url: `${site}/${s.slug}` }]} />
           <FAQSchema items={faqs} />
           <header className="service-header">
@@ -184,7 +184,7 @@ export default async function DistrictOrStatePage({
   return (
     <div className="service-page-wrap">
       <Navbar />
-      <main className="service-page">
+      <main className="service-page" id="main-content">
         <BreadcrumbSchema items={[
           { name: 'Home', url: `${site}/` },
           ...(stateHub ? [{ name: `Waterproofing in ${page.state}`, url: `${site}/${stateHub.slug}` }] : []),

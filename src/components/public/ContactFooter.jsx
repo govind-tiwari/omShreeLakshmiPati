@@ -353,7 +353,7 @@ export function Footer({ company = {}, services = [] }) {
           <div style={{ fontFamily: 'var(--fd)', fontSize: '1.1rem', fontWeight: 700, color: 'var(--white)' }}>
             OSL <span style={{ color: 'var(--amber)' }}>Waterproofing Solution & Chemicals</span>
           </div>
-          <p>Leading waterproofing service provider in Patna, Bihar — delivering cost-effective, durable solutions for every structure since {company.founded || '2014'}.</p>
+          <p>Waterproofing contractor in Patna, Bihar — terrace, bathroom, basement and seepage treatment since {company.founded || '2014'}.</p>
         </motion.div>
         <motion.div variants={fadeUpVariant} className="footer-col">
           <h2>Services</h2>
@@ -380,6 +380,8 @@ export function Footer({ company = {}, services = [] }) {
             <li><a href="/projects" className="clickable">Our projects</a></li>
             <li><a href="/blogs" className="clickable">Waterproofing guides</a></li>
             <li><a href="/contact" className="clickable">Contact us</a></li>
+            <li><a href="/privacy-policy" className="clickable">Privacy policy</a></li>
+            <li><a href="/terms" className="clickable">Terms &amp; conditions</a></li>
           </ul>
         </motion.div>
         <motion.div variants={fadeUpVariant} className="footer-col">
