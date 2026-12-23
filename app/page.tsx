@@ -30,7 +30,22 @@ const HOME_FAQS: FAQItem[] = [
   {
     question: 'Which areas do you serve for waterproofing work?',
     answer:
-      'Our team is based in Patna, Bihar and handles projects across Bihar, Jharkhand and nearby parts of Uttar Pradesh. Share your location and we will confirm availability.',
+      'We primarily serve Patna and nearby areas of Bihar — including Kankarbagh, Rajendra Nagar, Boring Road, Bailey Road, Danapur, Saguna More, Ashiana Nagar, Anisabad, Phulwari Sharif and Patna City. Projects in other cities are accepted based on project size, location and availability. Share your location and we will confirm.',
+  },
+  {
+    question: 'Patna me waterproofing contractor ka rate kitna hai?',
+    answer:
+      'OSL ke starting rates: terrace/chhat ₹35, bathroom ₹45, basement ₹60, wall seepage ₹30, water tank ₹40 aur brick-bat coba ₹85 per sq ft; expansion joint aur injection grouting ₹100 per running ft. Material aur labour aam taur par shamil hote hain, GST extra lagta hai. Final quote Patna me free site inspection ke baad milta hai.',
+  },
+  {
+    question: 'Kya aap mere ilaake me aate hain — Kankarbagh, Danapur ya Boring Road?',
+    answer:
+      'Haan, hum Patna ke sabhi bade ilaakon me serve karte hain — Khemnichak, Kankarbagh, Rajendra Nagar, Boring Road, Bailey Road, Danapur, Saguna More, Ashiana Nagar, Anisabad, Phulwari Sharif, Patna City aur aas-paas. Call/WhatsApp 7070996655 par apna locality batayein, free inspection book ho jayega.',
+  },
+  {
+    question: 'Waterproofing par warranty milti hai kya?',
+    answer:
+      'Eligible projects par written warranty di jati hai. Warranty service aur treatment ke hisaab se hoti hai aur uski terms kaam shuru hone se pehle saaf batayi jati hain, taaki aapko pata ho kya cover hai.',
   },
   {
     question: 'Chhat se paani tapak raha hai — what should I do first?',
