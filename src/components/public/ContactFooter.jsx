@@ -6,7 +6,7 @@ import { validPhone } from '../../utils/helpers'
 import { track } from '../../utils/analytics'
 import { getAttribution, leadSource } from '../../utils/attribution'
 import { ENQUIRY_TYPES, validateInquiry } from '../../utils/inquiry'
-import { BUSINESS_ADDRESS, BUSINESS_EMAIL, BUSINESS_HOURS, PHONE_DISPLAY, PHONE_TEL, WHATSAPP_NUMBER } from '../../lib/site'
+import { BUSINESS_ADDRESS, BUSINESS_EMAIL, BUSINESS_HOURS, GOOGLE_REVIEW_URL, PHONE_DISPLAY, PHONE_TEL, WHATSAPP_NUMBER } from '../../lib/site'
 import { serviceLinkFor } from '../../lib/services'
 import { visibleServices } from '../../utils/seo'
 
@@ -354,6 +354,12 @@ export function Footer({ company = {}, services = [] }) {
             OSL <span style={{ color: 'var(--amber)' }}>Waterproofing Solution & Chemicals</span>
           </div>
           <p>Waterproofing contractor in Patna, Bihar — terrace, bathroom, basement and seepage treatment since {company.founded || '2014'}.</p>
+          <p style={{ marginTop: '.75rem' }}>
+            Work done by OSL? Share your honest experience.{' '}
+            <a href={GOOGLE_REVIEW_URL} target="_blank" rel="noopener noreferrer" className="clickable" data-analytics-location="footer" style={{ color: 'var(--amber)', fontWeight: 600 }}>
+              Review us on Google
+            </a>
+          </p>
         </motion.div>
         <motion.div variants={fadeUpVariant} className="footer-col">
           <h2>Services</h2>
