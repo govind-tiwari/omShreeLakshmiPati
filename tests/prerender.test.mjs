@@ -312,3 +312,19 @@ test('review button: GBP link constant, placements, review_click, no rating sche
   assert.match(ga, /debug_mode/)
   assert.match(ga, /osl_ga_debug/)
 })
+
+
+test('lucknow branch: verified address only, contact/footer/blog/schema', () => {
+  const site = readFileSync(new URL('../src/lib/site.ts', import.meta.url), 'utf8')
+  const contact = readFileSync(new URL('../app/contact/page.tsx', import.meta.url), 'utf8')
+  const footer = readFileSync(new URL('../src/components/public/ContactFooter.jsx', import.meta.url), 'utf8')
+  const blog = readFileSync(new URL('../app/blog/[slug]/page.tsx', import.meta.url), 'utf8')
+  const schema = readFileSync(new URL('../src/utils/structured-data.ts', import.meta.url), 'utf8')
+  assert.match(site, /QX9H\+66, Shanti Nager, Baraulikhalilabad, Lucknow, Uttar Pradesh 226002/)
+  for (const src of [contact, footer]) assert.match(src, /LUCKNOW_BRANCH_ADDRESS/)
+  assert.match(contact, /id="lucknow-branch"/)
+  assert.match(blog, /isLucknowPage/)
+  assert.match(schema, /department:/)
+  assert.match(schema, /#lucknow-branch/)
+  assert.doesNotMatch(contact + footer + blog, /franchise|branch in every district|branches in all/i)
+})

@@ -10,6 +10,8 @@ import {
   BUSINESS_EMAIL,
   BUSINESS_HOURS,
   GOOGLE_REVIEW_URL,
+  LUCKNOW_BRANCH_ADDRESS,
+  LUCKNOW_BRANCH_PATH,
   PHONE_DISPLAY,
   PHONE_TEL,
   SECONDARY_PHONE_DISPLAY,
@@ -24,9 +26,9 @@ import { visibleServices } from '@/utils/seo'
 export const revalidate = 300
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Contact OSL Waterproofing in Patna | Call 7070996655',
+  title: 'Contact OSL Waterproofing in Patna & Lucknow | Call 7070996655',
   description:
-    'Contact OSL Waterproofing Solution & Chemicals in Patna, Bihar for waterproofing inspection and quotes. Call +91-7070996655, open 24 hours.',
+    'Contact OSL Waterproofing Solution & Chemicals in Patna and at our Lucknow branch for waterproofing inspection and quotes. Call +91-7070996655, open 24 hours.',
   path: '/contact',
 })
 
@@ -46,7 +48,7 @@ export default async function ContactPage() {
         <BreadcrumbSchema items={breadcrumbs} />
         <header className="service-header">
           <div className="section-lbl">Contact Us</div>
-          <h1>Contact {SITE_NAME} in Patna</h1>
+          <h1>Contact {SITE_NAME} in Patna &amp; Lucknow</h1>
           <p className="service-lead">
             Call or WhatsApp us with your property location and the leakage or seepage problem you
             see. We will discuss the site, arrange an inspection and share a clear scope and
@@ -67,6 +69,17 @@ export default async function ContactPage() {
             </a>
             <br />
             Hours: {BUSINESS_HOURS}
+          </p>
+          <p className="service-lead" id="lucknow-branch">
+            <strong>Lucknow branch</strong>
+            <br />
+            {LUCKNOW_BRANCH_ADDRESS}
+            <br />
+            Phone: <a href={PHONE_TEL}>+91-{PHONE_DISPLAY}</a>
+            <br />
+            Hours: {BUSINESS_HOURS}
+            <br />
+            <Link href={LUCKNOW_BRANCH_PATH}>Waterproofing services in Lucknow</Link>
           </p>
           <div className="service-cta-row">
             <a className="btn btn-primary clickable" href={PHONE_TEL}>

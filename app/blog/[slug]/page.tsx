@@ -10,6 +10,7 @@ import { getPublicContent, getPublishedBlogs } from '@/lib/content'
 import { STATIC_GUIDES } from '@/lib/hinglish-guides'
 import { buildMetadata } from '@/lib/metadata'
 import {
+  LUCKNOW_BRANCH_ADDRESS,
   PHONE_DISPLAY,
   PHONE_TEL,
   SITE_NAME,
@@ -90,6 +91,7 @@ export default async function BlogPostPage({ params }: Props) {
   const ytID = youTubeId(blog.youtube_url)
   const related = relatedBlogs(blogs, blog)
   const isHinglishGuide = STATIC_GUIDES.some((guide) => guide.slug === toSlug(blog.slug))
+  const isLucknowPage = toSlug(blog.slug) === 'waterproofing-service-contractor-company-in-lucknow-uttar-pradesh'
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', background: '#fff' }}>
@@ -144,6 +146,15 @@ export default async function BlogPostPage({ params }: Props) {
           {/* postHtml escapes all stored text, so this HTML holds only the tags it builds. */}
           <div className="post-content" dangerouslySetInnerHTML={{ __html: postHtml(blog.content, blog.title) }} />
 
+          {isLucknowPage && (
+            <section className="blog-cta" aria-label="OSL Lucknow branch">
+              <h2>Visit our Lucknow branch</h2>
+              <p>
+                {LUCKNOW_BRANCH_ADDRESS}. Call/WhatsApp <a href={PHONE_TEL}>+91-{PHONE_DISPLAY}</a> (24×7),
+                or see <Link href="/contact#lucknow-branch">Lucknow branch contact details</Link>.
+              </p>
+            </section>
+          )}
           <section className="blog-cta" aria-label="Contact OSL Waterproofing">
             <h2>Need help with leakage or seepage?</h2>
             <p>

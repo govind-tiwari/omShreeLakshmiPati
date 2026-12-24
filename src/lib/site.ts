@@ -11,6 +11,10 @@ export const BUSINESS_EMAIL = 'oslwaterproofingsolutionchemic@gmail.com'
 export const BUSINESS_ADDRESS =
   'Khemnichak, East Lakshmi Nagar, Ramkrishan Nagar, Patna, Bihar 800027'
 export const BUSINESS_HOURS = 'Open 24 hours (24×7)'
+/** Owner-confirmed physical Lucknow branch/store, GBP verified 2026-12-24. */
+export const LUCKNOW_BRANCH_ADDRESS =
+  'QX9H+66, Shanti Nager, Baraulikhalilabad, Lucknow, Uttar Pradesh 226002'
+export const LUCKNOW_BRANCH_PATH = '/blog/waterproofing-service-contractor-company-in-lucknow-uttar-pradesh'
 /** GBP ask-for-reviews link, copied from Google Business Profile 2026-12-24. */
 export const GOOGLE_REVIEW_URL = 'https://g.page/r/CYLWKhKjcBt4EAE/review'
 

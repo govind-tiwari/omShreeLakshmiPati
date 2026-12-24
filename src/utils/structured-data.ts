@@ -130,6 +130,34 @@ export function businessJsonLd(site: string, content: PublicContent) {
       postalCode: '800027',
       addressCountry: 'IN',
     },
+    // One owner-confirmed physical branch (Lucknow, GBP verified
+    // 2026-12-24). Other districts are travel-team service areas only;
+    // no branch/franchise claim is made for them.
+    department: {
+      '@type': 'HomeAndConstructionBusiness',
+      '@id': `${site}/#lucknow-branch`,
+      name: `${name} — Lucknow Branch`,
+      url: `${site}/contact#lucknow-branch`,
+      telephone: '+91-7070996655',
+      openingHoursSpecification: {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+        opens: '00:00',
+        closes: '23:59',
+      },
+      hasMap:
+        'https://www.google.com/maps/search/?api=1&query=' +
+        encodeURIComponent('QX9H+66 Shanti Nager Baraulikhalilabad Lucknow Uttar Pradesh 226002'),
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'QX9H+66, Shanti Nager, Baraulikhalilabad',
+        addressLocality: 'Lucknow',
+        addressRegion: 'Uttar Pradesh',
+        postalCode: '226002',
+        addressCountry: 'IN',
+      },
+      parentOrganization: { '@id': businessId(site) },
+    },
   }
 
   return {
