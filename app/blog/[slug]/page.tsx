@@ -11,6 +11,7 @@ import { STATIC_GUIDES } from '@/lib/hinglish-guides'
 import { buildMetadata } from '@/lib/metadata'
 import {
   LUCKNOW_BRANCH_ADDRESS,
+  LUCKNOW_BRANCH_LANDMARKS,
   PHONE_DISPLAY,
   PHONE_TEL,
   SITE_NAME,
@@ -150,8 +151,9 @@ export default async function BlogPostPage({ params }: Props) {
             <section className="blog-cta" aria-label="OSL Lucknow branch">
               <h2>Visit our Lucknow branch</h2>
               <p>
-                {LUCKNOW_BRANCH_ADDRESS}. Call/WhatsApp <a href={PHONE_TEL}>+91-{PHONE_DISPLAY}</a> (24×7),
-                or see <Link href="/contact#lucknow-branch">Lucknow branch contact details</Link>.
+                {LUCKNOW_BRANCH_ADDRESS}. {LUCKNOW_BRANCH_LANDMARKS} Call/WhatsApp{' '}
+                <a href={PHONE_TEL}>+91-{PHONE_DISPLAY}</a> (24×7), or see{' '}
+                <Link href="/contact#lucknow-branch">Lucknow branch contact details</Link>.
               </p>
             </section>
           )}
