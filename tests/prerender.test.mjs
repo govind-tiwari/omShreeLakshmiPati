@@ -254,3 +254,38 @@ test('validPhone accepts Indian mobiles only', () => {
   for (const ok of ['7070996655', '+91-7070996655', '+91 70709 96655', '07070996655', '917070996655']) assert.ok(validPhone(ok), ok)
   for (const bad of ['', '12345', '5070996655', '70709966551', 'abc7070996655']) assert.ok(!validPhone(bad), bad)
 })
+
+// Phase 15 district-depth guards (source-level; no CMS/network needed)
+import { readFileSync } from 'node:fs'
+const districtsSrc = readFileSync(new URL('../src/lib/districts.ts', import.meta.url), 'utf8')
+const districtPageSrc = readFileSync(new URL('../app/[district]/page.tsx', import.meta.url), 'utf8')
+
+test('phase15: 125 district pages, unique slugs and simulated unique titles', () => {
+  const entries = [...districtsSrc.matchAll(/city: ['"]([^'"]+)['"], district: ['"]([^'"]+)['"], state: ['"]([^'"]+)['"],\s*\n\s*slug: ['"]([^'"]+)['"]/g)]
+    .map((m) => ({ city: m[1], district: m[2], state: m[3], slug: m[4] }))
+  assert.equal(entries.length, 125)
+  assert.equal(new Set(entries.map((e) => e.slug)).size, 125)
+  const display = (e) => entries.filter((x) => x.city === e.city && x.state === e.state).length > 1 ? `${e.city} (${e.district})` : e.city
+  const titles = entries.map((e) => `Waterproofing Contractor in ${display(e)}, ${e.state} | OSL — Rates ₹35/sq ft se`)
+  assert.equal(new Set(titles).size, 125)
+})
+
+test('phase15: sibling/guide/product links and breadcrumb present, no false claims', () => {
+  assert.match(districtsSrc, /export const siblingDistricts/)
+  assert.match(districtPageSrc, /ke anya districts — waterproofing pages/)
+  assert.doesNotMatch(districtPageSrc, /Aas-paas ke districts/)
+  for (const href of ['bathroom-leakage-band-kaise-kare-bina-tiles-tode', 'basement-me-paani-seelan-ka-ilaaj', 'pani-tanki-waterproofing-kaise-kare', 'waterproofing-quote-compare-kaise-karein', '/products']) {
+    assert.ok(districtPageSrc.includes(href), `missing link ${href}`)
+  }
+  assert.match(districtPageSrc, /aria-label="Breadcrumb"/)
+  assert.match(districtPageSrc, /hasSourcedLocalities/)
+  for (const banned of ['maang badh rahi hai', 'case sabse zyada aate hain', 'lagatar maang', 'koi hidden charge nahi', 'franchise', 'local office hai', 'branch office']) {
+    assert.ok(!districtsSrc.includes(banned) && !districtPageSrc.includes(banned), `banned string: ${banned}`)
+  }
+})
+
+test('phase15: Bihar hub links map has no Jharkhand/UP entries', () => {
+  const bihar = districtsSrc.split("state: 'Jharkhand'")[0]
+  assert.ok(!bihar.includes("Chatra: '/waterproofing-contractor-in-chatra'"))
+  assert.ok(!bihar.includes("Unnao: '/waterproofing-contractor-in-unnao'"))
+})

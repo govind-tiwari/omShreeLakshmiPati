@@ -6,7 +6,7 @@ import { Footer } from '@/components/public/ContactFooter'
 import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema'
 import FAQSchema, { FAQSection } from '@/components/seo/FAQSchema'
 import { COST_RATES } from '@/lib/cost-rates'
-import { DISTRICT_PAGES, STATE_HUBS, districtBySlug, districtDisplayName, stateHubBySlug } from '@/lib/districts'
+import { DISTRICT_PAGES, STATE_HUBS, districtBySlug, districtDisplayName, extraDistrictFaq, hasSourcedLocalities, problemNoteVariant, siblingDistricts, stateHubBySlug } from '@/lib/districts'
 import StickyContactCta from '@/components/public/StickyContactCta'
 import { STATIC_GUIDES } from '@/lib/hinglish-guides'
 import { buildMetadata } from '@/lib/metadata'
@@ -194,6 +194,8 @@ export default async function DistrictOrStatePage({
 
   const page = d!
   const stateHub = STATE_HUBS.find((h) => h.state === page.state)
+  const siblings = siblingDistricts(page)
+  const faqs = [...page.faqs, extraDistrictFaq(page)]
   return (
     <div className="service-page-wrap">
       <Navbar />
@@ -203,8 +205,9 @@ export default async function DistrictOrStatePage({
           ...(stateHub ? [{ name: `Waterproofing in ${page.state}`, url: `${site}/${stateHub.slug}` }] : []),
           { name: `Waterproofing in ${districtDisplayName(page)}`, url: `${site}/${page.slug}` },
         ]} />
-        <FAQSchema items={page.faqs} />
+        <FAQSchema items={faqs} />
         <header className="service-header">
+          <nav aria-label="Breadcrumb"><Link href="/">Home</Link>{stateHub && <> {' > '} <Link href={`/${stateHub.slug}`}>Waterproofing in {page.state}</Link></>} {' > '} <span aria-current="page">Waterproofing in {districtDisplayName(page)}</span></nav>
           <div className="section-lbl">{page.district} District, {page.state}</div>
           <h1>Waterproofing Contractor in {districtDisplayName(page)}, {page.state}</h1>
           <p className="service-lead">
@@ -217,12 +220,16 @@ export default async function DistrictOrStatePage({
         </header>
         <section className="service-section">
           <h2>{page.city} me aam waterproofing samasyayein</h2>
-          <p>{page.problemNote}</p>
-          <p>
-            <strong>Areas covered:</strong> {page.localities.join(', ')} aur aas-paas ke ilaake.
-            Apna locality list me na ho to bhi call karein — {page.district} district bhar me
-            suitable project size par kaam hota hai.
-          </p>
+          <p>{page.problemNote} {problemNoteVariant(page)}</p>
+          {hasSourcedLocalities(page) ? (
+            <p>
+              <strong>Areas covered:</strong> {page.localities.join(', ')} aur aas-paas ke ilaake.
+              Apna locality list me na ho to bhi call karein — {page.district} district bhar me
+              suitable project size par kaam hota hai.
+            </p>
+          ) : (
+            <p><strong>Service area:</strong> {page.district} district bhar me suitable project size par kaam hota hai. Apna kasba/locality call par batayein — minimum job value pehle clear kar di jati hai.</p>
+          )}
         </section>
         <section className="service-section">
           <h2>Waterproofing Rates in {page.city}</h2>
@@ -235,18 +242,32 @@ export default async function DistrictOrStatePage({
             call/WhatsApp par problem, area aur photos share karein; phir inspection schedule hota
             hai, likhit quotation milta hai (15 din valid), aur eligible projects par written
             warranty di jati hai. Door ke locations par minimum job value pehle clear kar di jati
-            hai — koi hidden charge nahi.
+            hai — charges pehle likhit quotation me clear hote hain.
           </p>
           <ul>
             {page.nearby.map((n) => (
               <li key={n.href}><Link href={n.href}>{n.label}</Link></li>
             ))}
-            <li><Link href="/blog/chhat-se-paani-tapak-raha-hai-pehle-kya-karein">Chhat leakage guide</Link></li>
-            <li><Link href="/blog/deewar-me-seelan-ka-ilaaj-kaaran-aur-treatment">Deewar seelan guide</Link></li>
+            <li><Link href="/blog/chhat-se-paani-tapak-raha-hai-pehle-kya-karein">Chhat se paani tapak raha hai — pehle kya karein (guide)</Link></li>
+            <li><Link href="/blog/deewar-me-seelan-ka-ilaaj-kaaran-aur-treatment">Deewar me seelan ka ilaaj (guide)</Link></li>
+            <li><Link href="/blog/bathroom-leakage-band-kaise-kare-bina-tiles-tode">Bathroom leakage bina tiles tode band karein (guide)</Link></li>
+            <li><Link href="/blog/basement-me-paani-seelan-ka-ilaaj">Basement me paani/seelan ka ilaaj (guide)</Link></li>
+            <li><Link href="/blog/pani-tanki-waterproofing-kaise-kare">Pani tanki waterproofing kaise karein (guide)</Link></li>
+            <li><Link href="/blog/waterproofing-quote-compare-kaise-karein">Waterproofing quote compare kaise karein (checklist)</Link></li>
             <li><Link href="/services">Sabhi waterproofing services</Link></li>
+            <li><Link href="/products">Waterproofing chemicals aur products</Link></li>
           </ul>
         </section>
-        <FAQSection items={page.faqs} />
+        <section className="service-section">
+          <h2>{page.state} ke anya districts — waterproofing pages</h2>
+          <p>OSL Patna based hai aur team suitable project size par travel karti hai. In districts ke pages par rates aur enquiry details diye gaye hain:</p>
+          <ul>
+            {siblings.map((d) => (
+              <li key={d.slug}><Link href={`/${d.slug}`}>Waterproofing in {districtDisplayName(d)}</Link></li>
+            ))}
+          </ul>
+        </section>
+        <FAQSection items={faqs} />
       </main>
       <Footer />
       <StickyContactCta context={`waterproofing enquiry in ${districtDisplayName(page)}, ${page.state}`} />
