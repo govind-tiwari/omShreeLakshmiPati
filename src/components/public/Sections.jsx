@@ -5,6 +5,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { blogHeading, blogPath, isPublishableBlog, serviceCardSummary, visibleServices } from '../../utils/seo'
 import { serviceLinkFor } from '../../lib/services'
+import { GOOGLE_REVIEW_URL } from '../../lib/site'
 
 const FALLBACK_ICONS = ['🧪','🔵','🔩','🔨','⚗️','🕸️','🏺','🔧','🟡','⚙️','🔗','💊']
 
@@ -289,6 +290,18 @@ export function Testimonials({ testimonials = [] }) {
           </motion.div>
         ))}
       </motion.div>
+      <div className="service-directory-cta" style={{ textAlign: 'center', marginTop: '1.5rem' }}>
+        <p style={{ marginBottom: '.75rem' }}>Work done by OSL? Share your honest experience.</p>
+        <a
+          href={GOOGLE_REVIEW_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn btn-outline clickable"
+          data-analytics-location="homepage_testimonials"
+        >
+          Review us on Google
+        </a>
+      </div>
     </section>
   )
 }

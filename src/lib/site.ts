@@ -11,6 +11,8 @@ export const BUSINESS_EMAIL = 'oslwaterproofingsolutionchemic@gmail.com'
 export const BUSINESS_ADDRESS =
   'Khemnichak, East Lakshmi Nagar, Ramkrishan Nagar, Patna, Bihar 800027'
 export const BUSINESS_HOURS = 'Open 24 hours (24×7)'
+/** GBP ask-for-reviews link, copied from Google Business Profile 2026-12-24. */
+export const GOOGLE_REVIEW_URL = 'https://g.page/r/CYLWKhKjcBt4EAE/review'
 
 /**
  * WhatsApp deep link with prefilled context, so the owner sees which page

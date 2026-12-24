@@ -9,6 +9,7 @@ import {
   BUSINESS_ADDRESS,
   BUSINESS_EMAIL,
   BUSINESS_HOURS,
+  GOOGLE_REVIEW_URL,
   PHONE_DISPLAY,
   PHONE_TEL,
   SECONDARY_PHONE_DISPLAY,
@@ -82,6 +83,15 @@ export default async function ContactPage() {
             <Link href="/services" className="btn btn-outline clickable">
               View Services
             </Link>
+            <a
+              className="btn btn-outline clickable"
+              href={GOOGLE_REVIEW_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-analytics-location="contact"
+            >
+              Review us on Google
+            </a>
           </div>
         </header>
       </main>

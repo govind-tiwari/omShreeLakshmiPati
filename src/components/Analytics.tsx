@@ -37,7 +37,7 @@ export default function Analytics() {
   return (
     <>
       <Script id="ga4-init" strategy="afterInteractive">
-        {`window.dataLayer = window.dataLayer || []; window.gtag = window.gtag || function gtag(){window.dataLayer.push(arguments);}; window.gtag('js', new Date()); window.gtag('config', ${JSON.stringify(gaId)});`}
+        {`window.dataLayer = window.dataLayer || []; window.gtag = window.gtag || function gtag(){window.dataLayer.push(arguments);}; var oslDebug = false; try { if (new URLSearchParams(window.location.search).get('debug_mode') === 'true') { window.sessionStorage.setItem('osl_ga_debug', '1'); } oslDebug = window.sessionStorage.getItem('osl_ga_debug') === '1'; } catch (e) {} window.gtag('js', new Date()); window.gtag('config', ${JSON.stringify(gaId)}, oslDebug ? { debug_mode: true } : {});`}
       </Script>
       <Script
         id="ga4-script"

@@ -289,3 +289,23 @@ test('phase15: Bihar hub links map has no Jharkhand/UP entries', () => {
   assert.ok(!bihar.includes("Chatra: '/waterproofing-contractor-in-chatra'"))
   assert.ok(!bihar.includes("Unnao: '/waterproofing-contractor-in-unnao'"))
 })
+
+// Review button + GA4 debug_mode guards (source-level)
+test('review button: GBP link constant, placements, review_click, no rating schema', () => {
+  const site = readFileSync(new URL('../src/lib/site.ts', import.meta.url), 'utf8')
+  const footer = readFileSync(new URL('../src/components/public/ContactFooter.jsx', import.meta.url), 'utf8')
+  const sections = readFileSync(new URL('../src/components/public/Sections.jsx', import.meta.url), 'utf8')
+  const contact = readFileSync(new URL('../app/contact/page.tsx', import.meta.url), 'utf8')
+  const analytics = readFileSync(new URL('../src/utils/analytics.js', import.meta.url), 'utf8')
+  const ga = readFileSync(new URL('../src/components/Analytics.tsx', import.meta.url), 'utf8')
+  assert.match(site, /GOOGLE_REVIEW_URL = 'https:\/\/g\.page\/r\/CYLWKhKjcBt4EAE\/review'/)
+  for (const src of [footer, sections, contact]) {
+    assert.match(src, /GOOGLE_REVIEW_URL/)
+    assert.match(src, /Review us on Google/)
+    assert.match(src, /rel="noopener noreferrer"/)
+    assert.doesNotMatch(src, /aggregateRating/)
+  }
+  assert.match(analytics, /track\('review_click'/)
+  assert.match(ga, /debug_mode/)
+  assert.match(ga, /osl_ga_debug/)
+})

@@ -53,19 +53,21 @@ export function initAnalytics() {
   if (listenerAttached) return
   listenerAttached = true
 
-  // One listener covers every call, WhatsApp and email link, including
+  // One listener covers every call, WhatsApp, email and Google review link, including
   // links inside post text.
   document.addEventListener('click', (e) => {
     const target = e.target
     const link = target instanceof Element
-      ? target.closest('a[href^="tel:"], a[href*="wa.me/"], a[href^="mailto:"]')
+      ? target.closest('a[href^="tel:"], a[href*="wa.me/"], a[href^="mailto:"], a[href*="g.page/r/"]')
       : null
     if (!link || link.closest('.admin-layout')) return
     const page_path = window.location.pathname
     const base = { page_path, link_location: linkLocation(link) }
     const slug = serviceSlug(page_path, link)
     if (slug) base.service_slug = slug
-    if (link.href.startsWith('tel:')) {
+    if (link.href.includes('g.page/r/')) {
+      track('review_click', { ...base, placement: base.link_location })
+    } else if (link.href.startsWith('tel:')) {
       track('phone_click', { ...base, phone_number_type: phoneNumberType(link.href) })
     } else if (link.href.startsWith('mailto:')) {
       track('email_click', base)
