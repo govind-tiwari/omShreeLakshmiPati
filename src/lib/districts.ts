@@ -46,7 +46,7 @@ export const DISTRICT_PAGES: DistrictPage[] = [
     slug: 'waterproofing-contractor-in-muzaffarpur',
     localities: ['Mithanpura', 'Aghoria Bazar', 'Kalyani', 'Motijheel', 'Brahmapura', 'Kazi Mohammadpur', 'Club Road', 'Ahiyapur'],
     context: 'Muzaffarpur North Bihar ka bada commercial aur residential sheher hai, jahan purani ghani bastiyon ke saath naye apartment aur commercial buildings bhi tezi se bane hain. Burhi Gandak ke kinare wale ilaakon me nami aur seelan aam samasya hai.',
-    problemNote: 'Yahan sabse zyada enquiry chhat leakage, deewar seelan aur bathroom leakage ki aati hai — khaaskar barsaat ke baad, jab terrace par paani rukne se neeche ke kamron me seepage dikhta hai.',
+    problemNote: 'Chhat leakage, deewar seelan aur bathroom leakage yahan ki aam samasyayein hain — khaaskar barsaat ke baad, jab terrace par paani rukne se neeche ke kamron me seepage dikhta hai.',
     nearby: [
       { label: 'Waterproofing in Hajipur', href: '/blog/waterproofing-services-contractor-in-hajipur-bihar' },
       { label: 'Waterproofing in Darbhanga', href: '/blog/waterproofing-service-contractor-company-in-darbhanga-bihar' },
@@ -109,7 +109,7 @@ export const DISTRICT_PAGES: DistrictPage[] = [
       { label: 'Waterproofing contractor in Patna', href: '/#patna-waterproofing' },
     ],
     faqs: [rateFaq('Jehanabad'), travelFaq('Jehanabad'), warrantyFaq('Jehanabad'),
-      { question: 'Jehanabad me site inspection free hai kya?', answer: 'Patna aur aas-paas ke primary service area me inspection free hai. Jehanabad ke liye project size dekh kar inspection terms pehle phone par clear kar diye jate hain — koi hidden charge nahi.' }],
+      { question: 'Jehanabad me site inspection free hai kya?', answer: 'Patna aur aas-paas ke primary service area me inspection free hai. Jehanabad ke liye project size dekh kar inspection terms pehle phone par clear kar diye jate hain — charges pehle likhit quotation me clear hote hain.' }],
   },
   {
     city: 'Katihar', district: 'Katihar', state: 'Bihar',
@@ -144,7 +144,7 @@ export const DISTRICT_PAGES: DistrictPage[] = [
     slug: 'waterproofing-contractor-in-bettiah',
     localities: ['Bettiah town', 'Chanpatia', 'Narkatiaganj', 'Ramnagar', 'Bagaha', 'Lauriya', 'Mainatand'],
     context: 'Bettiah Paschim Champaran ka mukhyalaya hai, Nepal seema ke nazdeek. Yahan baarish zyada hoti hai aur purane gharon ki chhaton par barsaat me leakage aam hai.',
-    problemNote: 'Chhat/chhajja leakage, deewar seelan aur bathroom waterproofing Bettiah-Bagaha belt ki sabse zyada aane wali enquiry hain.',
+    problemNote: 'Chhat/chhajja leakage, deewar seelan aur bathroom waterproofing Bettiah-Bagaha belt ki aam zarooratein hain.',
     nearby: [
       { label: 'Waterproofing in Motihari', href: '/waterproofing-contractor-in-motihari' },
       { label: 'Waterproofing in Muzaffarpur', href: '/waterproofing-contractor-in-muzaffarpur' },
@@ -199,7 +199,7 @@ export const DISTRICT_PAGES: DistrictPage[] = [
     city: 'Motihari', district: 'East Champaran', state: 'Bihar',
     slug: 'waterproofing-contractor-in-motihari',
     localities: ['Motihari town', 'Raxaul', 'Dhaka', 'Chakia', 'Pakridayal', 'Areraj', 'Kesaria'],
-    context: 'Motihari Purvi Champaran ka mukhyalaya hai; Raxaul seema-vyapar kendra hai jahan godown aur commercial buildings me roof waterproofing ki maang rehti hai.',
+    context: 'Motihari Purvi Champaran ka mukhyalaya hai; Raxaul seema-vyapar kendra hai jahan godown aur commercial buildings me roof waterproofing ki zaroorat rehti hai.',
     problemNote: 'Chhat leakage, godown roof seepage aur deewar seelan Motihari-Raxaul belt ki mukhya samasyayein hain.',
     nearby: [
       { label: 'Waterproofing in Bettiah', href: '/waterproofing-contractor-in-bettiah' },
@@ -325,7 +325,7 @@ export const DISTRICT_PAGES: DistrictPage[] = [
     city: 'Jamshedpur', district: 'East Singhbhum', state: 'Jharkhand',
     slug: 'waterproofing-contractor-in-jamshedpur',
     localities: ['Bistupur', 'Kadma', 'Sonari', 'Mango', 'Telco', 'Sakchi', 'Adityapur', 'Gamharia'],
-    context: 'Jamshedpur (Tatanagar) Jharkhand ka sabse bada industrial sheher hai; Adityapur-Gamharia industrial belt me factory, godown aur housing colony teeno me waterproofing ki badi maang hai.',
+    context: 'Jamshedpur (Tatanagar) Jharkhand ka sabse bada industrial sheher hai; Adityapur-Gamharia industrial belt me factory, godown aur housing colony teeno me waterproofing ki zaroorat rehti hai.',
     problemNote: 'Industrial roof/expansion joint, basement seepage aur apartment terrace-bathroom leakage Jamshedpur ki khaas zarooratein hain.',
     nearby: [
       { label: 'Waterproofing in Ranchi', href: '/blog/waterproofing-services-in-ranchi-jharkhand' },
@@ -367,7 +367,7 @@ export const DISTRICT_PAGES: DistrictPage[] = [
     city: 'Deoghar', district: 'Deoghar', state: 'Jharkhand',
     slug: 'waterproofing-contractor-in-deoghar',
     localities: ['Deoghar town', 'Baidyanath Dham area', 'Jasidih', 'Mohanpur', 'Sarath', 'Madhupur'],
-    context: 'Deoghar Baba Baidyanath Dham ke karan saal bhar shraddhaluon ka kendra hai; hotel, dharamshala aur lodge buildings me bathroom aur terrace waterproofing ki lagatar zaroorat rehti hai.',
+    context: 'Deoghar Baba Baidyanath Dham ke karan saal bhar shraddhaluon ka kendra hai; hotel, dharamshala aur lodge buildings me bathroom aur terrace waterproofing ki zaroorat rehti hai.',
     problemNote: 'Hotel bathroom leakage, terrace seepage aur deewar nami Deoghar ki mukhya samasyayein hain.',
     nearby: [
       { label: 'Waterproofing in Banka', href: '/waterproofing-contractor-in-banka' },
@@ -437,7 +437,7 @@ export const DISTRICT_PAGES: DistrictPage[] = [
     city: 'Agra', district: 'Agra', state: 'Uttar Pradesh',
     slug: 'waterproofing-contractor-in-agra',
     localities: ['Tajganj', 'Kamla Nagar', 'Dayalbagh', 'Sikandra', 'Bodla', 'Shahganj', 'Fatehabad Road'],
-    context: 'Agra paryatan-nagari hai; Tajganj-Fatehabad Road belt ke hotelon aur residential colonies me bathroom, terrace aur tank waterproofing ki lagatar maang hai.',
+    context: 'Agra paryatan-nagari hai; Tajganj-Fatehabad Road belt ke hotelon aur residential colonies me bathroom, terrace aur tank waterproofing ki zaroorat rehti hai.',
     problemNote: 'Hotel bathroom leakage, terrace seepage aur water tank waterproofing Agra ki khaas zarooratein hain.',
     nearby: [
       { label: 'Waterproofing in Kanpur', href: '/waterproofing-contractor-in-kanpur' },
@@ -465,7 +465,7 @@ export const DISTRICT_PAGES: DistrictPage[] = [
     city: "Gopalganj", district: "Gopalganj", state: "Bihar",
     slug: "waterproofing-contractor-in-gopalganj",
     localities: ["Gopalganj town", "Gopalganj district ke anya kasbe"],
-    context: "Gopalganj district ke Gopalganj aur aas-paas ke kasbon me residential ke saath school, godown aur commercial buildings me waterproofing ki maang badh rahi hai. Bihar ke is hisse me garmi-barsaat ka tez mausam RCC chhaton par crack aur seepage ki badi wajah banta hai.",
+    context: "Gopalganj district ke Gopalganj aur aas-paas ke kasbon me residential ke saath school, godown aur commercial buildings me waterproofing ki zaroorat rehti hai. Bihar ke is hisse me garmi-barsaat ka tez mausam RCC chhaton par crack aur seepage ki badi wajah banta hai.",
     problemNote: "Barsaat ke baad deewaron me nami, chhat se tapakna aur overhead tank seepage yahan ki mukhya samasyayein hain.",
     nearby: [
       { label: "Waterproofing services in Bihar", href: "/waterproofing-services-in-bihar" },
@@ -480,7 +480,7 @@ export const DISTRICT_PAGES: DistrictPage[] = [
     slug: "waterproofing-contractor-in-bhabua",
     localities: ["Bhabua town", "Kaimur district ke anya kasbe"],
     context: "Bhabua Bihar ke Kaimur district ka kendra hai. Yahan ke gharon me terrace par paani rukna, bathroom se neeche seepage aur bahari deewar se baarish ka paani aana aam shikayatein hain, khaaskar purani imaraton me.",
-    problemNote: "Purane gharon me crack se leakage aur naye gharon me bathroom/terrace waterproofing ki maang sabse zyada hai.",
+    problemNote: "Purane gharon me crack se leakage aur naye gharon me bathroom/terrace waterproofing ki zaroorat aam hai.",
     nearby: [
       { label: "Waterproofing services in Bihar", href: "/waterproofing-services-in-bihar" },
       { label: 'Waterproofing cost in Patna — rate list', href: '/waterproofing-cost-in-patna' },
@@ -507,7 +507,7 @@ export const DISTRICT_PAGES: DistrictPage[] = [
     city: "Lakhisarai", district: "Lakhisarai", state: "Bihar",
     slug: "waterproofing-contractor-in-lakhisarai",
     localities: ["Lakhisarai town", "Lakhisarai district ke anya kasbe"],
-    context: "Lakhisarai aur pure Lakhisarai district (Bihar) me OSL suitable project size par kaam karta hai. Yahan chhat/chhajja leakage, deewar seelan aur water tank seepage ke case sabse zyada aate hain.",
+    context: "Lakhisarai aur pure Lakhisarai district (Bihar) me OSL suitable project size par kaam karta hai. Yahan chhat/chhajja leakage, deewar seelan aur water tank seepage aam samasyayein hain.",
     problemNote: "Godown/commercial roof seepage ke saath gharon me bathroom aur terrace waterproofing ki zaroorat rehti hai.",
     nearby: [
       { label: "Waterproofing services in Bihar", href: "/waterproofing-services-in-bihar" },
@@ -549,8 +549,8 @@ export const DISTRICT_PAGES: DistrictPage[] = [
     city: "Sheohar", district: "Sheohar", state: "Bihar",
     slug: "waterproofing-contractor-in-sheohar",
     localities: ["Sheohar town", "Sheohar district ke anya kasbe"],
-    context: "Sheohar district ke Sheohar aur aas-paas ke kasbon me residential ke saath school, godown aur commercial buildings me waterproofing ki maang badh rahi hai. Bihar ke is hisse me garmi-barsaat ka tez mausam RCC chhaton par crack aur seepage ki badi wajah banta hai.",
-    problemNote: "Purane gharon me crack se leakage aur naye gharon me bathroom/terrace waterproofing ki maang sabse zyada hai.",
+    context: "Sheohar district ke Sheohar aur aas-paas ke kasbon me residential ke saath school, godown aur commercial buildings me waterproofing ki zaroorat rehti hai. Bihar ke is hisse me garmi-barsaat ka tez mausam RCC chhaton par crack aur seepage ki badi wajah banta hai.",
+    problemNote: "Purane gharon me crack se leakage aur naye gharon me bathroom/terrace waterproofing ki zaroorat aam hai.",
     nearby: [
       { label: "Waterproofing services in Bihar", href: "/waterproofing-services-in-bihar" },
       { label: 'Waterproofing cost in Patna — rate list', href: '/waterproofing-cost-in-patna' },
@@ -591,7 +591,7 @@ export const DISTRICT_PAGES: DistrictPage[] = [
     city: "Dumka", district: "Dumka", state: "Jharkhand",
     slug: "waterproofing-contractor-in-dumka",
     localities: ["Dumka town", "Dumka district ke anya kasbe"],
-    context: "Dumka aur pure Dumka district (Jharkhand) me OSL suitable project size par kaam karta hai. Yahan chhat/chhajja leakage, deewar seelan aur water tank seepage ke case sabse zyada aate hain.",
+    context: "Dumka aur pure Dumka district (Jharkhand) me OSL suitable project size par kaam karta hai. Yahan chhat/chhajja leakage, deewar seelan aur water tank seepage aam samasyayein hain.",
     problemNote: "Terrace/chhat leakage, deewar seelan aur bathroom waterproofing yahan ki sabse aam zarooratein hain.",
     nearby: [
       { label: "Waterproofing services in Jharkhand", href: "/waterproofing-services-in-jharkhand" },
@@ -620,7 +620,7 @@ export const DISTRICT_PAGES: DistrictPage[] = [
     slug: "waterproofing-contractor-in-giridih",
     localities: ["Giridih town", "Giridih district ke anya kasbe"],
     context: "Giridih Giridih district ka mukhyalaya/pramukh sheher hai, Jharkhand me. Yahan purane gharon ke saath naye pakke makaan, dukaan aur chhoti commercial buildings tezi se badh rahi hain, jahan barsaat ke mausam me chhat aur deewar ki samasya sabse zyada saamne aati hai.",
-    problemNote: "Purane gharon me crack se leakage aur naye gharon me bathroom/terrace waterproofing ki maang sabse zyada hai.",
+    problemNote: "Purane gharon me crack se leakage aur naye gharon me bathroom/terrace waterproofing ki zaroorat aam hai.",
     nearby: [
       { label: "Waterproofing services in Jharkhand", href: "/waterproofing-services-in-jharkhand" },
       { label: 'Waterproofing cost in Patna — rate list', href: '/waterproofing-cost-in-patna' },
@@ -633,7 +633,7 @@ export const DISTRICT_PAGES: DistrictPage[] = [
     city: "Godda", district: "Godda", state: "Jharkhand",
     slug: "waterproofing-contractor-in-godda",
     localities: ["Godda town", "Godda district ke anya kasbe"],
-    context: "Godda district ke Godda aur aas-paas ke kasbon me residential ke saath school, godown aur commercial buildings me waterproofing ki maang badh rahi hai. Jharkhand ke is hisse me garmi-barsaat ka tez mausam RCC chhaton par crack aur seepage ki badi wajah banta hai.",
+    context: "Godda district ke Godda aur aas-paas ke kasbon me residential ke saath school, godown aur commercial buildings me waterproofing ki zaroorat rehti hai. Jharkhand ke is hisse me garmi-barsaat ka tez mausam RCC chhaton par crack aur seepage ki badi wajah banta hai.",
     problemNote: "Side-wall se baarish ka paani, ground floor me rising damp aur chhat leakage yahan ke aam case hain.",
     nearby: [
       { label: "Waterproofing services in Jharkhand", href: "/waterproofing-services-in-jharkhand" },
@@ -675,7 +675,7 @@ export const DISTRICT_PAGES: DistrictPage[] = [
     city: "Khunti", district: "Khunti", state: "Jharkhand",
     slug: "waterproofing-contractor-in-khunti",
     localities: ["Khunti town", "Khunti district ke anya kasbe"],
-    context: "Khunti aur pure Khunti district (Jharkhand) me OSL suitable project size par kaam karta hai. Yahan chhat/chhajja leakage, deewar seelan aur water tank seepage ke case sabse zyada aate hain.",
+    context: "Khunti aur pure Khunti district (Jharkhand) me OSL suitable project size par kaam karta hai. Yahan chhat/chhajja leakage, deewar seelan aur water tank seepage aam samasyayein hain.",
     problemNote: "Barsaat ke baad deewaron me nami, chhat se tapakna aur overhead tank seepage yahan ki mukhya samasyayein hain.",
     nearby: [
       { label: "Waterproofing services in Jharkhand", href: "/waterproofing-services-in-jharkhand" },
@@ -690,7 +690,7 @@ export const DISTRICT_PAGES: DistrictPage[] = [
     slug: "waterproofing-contractor-in-koderma",
     localities: ["Koderma town", "Koderma district ke anya kasbe"],
     context: "Jharkhand ke Koderma district me Koderma ke aas-paas ghane mohalle aur kasbe hain jahan side-wall seepage, bathroom leakage aur terrace waterproofing ki zaroorat har barsaat me badh jati hai.",
-    problemNote: "Purane gharon me crack se leakage aur naye gharon me bathroom/terrace waterproofing ki maang sabse zyada hai.",
+    problemNote: "Purane gharon me crack se leakage aur naye gharon me bathroom/terrace waterproofing ki zaroorat aam hai.",
     nearby: [
       { label: "Waterproofing services in Jharkhand", href: "/waterproofing-services-in-jharkhand" },
       { label: 'Waterproofing cost in Patna — rate list', href: '/waterproofing-cost-in-patna' },
@@ -717,7 +717,7 @@ export const DISTRICT_PAGES: DistrictPage[] = [
     city: "Lohardaga", district: "Lohardaga", state: "Jharkhand",
     slug: "waterproofing-contractor-in-lohardaga",
     localities: ["Lohardaga town", "Lohardaga district ke anya kasbe"],
-    context: "Lohardaga district ke Lohardaga aur aas-paas ke kasbon me residential ke saath school, godown aur commercial buildings me waterproofing ki maang badh rahi hai. Jharkhand ke is hisse me garmi-barsaat ka tez mausam RCC chhaton par crack aur seepage ki badi wajah banta hai.",
+    context: "Lohardaga district ke Lohardaga aur aas-paas ke kasbon me residential ke saath school, godown aur commercial buildings me waterproofing ki zaroorat rehti hai. Jharkhand ke is hisse me garmi-barsaat ka tez mausam RCC chhaton par crack aur seepage ki badi wajah banta hai.",
     problemNote: "Godown/commercial roof seepage ke saath gharon me bathroom aur terrace waterproofing ki zaroorat rehti hai.",
     nearby: [
       { label: "Waterproofing services in Jharkhand", href: "/waterproofing-services-in-jharkhand" },
@@ -759,8 +759,8 @@ export const DISTRICT_PAGES: DistrictPage[] = [
     city: "Ramgarh", district: "Ramgarh", state: "Jharkhand",
     slug: "waterproofing-contractor-in-ramgarh",
     localities: ["Ramgarh town", "Ramgarh district ke anya kasbe"],
-    context: "Ramgarh aur pure Ramgarh district (Jharkhand) me OSL suitable project size par kaam karta hai. Yahan chhat/chhajja leakage, deewar seelan aur water tank seepage ke case sabse zyada aate hain.",
-    problemNote: "Purane gharon me crack se leakage aur naye gharon me bathroom/terrace waterproofing ki maang sabse zyada hai.",
+    context: "Ramgarh aur pure Ramgarh district (Jharkhand) me OSL suitable project size par kaam karta hai. Yahan chhat/chhajja leakage, deewar seelan aur water tank seepage aam samasyayein hain.",
+    problemNote: "Purane gharon me crack se leakage aur naye gharon me bathroom/terrace waterproofing ki zaroorat aam hai.",
     nearby: [
       { label: "Waterproofing services in Jharkhand", href: "/waterproofing-services-in-jharkhand" },
       { label: 'Waterproofing cost in Patna — rate list', href: '/waterproofing-cost-in-patna' },
@@ -801,7 +801,7 @@ export const DISTRICT_PAGES: DistrictPage[] = [
     city: "Simdega", district: "Simdega", state: "Jharkhand",
     slug: "waterproofing-contractor-in-simdega",
     localities: ["Simdega town", "Simdega district ke anya kasbe"],
-    context: "Simdega district ke Simdega aur aas-paas ke kasbon me residential ke saath school, godown aur commercial buildings me waterproofing ki maang badh rahi hai. Jharkhand ke is hisse me garmi-barsaat ka tez mausam RCC chhaton par crack aur seepage ki badi wajah banta hai.",
+    context: "Simdega district ke Simdega aur aas-paas ke kasbon me residential ke saath school, godown aur commercial buildings me waterproofing ki zaroorat rehti hai. Jharkhand ke is hisse me garmi-barsaat ka tez mausam RCC chhaton par crack aur seepage ki badi wajah banta hai.",
     problemNote: "Terrace/chhat leakage, deewar seelan aur bathroom waterproofing yahan ki sabse aam zarooratein hain.",
     nearby: [
       { label: "Waterproofing services in Jharkhand", href: "/waterproofing-services-in-jharkhand" },
@@ -830,7 +830,7 @@ export const DISTRICT_PAGES: DistrictPage[] = [
     slug: "waterproofing-contractor-in-aligarh",
     localities: ["Aligarh town", "Aligarh district ke anya kasbe"],
     context: "Aligarh (Uttar Pradesh) ke Aligarh ilaake me naye construction ke saath waterproofing pehle stage par karwana sabse sahi rehta hai, jabki purane gharon me leakage ka kaaran pehchan kar ilaaj karna padta hai — bina kaaran jaane coating lagana paisa barbaad karta hai.",
-    problemNote: "Purane gharon me crack se leakage aur naye gharon me bathroom/terrace waterproofing ki maang sabse zyada hai.",
+    problemNote: "Purane gharon me crack se leakage aur naye gharon me bathroom/terrace waterproofing ki zaroorat aam hai.",
     nearby: [
       { label: "Waterproofing services in Uttar Pradesh", href: "/waterproofing-services-in-uttar-pradesh" },
       { label: 'Waterproofing cost in Patna — rate list', href: '/waterproofing-cost-in-patna' },
@@ -843,7 +843,7 @@ export const DISTRICT_PAGES: DistrictPage[] = [
     city: "Akbarpur", district: "Ambedkar Nagar", state: "Uttar Pradesh",
     slug: "waterproofing-contractor-in-akbarpur-ambedkar-nagar",
     localities: ["Akbarpur town", "Ambedkar Nagar district ke anya kasbe"],
-    context: "Akbarpur aur pure Ambedkar Nagar district (Uttar Pradesh) me OSL suitable project size par kaam karta hai. Yahan chhat/chhajja leakage, deewar seelan aur water tank seepage ke case sabse zyada aate hain.",
+    context: "Akbarpur aur pure Ambedkar Nagar district (Uttar Pradesh) me OSL suitable project size par kaam karta hai. Yahan chhat/chhajja leakage, deewar seelan aur water tank seepage aam samasyayein hain.",
     problemNote: "Side-wall se baarish ka paani, ground floor me rising damp aur chhat leakage yahan ke aam case hain.",
     nearby: [
       { label: "Waterproofing services in Uttar Pradesh", href: "/waterproofing-services-in-uttar-pradesh" },
@@ -885,7 +885,7 @@ export const DISTRICT_PAGES: DistrictPage[] = [
     city: "Auraiya", district: "Auraiya", state: "Uttar Pradesh",
     slug: "waterproofing-contractor-in-auraiya",
     localities: ["Auraiya town", "Auraiya district ke anya kasbe"],
-    context: "Auraiya district ke Auraiya aur aas-paas ke kasbon me residential ke saath school, godown aur commercial buildings me waterproofing ki maang badh rahi hai. Uttar Pradesh ke is hisse me garmi-barsaat ka tez mausam RCC chhaton par crack aur seepage ki badi wajah banta hai.",
+    context: "Auraiya district ke Auraiya aur aas-paas ke kasbon me residential ke saath school, godown aur commercial buildings me waterproofing ki zaroorat rehti hai. Uttar Pradesh ke is hisse me garmi-barsaat ka tez mausam RCC chhaton par crack aur seepage ki badi wajah banta hai.",
     problemNote: "Barsaat ke baad deewaron me nami, chhat se tapakna aur overhead tank seepage yahan ki mukhya samasyayein hain.",
     nearby: [
       { label: "Waterproofing services in Uttar Pradesh", href: "/waterproofing-services-in-uttar-pradesh" },
@@ -900,7 +900,7 @@ export const DISTRICT_PAGES: DistrictPage[] = [
     slug: "waterproofing-contractor-in-ayodhya",
     localities: ["Ayodhya town", "Ayodhya district ke anya kasbe"],
     context: "Ayodhya Uttar Pradesh ke Ayodhya district ka kendra hai. Yahan ke gharon me terrace par paani rukna, bathroom se neeche seepage aur bahari deewar se baarish ka paani aana aam shikayatein hain, khaaskar purani imaraton me.",
-    problemNote: "Purane gharon me crack se leakage aur naye gharon me bathroom/terrace waterproofing ki maang sabse zyada hai.",
+    problemNote: "Purane gharon me crack se leakage aur naye gharon me bathroom/terrace waterproofing ki zaroorat aam hai.",
     nearby: [
       { label: "Waterproofing services in Uttar Pradesh", href: "/waterproofing-services-in-uttar-pradesh" },
       { label: 'Waterproofing cost in Patna — rate list', href: '/waterproofing-cost-in-patna' },
@@ -927,7 +927,7 @@ export const DISTRICT_PAGES: DistrictPage[] = [
     city: "Baghpat", district: "Baghpat", state: "Uttar Pradesh",
     slug: "waterproofing-contractor-in-baghpat",
     localities: ["Baghpat town", "Baghpat district ke anya kasbe"],
-    context: "Baghpat aur pure Baghpat district (Uttar Pradesh) me OSL suitable project size par kaam karta hai. Yahan chhat/chhajja leakage, deewar seelan aur water tank seepage ke case sabse zyada aate hain.",
+    context: "Baghpat aur pure Baghpat district (Uttar Pradesh) me OSL suitable project size par kaam karta hai. Yahan chhat/chhajja leakage, deewar seelan aur water tank seepage aam samasyayein hain.",
     problemNote: "Godown/commercial roof seepage ke saath gharon me bathroom aur terrace waterproofing ki zaroorat rehti hai.",
     nearby: [
       { label: "Waterproofing services in Uttar Pradesh", href: "/waterproofing-services-in-uttar-pradesh" },
@@ -969,8 +969,8 @@ export const DISTRICT_PAGES: DistrictPage[] = [
     city: "Balrampur", district: "Balrampur", state: "Uttar Pradesh",
     slug: "waterproofing-contractor-in-balrampur",
     localities: ["Balrampur town", "Balrampur district ke anya kasbe"],
-    context: "Balrampur district ke Balrampur aur aas-paas ke kasbon me residential ke saath school, godown aur commercial buildings me waterproofing ki maang badh rahi hai. Uttar Pradesh ke is hisse me garmi-barsaat ka tez mausam RCC chhaton par crack aur seepage ki badi wajah banta hai.",
-    problemNote: "Purane gharon me crack se leakage aur naye gharon me bathroom/terrace waterproofing ki maang sabse zyada hai.",
+    context: "Balrampur district ke Balrampur aur aas-paas ke kasbon me residential ke saath school, godown aur commercial buildings me waterproofing ki zaroorat rehti hai. Uttar Pradesh ke is hisse me garmi-barsaat ka tez mausam RCC chhaton par crack aur seepage ki badi wajah banta hai.",
+    problemNote: "Purane gharon me crack se leakage aur naye gharon me bathroom/terrace waterproofing ki zaroorat aam hai.",
     nearby: [
       { label: "Waterproofing services in Uttar Pradesh", href: "/waterproofing-services-in-uttar-pradesh" },
       { label: 'Waterproofing cost in Patna — rate list', href: '/waterproofing-cost-in-patna' },
@@ -1011,7 +1011,7 @@ export const DISTRICT_PAGES: DistrictPage[] = [
     city: "Bareilly", district: "Bareilly", state: "Uttar Pradesh",
     slug: "waterproofing-contractor-in-bareilly",
     localities: ["Bareilly town", "Bareilly district ke anya kasbe"],
-    context: "Bareilly aur pure Bareilly district (Uttar Pradesh) me OSL suitable project size par kaam karta hai. Yahan chhat/chhajja leakage, deewar seelan aur water tank seepage ke case sabse zyada aate hain.",
+    context: "Bareilly aur pure Bareilly district (Uttar Pradesh) me OSL suitable project size par kaam karta hai. Yahan chhat/chhajja leakage, deewar seelan aur water tank seepage aam samasyayein hain.",
     problemNote: "Terrace/chhat leakage, deewar seelan aur bathroom waterproofing yahan ki sabse aam zarooratein hain.",
     nearby: [
       { label: "Waterproofing services in Uttar Pradesh", href: "/waterproofing-services-in-uttar-pradesh" },
@@ -1040,7 +1040,7 @@ export const DISTRICT_PAGES: DistrictPage[] = [
     slug: "waterproofing-contractor-in-bhadohi",
     localities: ["Bhadohi town", "Bhadohi district ke anya kasbe"],
     context: "Bhadohi Bhadohi district ka mukhyalaya/pramukh sheher hai, Uttar Pradesh me. Yahan purane gharon ke saath naye pakke makaan, dukaan aur chhoti commercial buildings tezi se badh rahi hain, jahan barsaat ke mausam me chhat aur deewar ki samasya sabse zyada saamne aati hai.",
-    problemNote: "Purane gharon me crack se leakage aur naye gharon me bathroom/terrace waterproofing ki maang sabse zyada hai.",
+    problemNote: "Purane gharon me crack se leakage aur naye gharon me bathroom/terrace waterproofing ki zaroorat aam hai.",
     nearby: [
       { label: "Waterproofing services in Uttar Pradesh", href: "/waterproofing-services-in-uttar-pradesh" },
       { label: 'Waterproofing cost in Patna — rate list', href: '/waterproofing-cost-in-patna' },
@@ -1053,7 +1053,7 @@ export const DISTRICT_PAGES: DistrictPage[] = [
     city: "Bijnor", district: "Bijnor", state: "Uttar Pradesh",
     slug: "waterproofing-contractor-in-bijnor",
     localities: ["Bijnor town", "Bijnor district ke anya kasbe"],
-    context: "Bijnor district ke Bijnor aur aas-paas ke kasbon me residential ke saath school, godown aur commercial buildings me waterproofing ki maang badh rahi hai. Uttar Pradesh ke is hisse me garmi-barsaat ka tez mausam RCC chhaton par crack aur seepage ki badi wajah banta hai.",
+    context: "Bijnor district ke Bijnor aur aas-paas ke kasbon me residential ke saath school, godown aur commercial buildings me waterproofing ki zaroorat rehti hai. Uttar Pradesh ke is hisse me garmi-barsaat ka tez mausam RCC chhaton par crack aur seepage ki badi wajah banta hai.",
     problemNote: "Side-wall se baarish ka paani, ground floor me rising damp aur chhat leakage yahan ke aam case hain.",
     nearby: [
       { label: "Waterproofing services in Uttar Pradesh", href: "/waterproofing-services-in-uttar-pradesh" },
@@ -1095,7 +1095,7 @@ export const DISTRICT_PAGES: DistrictPage[] = [
     city: "Chandauli", district: "Chandauli", state: "Uttar Pradesh",
     slug: "waterproofing-contractor-in-chandauli",
     localities: ["Chandauli town", "Chandauli district ke anya kasbe"],
-    context: "Chandauli aur pure Chandauli district (Uttar Pradesh) me OSL suitable project size par kaam karta hai. Yahan chhat/chhajja leakage, deewar seelan aur water tank seepage ke case sabse zyada aate hain.",
+    context: "Chandauli aur pure Chandauli district (Uttar Pradesh) me OSL suitable project size par kaam karta hai. Yahan chhat/chhajja leakage, deewar seelan aur water tank seepage aam samasyayein hain.",
     problemNote: "Barsaat ke baad deewaron me nami, chhat se tapakna aur overhead tank seepage yahan ki mukhya samasyayein hain.",
     nearby: [
       { label: "Waterproofing services in Uttar Pradesh", href: "/waterproofing-services-in-uttar-pradesh" },
@@ -1110,7 +1110,7 @@ export const DISTRICT_PAGES: DistrictPage[] = [
     slug: "waterproofing-contractor-in-chitrakoot",
     localities: ["Chitrakoot town", "Chitrakoot district ke anya kasbe"],
     context: "Uttar Pradesh ke Chitrakoot district me Chitrakoot ke aas-paas ghane mohalle aur kasbe hain jahan side-wall seepage, bathroom leakage aur terrace waterproofing ki zaroorat har barsaat me badh jati hai.",
-    problemNote: "Purane gharon me crack se leakage aur naye gharon me bathroom/terrace waterproofing ki maang sabse zyada hai.",
+    problemNote: "Purane gharon me crack se leakage aur naye gharon me bathroom/terrace waterproofing ki zaroorat aam hai.",
     nearby: [
       { label: "Waterproofing services in Uttar Pradesh", href: "/waterproofing-services-in-uttar-pradesh" },
       { label: 'Waterproofing cost in Patna — rate list', href: '/waterproofing-cost-in-patna' },
@@ -1137,7 +1137,7 @@ export const DISTRICT_PAGES: DistrictPage[] = [
     city: "Etah", district: "Etah", state: "Uttar Pradesh",
     slug: "waterproofing-contractor-in-etah",
     localities: ["Etah town", "Etah district ke anya kasbe"],
-    context: "Etah district ke Etah aur aas-paas ke kasbon me residential ke saath school, godown aur commercial buildings me waterproofing ki maang badh rahi hai. Uttar Pradesh ke is hisse me garmi-barsaat ka tez mausam RCC chhaton par crack aur seepage ki badi wajah banta hai.",
+    context: "Etah district ke Etah aur aas-paas ke kasbon me residential ke saath school, godown aur commercial buildings me waterproofing ki zaroorat rehti hai. Uttar Pradesh ke is hisse me garmi-barsaat ka tez mausam RCC chhaton par crack aur seepage ki badi wajah banta hai.",
     problemNote: "Godown/commercial roof seepage ke saath gharon me bathroom aur terrace waterproofing ki zaroorat rehti hai.",
     nearby: [
       { label: "Waterproofing services in Uttar Pradesh", href: "/waterproofing-services-in-uttar-pradesh" },
@@ -1179,8 +1179,8 @@ export const DISTRICT_PAGES: DistrictPage[] = [
     city: "Fatehpur", district: "Fatehpur", state: "Uttar Pradesh",
     slug: "waterproofing-contractor-in-fatehpur",
     localities: ["Fatehpur town", "Fatehpur district ke anya kasbe"],
-    context: "Fatehpur aur pure Fatehpur district (Uttar Pradesh) me OSL suitable project size par kaam karta hai. Yahan chhat/chhajja leakage, deewar seelan aur water tank seepage ke case sabse zyada aate hain.",
-    problemNote: "Purane gharon me crack se leakage aur naye gharon me bathroom/terrace waterproofing ki maang sabse zyada hai.",
+    context: "Fatehpur aur pure Fatehpur district (Uttar Pradesh) me OSL suitable project size par kaam karta hai. Yahan chhat/chhajja leakage, deewar seelan aur water tank seepage aam samasyayein hain.",
+    problemNote: "Purane gharon me crack se leakage aur naye gharon me bathroom/terrace waterproofing ki zaroorat aam hai.",
     nearby: [
       { label: "Waterproofing services in Uttar Pradesh", href: "/waterproofing-services-in-uttar-pradesh" },
       { label: 'Waterproofing cost in Patna — rate list', href: '/waterproofing-cost-in-patna' },
@@ -1221,7 +1221,7 @@ export const DISTRICT_PAGES: DistrictPage[] = [
     city: "Ghaziabad", district: "Ghaziabad", state: "Uttar Pradesh",
     slug: "waterproofing-contractor-in-ghaziabad",
     localities: ["Ghaziabad town", "Ghaziabad district ke anya kasbe"],
-    context: "Ghaziabad district ke Ghaziabad aur aas-paas ke kasbon me residential ke saath school, godown aur commercial buildings me waterproofing ki maang badh rahi hai. Uttar Pradesh ke is hisse me garmi-barsaat ka tez mausam RCC chhaton par crack aur seepage ki badi wajah banta hai.",
+    context: "Ghaziabad district ke Ghaziabad aur aas-paas ke kasbon me residential ke saath school, godown aur commercial buildings me waterproofing ki zaroorat rehti hai. Uttar Pradesh ke is hisse me garmi-barsaat ka tez mausam RCC chhaton par crack aur seepage ki badi wajah banta hai.",
     problemNote: "Terrace/chhat leakage, deewar seelan aur bathroom waterproofing yahan ki sabse aam zarooratein hain.",
     nearby: [
       { label: "Waterproofing services in Uttar Pradesh", href: "/waterproofing-services-in-uttar-pradesh" },
@@ -1250,7 +1250,7 @@ export const DISTRICT_PAGES: DistrictPage[] = [
     slug: "waterproofing-contractor-in-gonda",
     localities: ["Gonda town", "Gonda district ke anya kasbe"],
     context: "Gonda (Uttar Pradesh) ke Gonda ilaake me naye construction ke saath waterproofing pehle stage par karwana sabse sahi rehta hai, jabki purane gharon me leakage ka kaaran pehchan kar ilaaj karna padta hai — bina kaaran jaane coating lagana paisa barbaad karta hai.",
-    problemNote: "Purane gharon me crack se leakage aur naye gharon me bathroom/terrace waterproofing ki maang sabse zyada hai.",
+    problemNote: "Purane gharon me crack se leakage aur naye gharon me bathroom/terrace waterproofing ki zaroorat aam hai.",
     nearby: [
       { label: "Waterproofing services in Uttar Pradesh", href: "/waterproofing-services-in-uttar-pradesh" },
       { label: 'Waterproofing cost in Patna — rate list', href: '/waterproofing-cost-in-patna' },
@@ -1263,7 +1263,7 @@ export const DISTRICT_PAGES: DistrictPage[] = [
     city: "Hamirpur", district: "Hamirpur", state: "Uttar Pradesh",
     slug: "waterproofing-contractor-in-hamirpur",
     localities: ["Hamirpur town", "Hamirpur district ke anya kasbe"],
-    context: "Hamirpur aur pure Hamirpur district (Uttar Pradesh) me OSL suitable project size par kaam karta hai. Yahan chhat/chhajja leakage, deewar seelan aur water tank seepage ke case sabse zyada aate hain.",
+    context: "Hamirpur aur pure Hamirpur district (Uttar Pradesh) me OSL suitable project size par kaam karta hai. Yahan chhat/chhajja leakage, deewar seelan aur water tank seepage aam samasyayein hain.",
     problemNote: "Side-wall se baarish ka paani, ground floor me rising damp aur chhat leakage yahan ke aam case hain.",
     nearby: [
       { label: "Waterproofing services in Uttar Pradesh", href: "/waterproofing-services-in-uttar-pradesh" },
@@ -1305,7 +1305,7 @@ export const DISTRICT_PAGES: DistrictPage[] = [
     city: "Hathras", district: "Hathras", state: "Uttar Pradesh",
     slug: "waterproofing-contractor-in-hathras",
     localities: ["Hathras town", "Hathras district ke anya kasbe"],
-    context: "Hathras district ke Hathras aur aas-paas ke kasbon me residential ke saath school, godown aur commercial buildings me waterproofing ki maang badh rahi hai. Uttar Pradesh ke is hisse me garmi-barsaat ka tez mausam RCC chhaton par crack aur seepage ki badi wajah banta hai.",
+    context: "Hathras district ke Hathras aur aas-paas ke kasbon me residential ke saath school, godown aur commercial buildings me waterproofing ki zaroorat rehti hai. Uttar Pradesh ke is hisse me garmi-barsaat ka tez mausam RCC chhaton par crack aur seepage ki badi wajah banta hai.",
     problemNote: "Barsaat ke baad deewaron me nami, chhat se tapakna aur overhead tank seepage yahan ki mukhya samasyayein hain.",
     nearby: [
       { label: "Waterproofing services in Uttar Pradesh", href: "/waterproofing-services-in-uttar-pradesh" },
@@ -1320,7 +1320,7 @@ export const DISTRICT_PAGES: DistrictPage[] = [
     slug: "waterproofing-contractor-in-orai",
     localities: ["Orai town", "Jalaun district ke anya kasbe"],
     context: "Orai Uttar Pradesh ke Jalaun district ka kendra hai. Yahan ke gharon me terrace par paani rukna, bathroom se neeche seepage aur bahari deewar se baarish ka paani aana aam shikayatein hain, khaaskar purani imaraton me.",
-    problemNote: "Purane gharon me crack se leakage aur naye gharon me bathroom/terrace waterproofing ki maang sabse zyada hai.",
+    problemNote: "Purane gharon me crack se leakage aur naye gharon me bathroom/terrace waterproofing ki zaroorat aam hai.",
     nearby: [
       { label: "Waterproofing services in Uttar Pradesh", href: "/waterproofing-services-in-uttar-pradesh" },
       { label: 'Waterproofing cost in Patna — rate list', href: '/waterproofing-cost-in-patna' },
@@ -1347,7 +1347,7 @@ export const DISTRICT_PAGES: DistrictPage[] = [
     city: "Jhansi", district: "Jhansi", state: "Uttar Pradesh",
     slug: "waterproofing-contractor-in-jhansi",
     localities: ["Jhansi town", "Jhansi district ke anya kasbe"],
-    context: "Jhansi aur pure Jhansi district (Uttar Pradesh) me OSL suitable project size par kaam karta hai. Yahan chhat/chhajja leakage, deewar seelan aur water tank seepage ke case sabse zyada aate hain.",
+    context: "Jhansi aur pure Jhansi district (Uttar Pradesh) me OSL suitable project size par kaam karta hai. Yahan chhat/chhajja leakage, deewar seelan aur water tank seepage aam samasyayein hain.",
     problemNote: "Godown/commercial roof seepage ke saath gharon me bathroom aur terrace waterproofing ki zaroorat rehti hai.",
     nearby: [
       { label: "Waterproofing services in Uttar Pradesh", href: "/waterproofing-services-in-uttar-pradesh" },
@@ -1389,8 +1389,8 @@ export const DISTRICT_PAGES: DistrictPage[] = [
     city: "Kasganj", district: "Kasganj", state: "Uttar Pradesh",
     slug: "waterproofing-contractor-in-kasganj",
     localities: ["Kasganj town", "Kasganj district ke anya kasbe"],
-    context: "Kasganj district ke Kasganj aur aas-paas ke kasbon me residential ke saath school, godown aur commercial buildings me waterproofing ki maang badh rahi hai. Uttar Pradesh ke is hisse me garmi-barsaat ka tez mausam RCC chhaton par crack aur seepage ki badi wajah banta hai.",
-    problemNote: "Purane gharon me crack se leakage aur naye gharon me bathroom/terrace waterproofing ki maang sabse zyada hai.",
+    context: "Kasganj district ke Kasganj aur aas-paas ke kasbon me residential ke saath school, godown aur commercial buildings me waterproofing ki zaroorat rehti hai. Uttar Pradesh ke is hisse me garmi-barsaat ka tez mausam RCC chhaton par crack aur seepage ki badi wajah banta hai.",
+    problemNote: "Purane gharon me crack se leakage aur naye gharon me bathroom/terrace waterproofing ki zaroorat aam hai.",
     nearby: [
       { label: "Waterproofing services in Uttar Pradesh", href: "/waterproofing-services-in-uttar-pradesh" },
       { label: 'Waterproofing cost in Patna — rate list', href: '/waterproofing-cost-in-patna' },
@@ -1431,7 +1431,7 @@ export const DISTRICT_PAGES: DistrictPage[] = [
     city: "Lakhimpur", district: "Lakhimpur Kheri", state: "Uttar Pradesh",
     slug: "waterproofing-contractor-in-lakhimpur",
     localities: ["Lakhimpur town", "Lakhimpur Kheri district ke anya kasbe"],
-    context: "Lakhimpur aur pure Lakhimpur Kheri district (Uttar Pradesh) me OSL suitable project size par kaam karta hai. Yahan chhat/chhajja leakage, deewar seelan aur water tank seepage ke case sabse zyada aate hain.",
+    context: "Lakhimpur aur pure Lakhimpur Kheri district (Uttar Pradesh) me OSL suitable project size par kaam karta hai. Yahan chhat/chhajja leakage, deewar seelan aur water tank seepage aam samasyayein hain.",
     problemNote: "Terrace/chhat leakage, deewar seelan aur bathroom waterproofing yahan ki sabse aam zarooratein hain.",
     nearby: [
       { label: "Waterproofing services in Uttar Pradesh", href: "/waterproofing-services-in-uttar-pradesh" },
@@ -1460,7 +1460,7 @@ export const DISTRICT_PAGES: DistrictPage[] = [
     slug: "waterproofing-contractor-in-maharajganj",
     localities: ["Maharajganj town", "Maharajganj district ke anya kasbe"],
     context: "Maharajganj Maharajganj district ka mukhyalaya/pramukh sheher hai, Uttar Pradesh me. Yahan purane gharon ke saath naye pakke makaan, dukaan aur chhoti commercial buildings tezi se badh rahi hain, jahan barsaat ke mausam me chhat aur deewar ki samasya sabse zyada saamne aati hai.",
-    problemNote: "Purane gharon me crack se leakage aur naye gharon me bathroom/terrace waterproofing ki maang sabse zyada hai.",
+    problemNote: "Purane gharon me crack se leakage aur naye gharon me bathroom/terrace waterproofing ki zaroorat aam hai.",
     nearby: [
       { label: "Waterproofing services in Uttar Pradesh", href: "/waterproofing-services-in-uttar-pradesh" },
       { label: 'Waterproofing cost in Patna — rate list', href: '/waterproofing-cost-in-patna' },
@@ -1473,7 +1473,7 @@ export const DISTRICT_PAGES: DistrictPage[] = [
     city: "Mahoba", district: "Mahoba", state: "Uttar Pradesh",
     slug: "waterproofing-contractor-in-mahoba",
     localities: ["Mahoba town", "Mahoba district ke anya kasbe"],
-    context: "Mahoba district ke Mahoba aur aas-paas ke kasbon me residential ke saath school, godown aur commercial buildings me waterproofing ki maang badh rahi hai. Uttar Pradesh ke is hisse me garmi-barsaat ka tez mausam RCC chhaton par crack aur seepage ki badi wajah banta hai.",
+    context: "Mahoba district ke Mahoba aur aas-paas ke kasbon me residential ke saath school, godown aur commercial buildings me waterproofing ki zaroorat rehti hai. Uttar Pradesh ke is hisse me garmi-barsaat ka tez mausam RCC chhaton par crack aur seepage ki badi wajah banta hai.",
     problemNote: "Side-wall se baarish ka paani, ground floor me rising damp aur chhat leakage yahan ke aam case hain.",
     nearby: [
       { label: "Waterproofing services in Uttar Pradesh", href: "/waterproofing-services-in-uttar-pradesh" },
@@ -1515,7 +1515,7 @@ export const DISTRICT_PAGES: DistrictPage[] = [
     city: "Mau", district: "Mau", state: "Uttar Pradesh",
     slug: "waterproofing-contractor-in-mau",
     localities: ["Mau town", "Mau district ke anya kasbe"],
-    context: "Mau aur pure Mau district (Uttar Pradesh) me OSL suitable project size par kaam karta hai. Yahan chhat/chhajja leakage, deewar seelan aur water tank seepage ke case sabse zyada aate hain.",
+    context: "Mau aur pure Mau district (Uttar Pradesh) me OSL suitable project size par kaam karta hai. Yahan chhat/chhajja leakage, deewar seelan aur water tank seepage aam samasyayein hain.",
     problemNote: "Barsaat ke baad deewaron me nami, chhat se tapakna aur overhead tank seepage yahan ki mukhya samasyayein hain.",
     nearby: [
       { label: "Waterproofing services in Uttar Pradesh", href: "/waterproofing-services-in-uttar-pradesh" },
@@ -1530,7 +1530,7 @@ export const DISTRICT_PAGES: DistrictPage[] = [
     slug: "waterproofing-contractor-in-meerut",
     localities: ["Meerut town", "Meerut district ke anya kasbe"],
     context: "Uttar Pradesh ke Meerut district me Meerut ke aas-paas ghane mohalle aur kasbe hain jahan side-wall seepage, bathroom leakage aur terrace waterproofing ki zaroorat har barsaat me badh jati hai.",
-    problemNote: "Purane gharon me crack se leakage aur naye gharon me bathroom/terrace waterproofing ki maang sabse zyada hai.",
+    problemNote: "Purane gharon me crack se leakage aur naye gharon me bathroom/terrace waterproofing ki zaroorat aam hai.",
     nearby: [
       { label: "Waterproofing services in Uttar Pradesh", href: "/waterproofing-services-in-uttar-pradesh" },
       { label: 'Waterproofing cost in Patna — rate list', href: '/waterproofing-cost-in-patna' },
@@ -1557,7 +1557,7 @@ export const DISTRICT_PAGES: DistrictPage[] = [
     city: "Moradabad", district: "Moradabad", state: "Uttar Pradesh",
     slug: "waterproofing-contractor-in-moradabad",
     localities: ["Moradabad town", "Moradabad district ke anya kasbe"],
-    context: "Moradabad district ke Moradabad aur aas-paas ke kasbon me residential ke saath school, godown aur commercial buildings me waterproofing ki maang badh rahi hai. Uttar Pradesh ke is hisse me garmi-barsaat ka tez mausam RCC chhaton par crack aur seepage ki badi wajah banta hai.",
+    context: "Moradabad district ke Moradabad aur aas-paas ke kasbon me residential ke saath school, godown aur commercial buildings me waterproofing ki zaroorat rehti hai. Uttar Pradesh ke is hisse me garmi-barsaat ka tez mausam RCC chhaton par crack aur seepage ki badi wajah banta hai.",
     problemNote: "Godown/commercial roof seepage ke saath gharon me bathroom aur terrace waterproofing ki zaroorat rehti hai.",
     nearby: [
       { label: "Waterproofing services in Uttar Pradesh", href: "/waterproofing-services-in-uttar-pradesh" },
@@ -1599,8 +1599,8 @@ export const DISTRICT_PAGES: DistrictPage[] = [
     city: "Pratapgarh", district: "Pratapgarh", state: "Uttar Pradesh",
     slug: "waterproofing-contractor-in-pratapgarh",
     localities: ["Pratapgarh town", "Pratapgarh district ke anya kasbe"],
-    context: "Pratapgarh aur pure Pratapgarh district (Uttar Pradesh) me OSL suitable project size par kaam karta hai. Yahan chhat/chhajja leakage, deewar seelan aur water tank seepage ke case sabse zyada aate hain.",
-    problemNote: "Purane gharon me crack se leakage aur naye gharon me bathroom/terrace waterproofing ki maang sabse zyada hai.",
+    context: "Pratapgarh aur pure Pratapgarh district (Uttar Pradesh) me OSL suitable project size par kaam karta hai. Yahan chhat/chhajja leakage, deewar seelan aur water tank seepage aam samasyayein hain.",
+    problemNote: "Purane gharon me crack se leakage aur naye gharon me bathroom/terrace waterproofing ki zaroorat aam hai.",
     nearby: [
       { label: "Waterproofing services in Uttar Pradesh", href: "/waterproofing-services-in-uttar-pradesh" },
       { label: 'Waterproofing cost in Patna — rate list', href: '/waterproofing-cost-in-patna' },
@@ -1641,7 +1641,7 @@ export const DISTRICT_PAGES: DistrictPage[] = [
     city: "Saharanpur", district: "Saharanpur", state: "Uttar Pradesh",
     slug: "waterproofing-contractor-in-saharanpur",
     localities: ["Saharanpur town", "Saharanpur district ke anya kasbe"],
-    context: "Saharanpur district ke Saharanpur aur aas-paas ke kasbon me residential ke saath school, godown aur commercial buildings me waterproofing ki maang badh rahi hai. Uttar Pradesh ke is hisse me garmi-barsaat ka tez mausam RCC chhaton par crack aur seepage ki badi wajah banta hai.",
+    context: "Saharanpur district ke Saharanpur aur aas-paas ke kasbon me residential ke saath school, godown aur commercial buildings me waterproofing ki zaroorat rehti hai. Uttar Pradesh ke is hisse me garmi-barsaat ka tez mausam RCC chhaton par crack aur seepage ki badi wajah banta hai.",
     problemNote: "Terrace/chhat leakage, deewar seelan aur bathroom waterproofing yahan ki sabse aam zarooratein hain.",
     nearby: [
       { label: "Waterproofing services in Uttar Pradesh", href: "/waterproofing-services-in-uttar-pradesh" },
@@ -1670,7 +1670,7 @@ export const DISTRICT_PAGES: DistrictPage[] = [
     slug: "waterproofing-contractor-in-khalilabad",
     localities: ["Khalilabad town", "Sant Kabir Nagar district ke anya kasbe"],
     context: "Sant Kabir Nagar (Uttar Pradesh) ke Khalilabad ilaake me naye construction ke saath waterproofing pehle stage par karwana sabse sahi rehta hai, jabki purane gharon me leakage ka kaaran pehchan kar ilaaj karna padta hai — bina kaaran jaane coating lagana paisa barbaad karta hai.",
-    problemNote: "Purane gharon me crack se leakage aur naye gharon me bathroom/terrace waterproofing ki maang sabse zyada hai.",
+    problemNote: "Purane gharon me crack se leakage aur naye gharon me bathroom/terrace waterproofing ki zaroorat aam hai.",
     nearby: [
       { label: "Waterproofing services in Uttar Pradesh", href: "/waterproofing-services-in-uttar-pradesh" },
       { label: 'Waterproofing cost in Patna — rate list', href: '/waterproofing-cost-in-patna' },
@@ -1683,7 +1683,7 @@ export const DISTRICT_PAGES: DistrictPage[] = [
     city: "Shahjahanpur", district: "Shahjahanpur", state: "Uttar Pradesh",
     slug: "waterproofing-contractor-in-shahjahanpur",
     localities: ["Shahjahanpur town", "Shahjahanpur district ke anya kasbe"],
-    context: "Shahjahanpur aur pure Shahjahanpur district (Uttar Pradesh) me OSL suitable project size par kaam karta hai. Yahan chhat/chhajja leakage, deewar seelan aur water tank seepage ke case sabse zyada aate hain.",
+    context: "Shahjahanpur aur pure Shahjahanpur district (Uttar Pradesh) me OSL suitable project size par kaam karta hai. Yahan chhat/chhajja leakage, deewar seelan aur water tank seepage aam samasyayein hain.",
     problemNote: "Side-wall se baarish ka paani, ground floor me rising damp aur chhat leakage yahan ke aam case hain.",
     nearby: [
       { label: "Waterproofing services in Uttar Pradesh", href: "/waterproofing-services-in-uttar-pradesh" },
@@ -1725,7 +1725,7 @@ export const DISTRICT_PAGES: DistrictPage[] = [
     city: "Naugarh", district: "Siddharthnagar", state: "Uttar Pradesh",
     slug: "waterproofing-contractor-in-naugarh",
     localities: ["Naugarh town", "Siddharthnagar district ke anya kasbe"],
-    context: "Siddharthnagar district ke Naugarh aur aas-paas ke kasbon me residential ke saath school, godown aur commercial buildings me waterproofing ki maang badh rahi hai. Uttar Pradesh ke is hisse me garmi-barsaat ka tez mausam RCC chhaton par crack aur seepage ki badi wajah banta hai.",
+    context: "Siddharthnagar district ke Naugarh aur aas-paas ke kasbon me residential ke saath school, godown aur commercial buildings me waterproofing ki zaroorat rehti hai. Uttar Pradesh ke is hisse me garmi-barsaat ka tez mausam RCC chhaton par crack aur seepage ki badi wajah banta hai.",
     problemNote: "Barsaat ke baad deewaron me nami, chhat se tapakna aur overhead tank seepage yahan ki mukhya samasyayein hain.",
     nearby: [
       { label: "Waterproofing services in Uttar Pradesh", href: "/waterproofing-services-in-uttar-pradesh" },
@@ -1740,7 +1740,7 @@ export const DISTRICT_PAGES: DistrictPage[] = [
     slug: "waterproofing-contractor-in-sitapur",
     localities: ["Sitapur town", "Sitapur district ke anya kasbe"],
     context: "Sitapur Uttar Pradesh ke Sitapur district ka kendra hai. Yahan ke gharon me terrace par paani rukna, bathroom se neeche seepage aur bahari deewar se baarish ka paani aana aam shikayatein hain, khaaskar purani imaraton me.",
-    problemNote: "Purane gharon me crack se leakage aur naye gharon me bathroom/terrace waterproofing ki maang sabse zyada hai.",
+    problemNote: "Purane gharon me crack se leakage aur naye gharon me bathroom/terrace waterproofing ki zaroorat aam hai.",
     nearby: [
       { label: "Waterproofing services in Uttar Pradesh", href: "/waterproofing-services-in-uttar-pradesh" },
       { label: 'Waterproofing cost in Patna — rate list', href: '/waterproofing-cost-in-patna' },
@@ -1767,7 +1767,7 @@ export const DISTRICT_PAGES: DistrictPage[] = [
     city: "Sultanpur", district: "Sultanpur", state: "Uttar Pradesh",
     slug: "waterproofing-contractor-in-sultanpur",
     localities: ["Sultanpur town", "Sultanpur district ke anya kasbe"],
-    context: "Sultanpur aur pure Sultanpur district (Uttar Pradesh) me OSL suitable project size par kaam karta hai. Yahan chhat/chhajja leakage, deewar seelan aur water tank seepage ke case sabse zyada aate hain.",
+    context: "Sultanpur aur pure Sultanpur district (Uttar Pradesh) me OSL suitable project size par kaam karta hai. Yahan chhat/chhajja leakage, deewar seelan aur water tank seepage aam samasyayein hain.",
     problemNote: "Godown/commercial roof seepage ke saath gharon me bathroom aur terrace waterproofing ki zaroorat rehti hai.",
     nearby: [
       { label: "Waterproofing services in Uttar Pradesh", href: "/waterproofing-services-in-uttar-pradesh" },
@@ -1827,93 +1827,6 @@ export const STATE_HUBS: StateHub[] = [
       Sheikhpura: '/waterproofing-contractor-in-sheikhpura',
       Sheohar: '/waterproofing-contractor-in-sheohar',
       Supaul: '/waterproofing-contractor-in-supaul',
-      Chatra: '/waterproofing-contractor-in-chatra',
-      Dumka: '/waterproofing-contractor-in-dumka',
-      Garhwa: '/waterproofing-contractor-in-garhwa',
-      Giridih: '/waterproofing-contractor-in-giridih',
-      Godda: '/waterproofing-contractor-in-godda',
-      Gumla: '/waterproofing-contractor-in-gumla',
-      Jamtara: '/waterproofing-contractor-in-jamtara',
-      Khunti: '/waterproofing-contractor-in-khunti',
-      Koderma: '/waterproofing-contractor-in-koderma',
-      Latehar: '/waterproofing-contractor-in-latehar',
-      Lohardaga: '/waterproofing-contractor-in-lohardaga',
-      Pakur: '/waterproofing-contractor-in-pakur',
-      Palamu: '/waterproofing-contractor-in-medininagar-palamu',
-      Ramgarh: '/waterproofing-contractor-in-ramgarh',
-      Sahibganj: '/waterproofing-contractor-in-sahibganj',
-      'Seraikela-Kharsawan': '/waterproofing-contractor-in-saraikela',
-      Simdega: '/waterproofing-contractor-in-simdega',
-      'West Singhbhum': '/waterproofing-contractor-in-chaibasa',
-      Aligarh: '/waterproofing-contractor-in-aligarh',
-      'Ambedkar Nagar': '/waterproofing-contractor-in-akbarpur-ambedkar-nagar',
-      Amethi: '/waterproofing-contractor-in-gauriganj',
-      Amroha: '/waterproofing-contractor-in-amroha',
-      Auraiya: '/waterproofing-contractor-in-auraiya',
-      Ayodhya: '/waterproofing-contractor-in-ayodhya',
-      Azamgarh: '/waterproofing-contractor-in-azamgarh',
-      Bagpat: '/waterproofing-contractor-in-baghpat',
-      Bahraich: '/waterproofing-contractor-in-bahraich',
-      Ballia: '/waterproofing-contractor-in-ballia',
-      Balrampur: '/waterproofing-contractor-in-balrampur',
-      Banda: '/waterproofing-contractor-in-banda',
-      Barabanki: '/waterproofing-contractor-in-barabanki',
-      Bareilly: '/waterproofing-contractor-in-bareilly',
-      Basti: '/waterproofing-contractor-in-basti',
-      Bhadohi: '/waterproofing-contractor-in-bhadohi',
-      Bijnor: '/waterproofing-contractor-in-bijnor',
-      Budaun: '/waterproofing-contractor-in-budaun',
-      Bulandshahr: '/waterproofing-contractor-in-bulandshahr',
-      Chandauli: '/waterproofing-contractor-in-chandauli',
-      Chitrakoot: '/waterproofing-contractor-in-chitrakoot',
-      Deoria: '/waterproofing-contractor-in-deoria',
-      Etah: '/waterproofing-contractor-in-etah',
-      Etawah: '/waterproofing-contractor-in-etawah',
-      Farrukhabad: '/waterproofing-contractor-in-farrukhabad',
-      Fatehpur: '/waterproofing-contractor-in-fatehpur',
-      Firozabad: '/waterproofing-contractor-in-firozabad',
-      'Gautam Buddha Nagar': '/waterproofing-contractor-in-noida',
-      Ghaziabad: '/waterproofing-contractor-in-ghaziabad',
-      Ghazipur: '/waterproofing-contractor-in-ghazipur',
-      Gonda: '/waterproofing-contractor-in-gonda',
-      Hamirpur: '/waterproofing-contractor-in-hamirpur',
-      Hapur: '/waterproofing-contractor-in-hapur',
-      Hardoi: '/waterproofing-contractor-in-hardoi',
-      Hathras: '/waterproofing-contractor-in-hathras',
-      Jalaun: '/waterproofing-contractor-in-orai',
-      Jaunpur: '/waterproofing-contractor-in-jaunpur',
-      Jhansi: '/waterproofing-contractor-in-jhansi',
-      Kannauj: '/waterproofing-contractor-in-kannauj',
-      'Kanpur Dehat': '/waterproofing-contractor-in-akbarpur-kanpur-dehat',
-      Kasganj: '/waterproofing-contractor-in-kasganj',
-      Kaushambi: '/waterproofing-contractor-in-manjhanpur',
-      Kushinagar: '/waterproofing-contractor-in-padrauna',
-      'Lakhimpur Kheri': '/waterproofing-contractor-in-lakhimpur',
-      Lalitpur: '/waterproofing-contractor-in-lalitpur',
-      Maharajganj: '/waterproofing-contractor-in-maharajganj',
-      Mahoba: '/waterproofing-contractor-in-mahoba',
-      Mainpuri: '/waterproofing-contractor-in-mainpuri',
-      Mathura: '/waterproofing-contractor-in-mathura',
-      Mau: '/waterproofing-contractor-in-mau',
-      Meerut: '/waterproofing-contractor-in-meerut',
-      Mirzapur: '/waterproofing-contractor-in-mirzapur',
-      Moradabad: '/waterproofing-contractor-in-moradabad',
-      Muzaffarnagar: '/waterproofing-contractor-in-muzaffarnagar',
-      Pilibhit: '/waterproofing-contractor-in-pilibhit',
-      Pratapgarh: '/waterproofing-contractor-in-pratapgarh',
-      Raebareli: '/waterproofing-contractor-in-raebareli',
-      Rampur: '/waterproofing-contractor-in-rampur',
-      Saharanpur: '/waterproofing-contractor-in-saharanpur',
-      Sambhal: '/waterproofing-contractor-in-sambhal',
-      'Sant Kabir Nagar': '/waterproofing-contractor-in-khalilabad',
-      Shahjahanpur: '/waterproofing-contractor-in-shahjahanpur',
-      Shamli: '/waterproofing-contractor-in-shamli',
-      Shravasti: '/waterproofing-contractor-in-bhinga',
-      Siddharthnagar: '/waterproofing-contractor-in-naugarh',
-      Sitapur: '/waterproofing-contractor-in-sitapur',
-      Sonbhadra: '/waterproofing-contractor-in-robertsganj',
-      Sultanpur: '/waterproofing-contractor-in-sultanpur',
-      Unnao: '/waterproofing-contractor-in-unnao',
     },
   },
   {
@@ -1952,3 +1865,46 @@ export const districtDisplayName = (d: DistrictPage) =>
 
 export const districtBySlug = (slug: string) => DISTRICT_PAGES.find((d) => d.slug === slug)
 export const stateHubBySlug = (slug: string) => STATE_HUBS.find((s) => s.slug === slug)
+
+/** Phase 15: deterministic same-state sibling links (next 4 by array order,
+ * wrapping). No geographic-adjacency claim is made. */
+export const siblingDistricts = (d: DistrictPage, count = 4): DistrictPage[] => {
+  const same = DISTRICT_PAGES.filter((x) => x.state === d.state)
+  const i = same.findIndex((x) => x.slug === d.slug)
+  return Array.from({ length: Math.min(count, same.length - 1) }, (_, k) => same[(i + k + 1) % same.length])
+}
+
+/** Generic locality lists (templated batch) must not read as sourced
+ * localities; render a district-wide service-area line instead. */
+export const hasSourcedLocalities = (d: DistrictPage) =>
+  !(d.localities.length <= 2 && d.localities.some((l) => l.includes('anya kasbe')))
+
+const slugSeed = (slug: string) => [...slug].reduce((a, c) => a + c.charCodeAt(0), 0)
+
+/** Service-led problem-note variants (no new local facts), rotated by slug. */
+const PROBLEM_VARIANTS = [
+  'Terrace par khada paani aur drain blockage leakage ki aam wajah banta hai.',
+  'Bathroom floor trap aur grout gap se neeche seelan aana aam samasya hai.',
+  'Bahari deewar ke cracks se baarish ka paani andar ghus sakta hai.',
+  'Overhead/underground tank ke joints se seepage deewar tak pahunch sakta hai.',
+  'Ground floor me zameen se uthne wali nami (rising damp) paint kharab karti hai.',
+  'Parapet aur chhajja ke joints se paani ghusna purane gharon me aam hai.',
+  'Expansion joint khulne se badi chhaton par leakage ka risk badhta hai.',
+  'Basement/underground hisse me hydrostatic pressure se seepage ho sakta hai.',
+  'Pipe shaft aur plumbing leakage aksar waterproofing failure jaisa dikhta hai.',
+  'Purani coating ukhadne par nayi coating se pehle surface preparation zaroori hai.',
+  'Brick-bat coba ya slope kharab ho to chhat par paani rukta hai.',
+  'Injection grouting ka sahi upyog crack/joint se aane wale paani me hota hai.',
+]
+export const problemNoteVariant = (d: DistrictPage) => PROBLEM_VARIANTS[slugSeed(d.slug) % PROBLEM_VARIANTS.length]
+
+/** Extra rotating FAQ (tank, expansion joint, quote compare, warranty
+ * process, monsoon timing) to reduce template repetition. */
+const EXTRA_FAQS = [
+  (city: string) => ({ question: `${city} me pani tanki waterproofing ka rate kya hai?`, answer: 'Water tank waterproofing ₹40 per sq ft se shuru hai (andar ki satah ke hisaab se); material+labour aam taur par shamil, GST extra. Final quote tanki ki haalat dekh kar milta hai.' }),
+  (city: string) => ({ question: `${city} me expansion joint treatment hota hai kya?`, answer: 'Haan, expansion joint treatment ₹100 per running ft se shuru hai. Joint ki chaudaai aur purana sealant dekh kar sahi system tay hota hai.' }),
+  (city: string) => ({ question: `${city} me waterproofing quote compare karte time kya check karun?`, answer: 'Surface preparation, material ka naam/type, coat/layer, GST, warranty terms aur payment terms likhit me check karein. Sirf sabse sasta rate dekhna sahi tulna nahi hai.' }),
+  (city: string) => ({ question: `${city} me warranty process kaise kaam karta hai?`, answer: 'Eligible projects par written warranty quotation ke saath likhit terms me milti hai. Warranty agreed work ke defects cover karti hai; structural movement, physical damage aur scope ke bahar ka kaam excluded rehta hai.' }),
+  (city: string) => ({ question: `${city} me barsaat ke mausam me waterproofing ho sakti hai kya?`, answer: 'Zyadatar systems ko sookhi surface chahiye, isliye barsaat me aksar temporary rok-thaam karke asal kaam mausam khulne par hota hai. Site dekh kar sahi samay bataya jata hai.' }),
+]
+export const extraDistrictFaq = (d: DistrictPage) => EXTRA_FAQS[slugSeed(d.slug) % EXTRA_FAQS.length](districtDisplayName(d))
