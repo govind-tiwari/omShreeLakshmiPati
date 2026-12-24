@@ -6,9 +6,21 @@ import { captureAttribution } from './attribution.js'
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID
 let listenerAttached = false
 
+function isGaDebugEnabled() {
+  try {
+    if (new URLSearchParams(window.location.search).get('debug_mode') === 'true') {
+      window.sessionStorage.setItem('osl_ga_debug', '1')
+    }
+    return window.sessionStorage.getItem('osl_ga_debug') === '1'
+  } catch {
+    return false
+  }
+}
+
 export function track(name, params = {}) {
   if (typeof window === 'undefined') return
-  window.gtag?.('event', name, params)
+  const eventParams = isGaDebugEnabled() ? { ...params, debug_mode: true } : params
+  window.gtag?.('event', name, eventParams)
 }
 
 const PRIMARY_DIGITS = '7070996655'
