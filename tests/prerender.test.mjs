@@ -306,6 +306,9 @@ test('review button: GBP link constant, placements, review_click, no rating sche
     assert.doesNotMatch(src, /aggregateRating/)
   }
   assert.match(analytics, /track\('review_click'/)
+  assert.match(analytics, /isGaDebugEnabled/)
+  assert.match(analytics, /debug_mode: true/)
+  assert.match(analytics, /osl_ga_debug/)
   assert.match(ga, /debug_mode/)
   assert.match(ga, /osl_ga_debug/)
 })
