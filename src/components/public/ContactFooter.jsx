@@ -6,7 +6,7 @@ import { validPhone } from '../../utils/helpers'
 import { track } from '../../utils/analytics'
 import { getAttribution, leadSource } from '../../utils/attribution'
 import { ENQUIRY_TYPES, validateInquiry } from '../../utils/inquiry'
-import { BUSINESS_ADDRESS, BUSINESS_EMAIL, BUSINESS_HOURS, GOOGLE_REVIEW_URL, PHONE_DISPLAY, PHONE_TEL, WHATSAPP_NUMBER } from '../../lib/site'
+import { BUSINESS_ADDRESS, BUSINESS_EMAIL, BUSINESS_HOURS, GOOGLE_REVIEW_URL, LUCKNOW_BRANCH_ADDRESS, LUCKNOW_BRANCH_PATH, PHONE_DISPLAY, PHONE_TEL, WHATSAPP_NUMBER } from '../../lib/site'
 import { serviceLinkFor } from '../../lib/services'
 import { visibleServices } from '../../utils/seo'
 
@@ -353,7 +353,7 @@ export function Footer({ company = {}, services = [] }) {
           <div style={{ fontFamily: 'var(--fd)', fontSize: '1.1rem', fontWeight: 700, color: 'var(--white)' }}>
             OSL <span style={{ color: 'var(--amber)' }}>Waterproofing Solution & Chemicals</span>
           </div>
-          <p>Waterproofing contractor in Patna, Bihar — terrace, bathroom, basement and seepage treatment since {company.founded || '2014'}.</p>
+          <p>Waterproofing contractor in Patna, Bihar, with a branch in Lucknow, Uttar Pradesh — terrace, bathroom, basement and seepage treatment since {company.founded || '2014'}.</p>
           <p style={{ marginTop: '.75rem' }}>
             Work done by OSL? Share your honest experience.{' '}
             <a href={GOOGLE_REVIEW_URL} target="_blank" rel="noopener noreferrer" className="clickable" data-analytics-location="footer" style={{ color: 'var(--amber)', fontWeight: 600 }}>
@@ -385,6 +385,8 @@ export function Footer({ company = {}, services = [] }) {
             <li><a href="/products" className="clickable">Waterproofing products</a></li>
             <li><a href="/projects" className="clickable">Our projects</a></li>
             <li><a href="/blogs" className="clickable">Waterproofing guides</a></li>
+            <li><a href={LUCKNOW_BRANCH_PATH} className="clickable">Waterproofing in Lucknow</a></li>
+            <li><a href="/contact#lucknow-branch" className="clickable">Lucknow branch</a></li>
             <li><a href="/contact" className="clickable">Contact us</a></li>
             <li><a href="/privacy-policy" className="clickable">Privacy policy</a></li>
             <li><a href="/terms" className="clickable">Terms &amp; conditions</a></li>
@@ -397,6 +399,7 @@ export function Footer({ company = {}, services = [] }) {
             {company.phone2 ? <li><a href={tel(company.phone2)} className="clickable">{company.phone2}</a></li> : null}
             <li><a href={`mailto:${company.email || BUSINESS_EMAIL}`} className="clickable">{company.email || BUSINESS_EMAIL}</a></li>
             <li style={{ color: 'var(--steel)', fontSize: '.82rem', lineHeight: 1.6 }}>{company.address || BUSINESS_ADDRESS}</li>
+            <li style={{ color: 'var(--steel)', fontSize: '.82rem', lineHeight: 1.6 }}>Lucknow branch: {LUCKNOW_BRANCH_ADDRESS}</li>
             <li style={{ color: 'var(--steel)', fontSize: '.82rem', lineHeight: 1.6 }}>{BUSINESS_HOURS}</li>
           </ul>
         </motion.div>
