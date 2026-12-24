@@ -11,6 +11,7 @@ import {
   BUSINESS_HOURS,
   GOOGLE_REVIEW_URL,
   LUCKNOW_BRANCH_ADDRESS,
+  LUCKNOW_BRANCH_LANDMARKS,
   LUCKNOW_BRANCH_PATH,
   PHONE_DISPLAY,
   PHONE_TEL,
@@ -78,6 +79,8 @@ export default async function ContactPage() {
             Phone: <a href={PHONE_TEL}>+91-{PHONE_DISPLAY}</a>
             <br />
             Hours: {BUSINESS_HOURS}
+            <br />
+            {LUCKNOW_BRANCH_LANDMARKS}
             <br />
             <Link href={LUCKNOW_BRANCH_PATH}>Waterproofing services in Lucknow</Link>
           </p>

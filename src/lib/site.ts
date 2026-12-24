@@ -15,6 +15,9 @@ export const BUSINESS_HOURS = 'Open 24 hours (24×7)'
 export const LUCKNOW_BRANCH_ADDRESS =
   'QX9H+66, Shanti Nager, Baraulikhalilabad, Lucknow, Uttar Pradesh 226002'
 export const LUCKNOW_BRANCH_PATH = '/blog/waterproofing-service-contractor-company-in-lucknow-uttar-pradesh'
+/** Owner-supplied nearby landmarks/distances, labelled approximate on the site. */
+export const LUCKNOW_BRANCH_LANDMARKS =
+  'Nearby landmarks (approximate): near Shaheed Path; Birla Open Minds International School approx. 400 m; Medanta Super Speciality Hospital approx. 1.3–1.5 km; LuLu Mall, Lucknow approx. 2.3–2.4 km.'
 /** GBP ask-for-reviews link, copied from Google Business Profile 2026-12-24. */
 export const GOOGLE_REVIEW_URL = 'https://g.page/r/CYLWKhKjcBt4EAE/review'
 
