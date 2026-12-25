@@ -18,6 +18,7 @@ import {
 import { COST_RATES } from '@/lib/cost-rates'
 import { PHONE_DISPLAY, PHONE_TEL, SITE_NAME, WHATSAPP_NUMBER, getSiteUrl } from '@/lib/site'
 import StickyContactCta from '@/components/public/StickyContactCta'
+import RatesTable from '@/components/public/RatesTable'
 import { blogHeading, blogPath, visibleServices } from '@/utils/seo'
 import { SERVICE_AREA_SERVED } from '@/utils/structured-data'
 
@@ -92,7 +93,12 @@ export default async function ServicePage({ params }: Props) {
           <header className="service-header">
             <div className="section-lbl">{service.serviceType}</div>
             <h1>{service.h1}</h1>
-            <p className="service-lead">{service.summary}</p>
+            <p className="service-lead">
+              {service.summary}
+              {rate
+                ? ` Starting rate: ${rate.unitLabel}. OSL has served customers since 2014; final quote follows site inspection.`
+                : ' OSL has served customers since 2014, with a Patna base and Lucknow branch; final quote follows site inspection.'}
+            </p>
             <div className="service-cta-row">
               <a className="btn btn-primary clickable" href={PHONE_TEL}>
                 {`Call Now: ${PHONE_DISPLAY}`}
@@ -107,6 +113,8 @@ export default async function ServicePage({ params }: Props) {
               </a>
             </div>
           </header>
+
+          {!rate ? <RatesTable compact heading="Starting rates and quote terms" /> : null}
 
           <section className="service-section" aria-labelledby="service-details-heading">
             <h2 id="service-details-heading">What this service covers</h2>

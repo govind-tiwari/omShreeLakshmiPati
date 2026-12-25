@@ -67,7 +67,7 @@ export default async function ServicesPage() {
           <div className="section-lbl">Our Services</div>
           <h1>Waterproofing Services in Patna, Bihar, Jharkhand &amp; Uttar Pradesh</h1>
           <p className="service-lead">
-            OSL Waterproofing Solution &amp; Chemicals Patna based hai (since 2014) aur terrace,
+            OSL Waterproofing Solution &amp; Chemicals Patna based hai (since 2014), Lucknow branch ke saath, aur terrace,
             bathroom, basement, wall seepage, water tank, expansion joint, injection grouting aur
             brick-bat coba ka kaam karta hai. Starting rates ₹30 per sq ft se hain; material aur
             labour aam taur par shamil, GST extra. Patna aur aas-paas inspection free hai, aur

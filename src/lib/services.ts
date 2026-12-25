@@ -608,7 +608,7 @@ export const SERVICE_PAGES: ServiceLanding[] = [
     summary:
       'Waterproofing contractor for homes, shops, apartments and commercial buildings in Uttar Pradesh, with inspection-led repair for leakage and dampness.',
     description: [
-      'OSL Waterproofing Solution & Chemicals accepts waterproofing projects in Uttar Pradesh for homes, shops, apartments, offices and commercial buildings. Our main office is in Patna, Bihar, and projects in Uttar Pradesh are confirmed after we review the location, site condition and team availability. We handle terrace and roof leakage, bathroom seepage, basement dampness, wall cracks and expansion joint repairs.',
+      'OSL Waterproofing Solution & Chemicals accepts waterproofing projects in Uttar Pradesh for homes, shops, apartments, offices and commercial buildings. Our main office is in Patna, Bihar, with a Lucknow branch in Uttar Pradesh; other Uttar Pradesh projects are confirmed after we review the location, site condition and team availability. We handle terrace and roof leakage, bathroom seepage, basement dampness, wall cracks and expansion joint repairs.',
       'We inspect the site before recommending a repair. For a terrace leak, we check the slab, parapet, slope, drains and existing waterproofing. For a bathroom or wall leak, we trace the water source and check pipe joints, tile joints and cracks. Then we explain the repair options and the materials we plan to use, so the scope is clear before work begins.',
       'Our team uses Sika and Fosroc repair materials where they suit the site. We serve Lucknow, Varanasi and nearby areas subject to project confirmation, and other locations in Uttar Pradesh are reviewed case by case. Call or WhatsApp 7070996655 with the property location and details of the leakage so we can discuss the next step.',
     ],
@@ -810,7 +810,7 @@ export const SERVICE_FAQS: Record<string, ServiceFaq[]> = {
     {
       question: 'Do you serve Lucknow and Varanasi in Uttar Pradesh?',
       answer:
-        'Yes, subject to project confirmation. Our main office is in Patna, Bihar, and we review the location, site condition and team availability before booking.',
+        'Yes. We have a Lucknow branch; Varanasi and other Uttar Pradesh locations are subject to project confirmation after we review location, site condition and team availability.',
     },
     {
       question: 'Which services are available in Uttar Pradesh?',
@@ -820,7 +820,7 @@ export const SERVICE_FAQS: Record<string, ServiceFaq[]> = {
     {
       question: 'Do you have a local office in Uttar Pradesh?',
       answer:
-        'No. We do not claim a local office or branch in Uttar Pradesh. Projects are handled from our Patna office subject to site and location confirmation.',
+        'Yes — OSL has a Lucknow branch at QX9H+66, Shanti Nager, Baraulikhalilabad, Lucknow, Uttar Pradesh 226002. Other Uttar Pradesh districts are served by our travel team for suitable project sizes, subject to site and location confirmation.',
     },
   ],
 }

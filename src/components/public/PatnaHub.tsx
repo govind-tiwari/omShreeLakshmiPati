@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { COST_RATES } from '@/lib/cost-rates'
+import RatesTable from './RatesTable'
 import { PHONE_DISPLAY, PHONE_TEL, whatsappHref } from '@/lib/site'
 
 /**
@@ -133,43 +133,7 @@ export default function PatnaHub() {
         </article>
       </div>
 
-      <h3 className="patna-areas-title" id="patna-rates-table">
-        Waterproofing Starting Rates in Patna
-      </h3>
-      <div className="table-responsive patna-rates-table">
-        <table className="table">
-          <caption>
-            OSL Waterproofing starting rates in Patna — material aur labour aam taur par shamil,
-            GST extra, final quote free site inspection ke baad
-          </caption>
-          <thead>
-            <tr>
-              <th scope="col">Service</th>
-              <th scope="col">Starting rate</th>
-              <th scope="col">Unit</th>
-              <th scope="col">Note</th>
-            </tr>
-          </thead>
-          <tbody>
-            {COST_RATES.map((rate) => (
-              <tr key={rate.slug}>
-                <th scope="row">
-                  {rate.serviceHref ? (
-                    <Link href={rate.serviceHref}>{rate.service} in Patna</Link>
-                  ) : (
-                    `${rate.service} in Patna`
-                  )}
-                  <br />
-                  {rate.hindi}
-                </th>
-                <td>₹{rate.rate} se shuru</td>
-                <td>per {rate.unit}</td>
-                <td>{rate.note}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <RatesTable heading="Waterproofing Starting Rates in Patna" locationLabel="Patna" />
       <p className="patna-terms">
         Ye starting rates hain — final price site condition, area, material aur treatment method
         par depend karti hai. Minimum job value service aur location ke hisaab se tay hoti hai.{' '}

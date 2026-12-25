@@ -7,6 +7,8 @@ import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema'
 import FAQSchema from '@/components/seo/FAQSchema'
 import { getPublicContent } from '@/lib/content'
 import { COST_FAQS, COST_RATES } from '@/lib/cost-rates'
+import RatesTable from '@/components/public/RatesTable'
+import { RATES_CONFIRMED_DATE } from '@/lib/site'
 import { buildMetadata } from '@/lib/metadata'
 import { PHONE_DISPLAY, PHONE_TEL, getSiteUrl, whatsappHref } from '@/lib/site'
 import { visibleServices } from '@/utils/seo'
@@ -43,7 +45,7 @@ export default async function WaterproofingCostPage() {
             terrace/chhat ₹35, bathroom ₹45, basement ₹60 per sq ft se shuru. Rates me material
             aur labour aam taur par shamil hote hain, GST extra lagta hai, aur Patna &amp;
             aas-paas me site inspection free hai. Final quotation inspection ke baad milta hai aur
-            15 din valid rehta hai.
+            15 din valid rehta hai. Rates confirmed: {RATES_CONFIRMED_DATE}.
           </p>
           <div className="service-cta-row">
             <a className="btn btn-primary clickable" href={PHONE_TEL}>
@@ -60,38 +62,7 @@ export default async function WaterproofingCostPage() {
           </div>
         </header>
 
-        <section className="service-section" aria-labelledby="rate-table-heading">
-          <h2 id="rate-table-heading">Waterproofing Price List — Patna</h2>
-          <div className="table-responsive">
-            <table className="table">
-              <thead>
-                <tr>
-                  <th>Service</th>
-                  <th>Starting rate</th>
-                  <th>Unit</th>
-                </tr>
-              </thead>
-              <tbody>
-                {COST_RATES.map((rate) => (
-                  <tr key={rate.slug}>
-                    <td>
-                      <strong>{rate.service}</strong>
-                      <br />
-                      {rate.hindi}
-                    </td>
-                    <td>₹{rate.rate} se shuru</td>
-                    <td>per {rate.unit}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p>
-            Ye sab <strong>starting rates</strong> hain. Final price site condition, area,
-            material aur treatment method par depend karti hai. Minimum job value service aur
-            location ke hisaab se tay hoti hai.
-          </p>
-        </section>
+        <RatesTable heading="Waterproofing Price List — Patna" locationLabel="Patna" />
 
         <section className="service-section" aria-labelledby="estimator-heading">
           <h2 id="estimator-heading">Waterproofing Cost Calculator — Starting Estimate</h2>
