@@ -107,7 +107,9 @@ export default async function DistrictOrStatePage({
     const faqs = [
       {
         question: `${s.state} ke kin districts me OSL waterproofing kaam karta hai?`,
-        answer: `OSL ${s.state} ke sabhi ${s.districts.length} districts me suitable project size par kaam karta hai. Patna se team travel karti hai, isliye door ke districts me minimum job value aur schedule pehle phone par confirm hota hai.`,
+        answer: s.state === 'Uttar Pradesh'
+          ? `OSL Uttar Pradesh ke sabhi ${s.districts.length} districts me suitable project size par kaam karta hai. Lucknow me branch hai; dusre districts ke liye team travel, minimum job value aur schedule pehle phone par confirm hota hai.`
+          : `OSL ${s.state} ke sabhi ${s.districts.length} districts me suitable project size par kaam karta hai. Patna se team travel karti hai, isliye door ke districts me minimum job value aur schedule pehle phone par confirm hota hai.`,
       },
       {
         question: `${s.state} me waterproofing ka rate kitna hai?`,
@@ -243,6 +245,13 @@ export default async function DistrictOrStatePage({
             hai, likhit quotation milta hai (15 din valid), aur eligible projects par written
             warranty di jati hai. Door ke locations par minimum job value pehle clear kar di jati
             hai — charges pehle likhit quotation me clear hote hain.
+          </p>
+          <p>
+            <strong>Enquiry se pehle ye bhejein:</strong> district/locality, leakage ki jagah,
+            approximate area, kab se problem hai, pehle koi repair hua hai ya nahi, aur saaf
+            photos. Photo se starting estimate samajh sakta hai, lekin final rate aur method site
+            inspection ke baad hi confirm hota hai. Plumbing leakage, structural crack ya blocked
+            drain ho to pehle us kaaran ka repair zaroori ho sakta hai.
           </p>
           <ul>
             {page.nearby.map((n) => (

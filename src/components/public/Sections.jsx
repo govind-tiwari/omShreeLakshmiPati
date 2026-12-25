@@ -260,49 +260,21 @@ export function Projects({ projects = [] }) {
 }
 
 /* ── TESTIMONIALS ────────────────────────────────────────────── */
-export function Testimonials({ testimonials = [] }) {
+export function Testimonials() {
   return (
     <section className="section section-alt" id="testimonials">
-      <motion.div 
-        className="section-header center"
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: "-100px" }}
-        variants={fadeUpVariant}
-      >
-        <div className="section-lbl">Testimonials</div>
-        <h2 className="section-title" id="testimonials-title">What Our Customers <em>Say</em></h2>
+      <motion.div className="section-header center" initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={fadeUpVariant}>
+        <div className="section-lbl">Customer Reviews &amp; Work Proof</div>
+        <h2 className="section-title" id="testimonials-title">Check Our Work <em>Before You Book</em></h2>
       </motion.div>
-      <motion.div 
-        className="testimonials-grid"
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: "-100px" }}
-        variants={staggerContainer}
-      >
-        {testimonials.map(t => (
-          <motion.div variants={fadeUpVariant} className="testi-card clickable" key={t.id}>
-            <div className="testi-quote">"</div>
-            <div className="testi-stars">{'★'.repeat(t.rating || 5)}</div>
-            <p className="testi-text">{t.text}</p>
-            <div className="testi-name">{t.name}</div>
-            <div className="testi-role">{t.role}</div>
-          </motion.div>
-        ))}
-      </motion.div>
-      <div className="service-directory-cta" style={{ textAlign: 'center', marginTop: '1.5rem' }}>
-        <p style={{ marginBottom: '.75rem' }}>Work done by OSL? Share your honest experience.</p>
-        <a
-          href={GOOGLE_REVIEW_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn btn-outline clickable"
-          data-analytics-location="homepage_testimonials"
-        >
-          Review us on Google
-        </a>
+      <div style={{ textAlign: 'center', maxWidth: 760, margin: '0 auto' }}>
+        <p>Read customer reviews on Google, and see a real Lucknow bathroom waterproofing case study shared with customer permission. We publish project details only when the problem, treatment, area and permission are confirmed.</p>
+        <div className="service-directory-cta" style={{ textAlign: 'center', marginTop: '1.5rem' }}>
+          <p style={{ marginBottom: '.75rem' }}>Work done by OSL? Share your honest experience.</p>
+          <a href={GOOGLE_REVIEW_URL} target="_blank" rel="noopener noreferrer" className="btn btn-outline clickable" data-analytics-location="homepage_testimonials">Review us on Google</a>{' '}
+          <Link href="/projects" className="btn btn-outline clickable">See Lucknow case study</Link>
+        </div>
       </div>
     </section>
   )
 }
-

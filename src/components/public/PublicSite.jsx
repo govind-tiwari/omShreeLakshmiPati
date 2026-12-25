@@ -14,7 +14,6 @@ export default function PublicSite({ data = {}, faqs = [] }) {
     heroSlides = [],
     siteProducts = [],
     services = [],
-    testimonials = [],
     siteProjects = [],
     blogs = [],
   } = data
@@ -34,7 +33,7 @@ export default function PublicSite({ data = {}, faqs = [] }) {
         <PatnaHub />
         <Features />
         <Projects projects={siteProjects} />
-        <Testimonials testimonials={testimonials} />
+        <Testimonials />
         <FAQSection
           items={faqs}
           title="Waterproofing Questions, Answered"

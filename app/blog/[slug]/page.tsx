@@ -93,6 +93,7 @@ export default async function BlogPostPage({ params }: Props) {
   const related = relatedBlogs(blogs, blog)
   const isHinglishGuide = STATIC_GUIDES.some((guide) => guide.slug === toSlug(blog.slug))
   const isLucknowPage = toSlug(blog.slug) === 'waterproofing-service-contractor-company-in-lucknow-uttar-pradesh'
+  const isRajgirPage = toSlug(blog.slug) === 'waterproofing-contractor-rajgir'
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', background: '#fff' }}>
@@ -119,7 +120,7 @@ export default async function BlogPostPage({ params }: Props) {
               {blog.updated_at && blog.updated_at !== blog.created_at ? (
                 <> · Updated <time dateTime={blog.updated_at}>{fmtDate(blog.updated_at)}</time></>
               ) : null}
-              {' · Reviewed by the OSL Waterproofing team, Patna'}
+              {' · By '}<Link href="/about">OSL Waterproofing team, Patna</Link>
             </div>
             <h1 style={{ fontSize: 'clamp(2rem, 5vw, 3rem)', fontWeight: 800, color: 'var(--navy)', lineHeight: 1.2, marginBottom: '1.5rem' }}>
               {blogHeading(blog)}
@@ -147,6 +148,20 @@ export default async function BlogPostPage({ params }: Props) {
           {/* postHtml escapes all stored text, so this HTML holds only the tags it builds. */}
           <div className="post-content" dangerouslySetInnerHTML={{ __html: postHtml(blog.content, blog.title) }} />
 
+          {(isLucknowPage || isRajgirPage) && (
+            <section className="blog-cta" aria-label="OSL starting rates and quote terms">
+              <h2>Starting rates and quote terms</h2>
+              <p>
+                Terrace/chhat ₹35, bathroom ₹45, basement ₹60, wall seepage ₹30, water tank ₹40
+                and brick-bat coba ₹85 per sq ft; expansion joint and injection grouting ₹100 per
+                running ft. These are starting rates. Material and labour are generally included,
+                GST is extra, final quotation follows inspection and remains valid for 15 days.
+                Eligible projects receive written warranty terms. See the{' '}
+                <Link href="/waterproofing-cost-in-patna">full rate list</Link> and{' '}
+                <Link href="/blog/waterproofing-quote-compare-kaise-karein">quote checklist</Link>.
+              </p>
+            </section>
+          )}
           {isLucknowPage && (
             <section className="blog-cta" aria-label="OSL Lucknow branch">
               <h2>Visit our Lucknow branch</h2>

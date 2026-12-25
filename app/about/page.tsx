@@ -10,6 +10,8 @@ import {
   BUSINESS_ADDRESS,
   BUSINESS_EMAIL,
   BUSINESS_HOURS,
+  LUCKNOW_BRANCH_ADDRESS,
+  LUCKNOW_BRANCH_LANDMARKS,
   PHONE_DISPLAY,
   PHONE_TEL,
   SITE_NAME,
@@ -123,6 +125,18 @@ export default async function AboutPage() {
           </p>
         </section>
 
+        <section aria-label="Who publishes this website">
+          <h2>Who, How and Why We Publish</h2>
+          <p className="service-lead">
+            This website and its guides are published by OSL Waterproofing Solution &amp; Chemicals.
+            Rates shown are owner-confirmed starting rates, not final bills. Guides explain how to
+            identify a leakage source, what to check before buying material, and which questions to
+            ask before accepting a quotation. Project details are published only with confirmed
+            problem, treatment, area and customer permission; see our{' '}
+            <Link href="/projects">Lucknow bathroom case study</Link>.
+          </p>
+        </section>
+
         <section aria-label="Business details">
           <h2>Visit or Contact Us</h2>
           <p className="service-lead">
@@ -139,6 +153,13 @@ export default async function AboutPage() {
             </a>
             <br />
             Hours: {BUSINESS_HOURS}
+            <br />
+            <br />
+            <strong>Lucknow branch</strong>
+            <br />
+            {LUCKNOW_BRANCH_ADDRESS}
+            <br />
+            {LUCKNOW_BRANCH_LANDMARKS}
           </p>
         </section>
       </main>
