@@ -12,9 +12,9 @@ import { plainExcerpt, visibleServices } from '@/utils/seo'
 export const revalidate = 300
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Waterproofing Projects in Patna | OSL Waterproofing',
+  title: 'Waterproofing Projects & Case Study | OSL Waterproofing',
   description:
-    'Explore selected OSL Waterproofing projects in Patna, Bihar and Jharkhand. See the leakage problem, repair approach, materials used and site photos.',
+    'OSL waterproofing project proof, including a Lucknow bathroom case study shared with customer permission: problem, treatment, approximate area and result.',
   path: '/projects',
 })
 
@@ -33,10 +33,10 @@ export default async function ProjectsPage() {
         <BreadcrumbSchema items={breadcrumbs} />
         <header className="service-header">
           <div className="section-lbl">Our Work</div>
-          <h1>Waterproofing Projects in Patna, Bihar &amp; Jharkhand</h1>
+          <h1>Waterproofing Projects &amp; Case Study</h1>
           <p className="service-lead">
-            Read how our team approaches real leakage and seepage problems. Each case study covers
-            the site challenge, the repair method, the materials used and photos from the work.
+            We publish a project only when its problem, treatment, area and customer permission are
+            confirmed. Representative examples are not presented as real customer work.
           </p>
           <div className="service-cta-row">
             <a className="btn btn-primary clickable" href={PHONE_TEL}>
@@ -75,11 +75,22 @@ export default async function ProjectsPage() {
           </div>
         </section>
 
+        <section className="service-cta-panel" aria-label="Lucknow bathroom waterproofing case study">
+          <h2>Lucknow bathroom &amp; toilet waterproofing — real case study</h2>
+          <p><strong>Location:</strong> Lucknow, Uttar Pradesh. <strong>Area:</strong> approximately 50–70 sq. ft. Shared with customer permission; customer name and exact address are not published.</p>
+          <ul>
+            <li><strong>Problem:</strong> leakage and seepage from the bathroom floor and wall joints, with damp patches and moisture affecting surrounding areas and potentially the ceiling below.</li>
+            <li><strong>Treatment:</strong> surface preparation, crack and joint treatment, suitable waterproofing coating, and sealing around pipe joints and floor traps.</li>
+            <li><strong>Result:</strong> seepage was addressed and the treated area received a protective waterproofing layer to help prevent further leakage and moisture damage.</li>
+          </ul>
+          <p>Bathroom waterproofing starting rate is ₹45 per sq ft; final quote depends on inspection, area, condition and method. See <Link href="/waterproofing-cost-in-patna">rate terms</Link> or <Link href="/contact#lucknow-branch">Lucknow branch details</Link>.</p>
+        </section>
+
         {projects.length === 0 ? (
           <section className="service-cta-panel" aria-label="Project case studies in preparation">
-            <h2>Project write-ups are being prepared</h2>
+            <h2>More project write-ups are being prepared</h2>
             <p>
-              We are preparing detailed notes from recent waterproofing sites. Call or WhatsApp
+              We are preparing detailed notes from other waterproofing sites. Call or WhatsApp
               our Patna team to discuss a similar problem at your property.
             </p>
           </section>

@@ -105,7 +105,8 @@ export default async function ProductsPage() {
           </p>
           <p>
             Stock and pack sizes can change. Call or WhatsApp before you visit so we can confirm
-            availability for your requirement.
+            availability for your requirement. Brand names identify products in the list; this page
+            does not claim authorised dealership for any brand.
             {brands.length > 0 ? ` Brands in our current list include ${brands.join(', ')}.` : ''}
           </p>
         </section>
@@ -186,6 +187,8 @@ export default async function ProductsPage() {
             <li>Match the product to the surface, water load and the finish planned after repair.</li>
             <li>Seal joints, corners and pipe penetrations before applying a full surface coating.</li>
             <li>Follow the manufacturer&apos;s mixing, application and curing instructions.</li>
+            <li>Before enquiry, note the surface, approximate area, leak source, existing coating or tiles, planned finish and your location. Photos help, but final material choice may need inspection.</li>
+            <li>Do not use a coating to hide an active plumbing leak, structural crack or blocked drain; repair that cause first.</li>
           </ul>
         </section>
 

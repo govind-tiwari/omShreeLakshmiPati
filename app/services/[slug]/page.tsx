@@ -18,7 +18,6 @@ import {
 import { COST_RATES } from '@/lib/cost-rates'
 import { PHONE_DISPLAY, PHONE_TEL, SITE_NAME, WHATSAPP_NUMBER, getSiteUrl } from '@/lib/site'
 import StickyContactCta from '@/components/public/StickyContactCta'
-import type { Testimonial } from '@/lib/types'
 import { blogHeading, blogPath, visibleServices } from '@/utils/seo'
 import { SERVICE_AREA_SERVED } from '@/utils/structured-data'
 
@@ -27,18 +26,6 @@ export const dynamicParams = false
 
 type Props = {
   params: Promise<{ slug: string }>
-}
-
-function pickTestimonial(
-  testimonials: Testimonial[],
-  service: ServiceLanding,
-): Testimonial | undefined {
-  const available = testimonials.filter((item) => item.text?.trim())
-  const matched = available.find((item) => {
-    const text = `${item.text} ${item.role ?? ''}`.toLowerCase()
-    return service.testimonialKeywords.some((keyword) => text.includes(keyword))
-  })
-  return matched ?? available[0]
 }
 
 export function generateStaticParams() {
@@ -72,7 +59,6 @@ export default async function ServicePage({ params }: Props) {
 
   const content = await getPublicContent()
   const site = getSiteUrl()
-  const testimonial = pickTestimonial(content.testimonials, service)
   const relatedGuides = relatedBlogsForService(service, getPublishedBlogs(content))
   const otherServices = SERVICE_PAGES.filter((item) => item.slug !== service.slug)
   const faqs = SERVICE_FAQS[service.slug] ?? []
@@ -182,20 +168,6 @@ export default async function ServicePage({ params }: Props) {
               {service.propertyTypes.map((type) => <li key={type}>{type}</li>)}
             </ul>
           </section>
-
-          {testimonial ? (
-            <figure className="service-testimonial">
-              {testimonial.rating ? (
-                <div className="testi-stars" aria-hidden="true">
-                  {'★'.repeat(Math.max(1, Math.min(5, Math.round(testimonial.rating))))}
-                </div>
-              ) : null}
-              <blockquote>“{testimonial.text}”</blockquote>
-              <figcaption>
-                {testimonial.name}{testimonial.role ? ` — ${testimonial.role}` : ''}
-              </figcaption>
-            </figure>
-          ) : null}
 
           <section className="service-cta-panel" aria-label="Contact OSL Waterproofing">
             <h2>Need help with {service.name.toLowerCase()}?</h2>
