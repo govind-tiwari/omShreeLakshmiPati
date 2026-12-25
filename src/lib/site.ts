@@ -20,6 +20,8 @@ export const LUCKNOW_BRANCH_LANDMARKS =
   'Nearby landmarks (approximate): near Shaheed Path; Birla Open Minds International School approx. 400 m; Medanta Super Speciality Hospital approx. 1.3–1.5 km; LuLu Mall, Lucknow approx. 2.3–2.4 km.'
 /** GBP ask-for-reviews link, copied from Google Business Profile 2026-12-24. */
 export const GOOGLE_REVIEW_URL = 'https://g.page/r/CYLWKhKjcBt4EAE/review'
+/** Owner confirmed the published starting rates on this date; not a freshness claim. */
+export const RATES_CONFIRMED_DATE = '23 December 2026'
 
 /**
  * WhatsApp deep link with prefilled context, so the owner sees which page

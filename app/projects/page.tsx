@@ -6,7 +6,7 @@ import { Footer } from '@/components/public/ContactFooter'
 import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema'
 import { getPublicContent, getPublicProjects } from '@/lib/content'
 import { buildMetadata } from '@/lib/metadata'
-import { PHONE_DISPLAY, PHONE_TEL, WHATSAPP_NUMBER, getSiteUrl, whatsappHref } from '@/lib/site'
+import { PHONE_DISPLAY, PHONE_TEL, RATES_CONFIRMED_DATE, WHATSAPP_NUMBER, getSiteUrl, whatsappHref } from '@/lib/site'
 import { plainExcerpt, visibleServices } from '@/utils/seo'
 
 export const revalidate = 300
@@ -35,8 +35,11 @@ export default async function ProjectsPage() {
           <div className="section-lbl">Our Work</div>
           <h1>Waterproofing Projects &amp; Case Study</h1>
           <p className="service-lead">
-            We publish a project only when its problem, treatment, area and customer permission are
-            confirmed. Representative examples are not presented as real customer work.
+            Real OSL project proof: a Lucknow bathroom and toilet waterproofing case study
+            (approximately 50–70 sq. ft., shared with customer permission) with problem,
+            treatment and result below. We publish a project only when its problem, treatment,
+            area and customer permission are confirmed; representative examples are not presented
+            as real customer work. Rates confirmed: {RATES_CONFIRMED_DATE}.
           </p>
           <div className="service-cta-row">
             <a className="btn btn-primary clickable" href={PHONE_TEL}>

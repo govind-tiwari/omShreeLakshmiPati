@@ -6,6 +6,7 @@ import Navbar from '@/components/public/Navbar'
 import { Footer } from '@/components/public/ContactFooter'
 import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema'
 import RelatedServices from '@/components/seo/RelatedServices'
+import RatesTable from '@/components/public/RatesTable'
 import { getPublicContent, getPublishedBlogs } from '@/lib/content'
 import { STATIC_GUIDES } from '@/lib/hinglish-guides'
 import { buildMetadata } from '@/lib/metadata'
@@ -94,6 +95,8 @@ export default async function BlogPostPage({ params }: Props) {
   const isHinglishGuide = STATIC_GUIDES.some((guide) => guide.slug === toSlug(blog.slug))
   const isLucknowPage = toSlug(blog.slug) === 'waterproofing-service-contractor-company-in-lucknow-uttar-pradesh'
   const isRajgirPage = toSlug(blog.slug) === 'waterproofing-contractor-rajgir'
+  const isGayaPage = toSlug(blog.slug) === 'waterproofing-contractor-gaya-bihar'
+  const showRatesTable = isLucknowPage || isRajgirPage || isGayaPage
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', background: '#fff' }}>
@@ -145,23 +148,30 @@ export default async function BlogPostPage({ params }: Props) {
             </div>
           )}
 
-          {/* postHtml escapes all stored text, so this HTML holds only the tags it builds. */}
-          <div className="post-content" dangerouslySetInnerHTML={{ __html: postHtml(blog.content, blog.title) }} />
-
-          {(isLucknowPage || isRajgirPage) && (
-            <section className="blog-cta" aria-label="OSL starting rates and quote terms">
-              <h2>Starting rates and quote terms</h2>
+          {showRatesTable && (
+            <RatesTable
+              heading="Starting rates and quote terms"
+              locationLabel={isLucknowPage ? 'Lucknow' : isRajgirPage ? 'Rajgir' : 'Gaya'}
+            />
+          )}
+          {isLucknowPage && (
+            <section className="blog-cta" aria-label="Lucknow bathroom waterproofing case study">
+              <h2>Real Lucknow bathroom case study</h2>
               <p>
-                Terrace/chhat ₹35, bathroom ₹45, basement ₹60, wall seepage ₹30, water tank ₹40
-                and brick-bat coba ₹85 per sq ft; expansion joint and injection grouting ₹100 per
-                running ft. These are starting rates. Material and labour are generally included,
-                GST is extra, final quotation follows inspection and remains valid for 15 days.
-                Eligible projects receive written warranty terms. See the{' '}
-                <Link href="/waterproofing-cost-in-patna">full rate list</Link> and{' '}
-                <Link href="/blog/waterproofing-quote-compare-kaise-karein">quote checklist</Link>.
+                Bathroom and toilet waterproofing in Lucknow, approximately 50–70 sq. ft.,
+                shared with customer permission. Problem: leakage and seepage from the bathroom
+                floor and wall joints, with damp patches. Treatment: surface preparation, crack
+                and joint treatment, waterproofing coating, and sealing around pipe joints and
+                floor traps. Result: a protective waterproofing layer to help prevent further
+                leakage and moisture damage. See the{' '}
+                <Link href="/projects">full case study on our projects page</Link>.
               </p>
             </section>
           )}
+
+          {/* postHtml escapes all stored text, so this HTML holds only the tags it builds. */}
+          <div className="post-content" dangerouslySetInnerHTML={{ __html: postHtml(blog.content, blog.title) }} />
+
           {isLucknowPage && (
             <section className="blog-cta" aria-label="OSL Lucknow branch">
               <h2>Visit our Lucknow branch</h2>

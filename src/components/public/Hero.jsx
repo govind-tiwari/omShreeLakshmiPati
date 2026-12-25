@@ -33,7 +33,7 @@ export default function Hero({ slides = [], company = {} }) {
       
       <div className="hero-content">
         <div className="hero-badge">
-          Trusted Since {company.founded || '2014'} · Patna, Bihar
+          Trusted Since {company.founded || '2014'} · Patna & Lucknow branch
         </div>
         
         <div style={{ position: 'relative', height: '140px', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1.25rem' }}>
@@ -45,7 +45,7 @@ export default function Hero({ slides = [], company = {} }) {
         <p className="hero-subtitle">{slide.subtitle}</p>
         <p className="hero-definition">
           OSL Waterproofing Solution &amp; Chemicals is a Patna-based waterproofing contractor
-          established in 2014, serving Bihar, Jharkhand and Uttar Pradesh for suitable project
+          established in 2014, with a Lucknow branch, serving Bihar, Jharkhand and Uttar Pradesh for suitable project
           sizes. We treat terrace, bathroom, basement, wall seepage, water tank, expansion joint
           and injection grouting problems, with starting rates from ₹30 per sq ft and 24×7
           call/WhatsApp support.
