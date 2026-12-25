@@ -84,6 +84,13 @@ const nextConfig: NextConfig = {
       })),
       { source: '/roof-waterproofing-contractor-patna', destination: '/blog/roof-waterproofing-contractor-patna', permanent: true },
       {
+        // GSC-indexed legacy URL (clicks recorded Dec 2026) with no route:
+        // Patna is served by the homepage hub, not a separate district page.
+        source: '/waterproofing-contractor-in-patna',
+        destination: '/#patna-waterproofing',
+        permanent: true,
+      },
+      {
         source: '/waterproofing-services-in-gaya-bihar',
         destination: '/blog/waterproofing-contractor-gaya-bihar',
         permanent: true,

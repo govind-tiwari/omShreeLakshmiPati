@@ -333,3 +333,9 @@ test('lucknow branch: verified address only, contact/footer/blog/schema', () => 
   assert.match(schema, /#lucknow-branch/)
   assert.doesNotMatch(contact + footer + blog, /franchise|branch in every district|branches in all/i)
 })
+
+test('legacy Patna contractor URL permanently redirects to homepage Patna hub', () => {
+  const config = readFileSync(new URL('../next.config.ts', import.meta.url), 'utf8')
+  assert.match(config, /source: '\/waterproofing-contractor-in-patna'/)
+  assert.match(config, /destination: '\/#patna-waterproofing'/)
+})
