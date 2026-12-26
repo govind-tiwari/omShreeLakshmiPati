@@ -13,9 +13,9 @@ import { PHONE_DISPLAY, PHONE_TEL, WHATSAPP_NUMBER, getSiteUrl, whatsappHref } f
 export const revalidate = 300
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Waterproofing Chemicals in Patna, Bihar | OSL',
+  title: 'Waterproofing Chemical Supplier in Patna & Lucknow | OSL',
   description:
-    'Waterproofing chemicals in Patna & Bihar: cementitious, acrylic, PU, epoxy, injection grouting, membranes and admixtures. Enquiry: call/WhatsApp 7070996655, open 24x7.',
+    'Waterproof chemical supplier in Patna & Lucknow — Sika, Fosroc, CICO, UltraTech latex, grouts & membranes in our list. Price on enquiry. WhatsApp 7070996655, 24x7.',
   path: '/products',
 })
 
@@ -36,9 +36,14 @@ const PRODUCT_FAQS = [
       'Yes. We supply materials and also provide waterproofing services for terraces, bathrooms, basements, walls, water tanks and expansion joints. If you only need the product, we can guide you on application.',
   },
   {
+    question: 'What is the price of waterproofing chemicals?',
+    answer:
+      'Prices are shared on enquiry because stock and pack sizes change. Share the product name, quantity and your location on call or WhatsApp (7070996655, open 24x7) and we will confirm availability and price. We do not publish unverified product rates.',
+  },
+  {
     question: 'Do you deliver outside Patna?',
     answer:
-      'We serve Patna and nearby areas in Bihar. For other locations in Bihar, Jharkhand or Uttar Pradesh, call to confirm product availability and delivery options.',
+      'You can enquire at our Patna base or Lucknow branch. For other locations in Bihar, Jharkhand or Uttar Pradesh, call to confirm product availability and delivery options for your requirement.',
   },
 ]
 
@@ -74,12 +79,12 @@ export default async function ProductsPage() {
         <FAQSchema items={PRODUCT_FAQS} />
         <header className="service-header">
           <div className="section-lbl">Our Products</div>
-          <h1>Waterproofing Chemicals &amp; Construction Materials in Patna</h1>
+          <h1>Waterproofing Chemical Supplier in Patna &amp; Lucknow</h1>
           <p className="service-lead">
             OSL Waterproofing Solution &amp; Chemicals supplies waterproofing chemicals and
             construction materials in Patna for roofs, terraces, bathrooms, basements, walls and
-            water tanks. Our range includes bonding agents, latex admixtures, grouts, hardeners,
-            plaster and tile-fixing products.
+            water tanks, with enquiry support from our Lucknow branch as well. Our range includes
+            bonding agents, latex admixtures, grouts, hardeners, plaster and tile-fixing products.
           </p>
           <div className="service-cta-row">
             <a className="btn btn-primary clickable" href={PHONE_TEL}>
@@ -112,7 +117,7 @@ export default async function ProductsPage() {
         </section>
 
         <section className="service-section" aria-labelledby="chemical-categories-heading">
-          <h2 id="chemical-categories-heading">Waterproofing chemical categories we supply in Patna &amp; Bihar</h2>
+          <h2 id="chemical-categories-heading">Waterproofing chemical categories we supply in Patna, Bihar &amp; Lucknow</h2>
           <p>
             We supply and apply waterproofing chemicals across Patna and Bihar, and take up
             suitable projects in Jharkhand and Uttar Pradesh. Product selection depends on the
