@@ -6,9 +6,9 @@ import { buildMetadata } from '@/lib/metadata'
 
 export const revalidate = 300
 
-const HOME_TITLE = 'Waterproofing Contractor in Patna, Bihar | OSL Waterproofing'
+const HOME_TITLE = 'Waterproofing Services in Patna from ₹35/sq ft | OSL'
 const HOME_DESC =
-  'Chhat leakage or deewar me seelan in Patna? OSL waterproofing contractor for roof, bathroom, basement & tanks. Call/WhatsApp 7070996655, open 24×7.'
+  'Waterproofing services in Patna & Lucknow: terrace from ₹35, bathroom ₹45, seepage ₹30/sq ft. Chemical treatment, free inspection. WhatsApp 7070996655, 24×7.'
 
 export const metadata: Metadata = buildMetadata({
   title: HOME_TITLE,
